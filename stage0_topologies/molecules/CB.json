@@ -1,0 +1,31 @@
+{
+  "name": "CB",
+  "formula": "C6H5Cl",
+  "molecular_weight_g_mol": 112.008,
+  "n_atoms": 12,
+  "net_charge_e": 2.7755575615628914e-17,
+  "max_abs_charge_e": 0.14683,
+  "min_charge_e": -0.12917,
+  "max_charge_e": 0.14683,
+  "gas_dipole_moment_D": 1.97,
+  "vacuum_energy_init_kJ_mol": 23.102,
+  "vacuum_energy_min_kJ_mol": 21.893,
+  "partial_charges_e": [
+    -0.097567,
+    0.017233,
+    -0.124167,
+    -0.122167,
+    -0.129167,
+    -0.122167,
+    -0.124167,
+    0.146833,
+    0.136833,
+    0.134833,
+    0.136833,
+    0.146833
+  ],
+  "sdf_file": "stage0_topologies/molecules/CB.sdf",
+  "pdb_file": "stage0_topologies/molecules/CB.pdb",
+  "xml_file": "stage0_topologies/molecules/CB_system.xml",
+  "charge_method": "AM1-BCC (AmberTools sqm)"
+}

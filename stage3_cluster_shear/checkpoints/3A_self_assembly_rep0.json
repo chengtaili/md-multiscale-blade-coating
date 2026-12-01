@@ -1,0 +1,20 @@
+{
+  "replica": 0,
+  "mean_box_L_nm": 4.5498,
+  "c8_concentration_mg_mL": 131.1,
+  "oligomer_mass_fraction_s_ge_2": 0.213,
+  "mass_fraction_by_size": {
+    "1": 0.787,
+    "2": 0.1527,
+    "3": 0.0503,
+    "4": 0.01
+  },
+  "monomer_rp": 5.0863,
+  "oligomer_rp_prolate": 2.2851,
+  "oligomer_rp_plate": 2.2594,
+  "g_core_peak": 1.544,
+  "g_ss_peak": 1.488,
+  "tau2_oligomer_ps": 500.19,
+  "Dr_oligomer_s_inv": 333209990.73,
+  "walltime_s": 436.3
+}

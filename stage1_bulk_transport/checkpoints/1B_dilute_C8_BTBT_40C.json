@@ -1,0 +1,33 @@
+{
+  "solute": "C8_BTBT",
+  "temperature_C": 40.0,
+  "n_cb_solvent": 600,
+  "total_atoms": 7272,
+  "n_replicates": 3,
+  "prod_ns_per_replicate": 4.0,
+  "mean_box_L_nm": 4.6945,
+  "Rg_nm_mean": 0.6702,
+  "Rg_nm_sd": 0.0136,
+  "Rh_KR_nm_mean": 0.5072,
+  "D_PBC_um2_s_mean": 576.47,
+  "D_PBC_um2_s_sd": 319.26,
+  "D_YH_corr_um2_s": 320.6,
+  "D_inf_MD_um2_s_mean": 897.07,
+  "D_inf_MD_um2_s_sd": 319.26,
+  "D_inf_MD_replicates_um2_s": [
+    1008.09,
+    537.12,
+    1146.0
+  ],
+  "D_inf_visc_calibrated_um2_s_mean": 614.73,
+  "D_inf_visc_calibrated_um2_s_sd": 218.78,
+  "msd_r2_replicates": [
+    0.99681,
+    0.99301,
+    0.99354
+  ],
+  "walltime_s": 739.7,
+  "tau2_rot_ps_mean": 551.9,
+  "tau2_rot_ps_sd": 433.58,
+  "Dr_monomer_s_inv_mean": 527754782.7
+}

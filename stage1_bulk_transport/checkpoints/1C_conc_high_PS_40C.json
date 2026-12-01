@@ -1,0 +1,35 @@
+{
+  "mix_tag": "high_PS",
+  "mean_box_L_nm": 4.5826,
+  "density_g_cm3": 1.081,
+  "weight_fractions": {
+    "PS_10": 0.2665,
+    "C8_BTBT": 0.0148,
+    "CB": 0.7187
+  },
+  "concentrations_mg_mL": {
+    "PS_10": 288.1,
+    "C8_BTBT": 16.0,
+    "CB": 776.9
+  },
+  "D_PBC_um2_s_mean": {
+    "PS_10": 58.53,
+    "C8_BTBT": 88.92,
+    "CB": 779.98
+  },
+  "D_PBC_um2_s_replicates": {
+    "PS_10": [
+      51.61,
+      65.45
+    ],
+    "C8_BTBT": [
+      110.1,
+      67.74
+    ],
+    "CB": [
+      780.28,
+      779.69
+    ]
+  },
+  "walltime_s": 573.6
+}

@@ -1,0 +1,18 @@
+{
+  "temperature_C": 40.0,
+  "dispersion_method": "LJPME",
+  "box_nm": [
+    4.4471,
+    4.4471,
+    14.0
+  ],
+  "production_ns": 4.0,
+  "n_eval_frames": 800,
+  "gamma_LV_LJPME_mN_m_mean": 29.533,
+  "gamma_LV_LJPME_mN_m_sem": 1.954,
+  "gamma_LV_cutoff0p9_mN_m_mean": 19.302,
+  "gamma_LV_cutoff0p9_mN_m_sem": 1.953,
+  "gamma_LV_exp_mN_m": 31.21,
+  "gamma_LJPME_rel_error_pct": -5.37,
+  "walltime_s": 360.5
+}

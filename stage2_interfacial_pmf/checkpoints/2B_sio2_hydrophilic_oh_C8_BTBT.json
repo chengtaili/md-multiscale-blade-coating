@@ -1,0 +1,19 @@
+{
+  "track": "2B_sio2_hydrophilic_oh_C8_BTBT",
+  "surface_mode": "hydrophilic_oh",
+  "solute": "C8_BTBT",
+  "n_replicas": 3,
+  "n_windows": 16,
+  "adsorption_min_xi_nm": 0.93,
+  "W_ads_min_kT": -1.1262,
+  "W_close_aliphatic_shell_kT": 0.0451,
+  "atomistic_decay_length_nm": 0.65,
+  "min_adjacent_overlap": 0.1304,
+  "mean_adjacent_overlap": 0.2062,
+  "median_pmf_sd_kT": 0.2794,
+  "median_pmf_sd_kJ_mol": 0.7274,
+  "mbar_vs_ui_rmsd_kT": 0.2081,
+  "bulk_gauge_median_pmf_sd_kT": 0.4315,
+  "max_well_pmf_sd_kT": 0.4188,
+  "walltime_s": 796.3
+}

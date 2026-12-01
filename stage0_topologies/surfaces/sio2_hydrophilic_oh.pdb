@@ -1,0 +1,3364 @@
+REMARK   1 CREATED WITH OPENMM 8.2, 2026-11-30
+CRYST1   40.333   43.662  110.000  90.00  90.00  90.00 P 1           1 
+HETATM    1 SI00 SIO A   1      -0.011   0.021  11.971  1.00  0.00          Si  
+HETATM    2 SI01 SIO A   1      -0.001   2.906  13.014  1.00  0.00          Si  
+HETATM    3 SI02 SIO A   1       2.506   4.390  12.023  1.00  0.00          Si  
+HETATM    4 SI03 SIO A   1       2.501   7.307  13.019  1.00  0.00          Si  
+HETATM    5 SI04 SIO A   1       0.010   8.728  11.997  1.00  0.00          Si  
+HETATM    6 SI05 SIO A   1       0.004  11.630  12.999  1.00  0.00          Si  
+HETATM    7 SI06 SIO A   1       2.515  13.106  12.019  1.00  0.00          Si  
+HETATM    8 SI07 SIO A   1       2.503  16.027  13.010  1.00  0.00          Si  
+HETATM    9 SI08 SIO A   1       0.010  17.476  11.980  1.00  0.00          Si  
+HETATM   10 SI09 SIO A   1       0.007  20.353  12.993  1.00  0.00          Si  
+HETATM   11 SI10 SIO A   1       2.518  21.837  12.007  1.00  0.00          Si  
+HETATM   12 SI11 SIO A   1       2.495  24.759  13.008  1.00  0.00          Si  
+HETATM   13 SI12 SIO A   1       0.013  26.233  11.962  1.00  0.00          Si  
+HETATM   14 SI13 SIO A   1       0.002  29.097  13.000  1.00  0.00          Si  
+HETATM   15 SI14 SIO A   1       2.515  30.575  12.018  1.00  0.00          Si  
+HETATM   16 SI15 SIO A   1       2.491  33.505  13.004  1.00  0.00          Si  
+HETATM   17 SI16 SIO A   1       0.006  34.951  11.987  1.00  0.00          Si  
+HETATM   18 SI17 SIO A   1       0.000  37.842  13.008  1.00  0.00          Si  
+HETATM   19 SI18 SIO A   1       2.511  39.288  12.026  1.00  0.00          Si  
+HETATM   20 SI19 SIO A   1       2.507  42.171  13.036  1.00  0.00          Si  
+HETATM   21 SI20 SIO A   1       5.013   0.012  11.954  1.00  0.00          Si  
+HETATM   22 SI21 SIO A   1       5.034   2.924  13.011  1.00  0.00          Si  
+HETATM   23 SI22 SIO A   1       7.530   4.374  11.986  1.00  0.00          Si  
+HETATM   24 SI23 SIO A   1       7.555   7.302  13.010  1.00  0.00          Si  
+HETATM   25 SI24 SIO A   1       5.031   8.721  12.018  1.00  0.00          Si  
+HETATM   26 SI25 SIO A   1       5.047  11.621  12.984  1.00  0.00          Si  
+HETATM   27 SI26 SIO A   1       7.528  13.080  11.978  1.00  0.00          Si  
+HETATM   28 SI27 SIO A   1       7.548  16.025  12.997  1.00  0.00          Si  
+HETATM   29 SI28 SIO A   1       5.025  17.465  12.009  1.00  0.00          Si  
+HETATM   30 SI29 SIO A   1       5.034  20.360  12.998  1.00  0.00          Si  
+HETATM   31 SI30 SIO A   1       7.520  21.806  11.967  1.00  0.00          Si  
+HETATM   32 SI31 SIO A   1       7.543  24.765  12.990  1.00  0.00          Si  
+HETATM   33 SI32 SIO A   1       5.024  26.203  12.005  1.00  0.00          Si  
+HETATM   34 SI33 SIO A   1       5.029  29.093  13.000  1.00  0.00          Si  
+HETATM   35 SI34 SIO A   1       7.522  30.553  11.974  1.00  0.00          Si  
+HETATM   36 SI35 SIO A   1       7.551  33.508  12.992  1.00  0.00          Si  
+HETATM   37 SI36 SIO A   1       5.030  34.935  12.014  1.00  0.00          Si  
+HETATM   38 SI37 SIO A   1       5.024  37.836  13.010  1.00  0.00          Si  
+HETATM   39 SI38 SIO A   1       7.532  39.279  11.987  1.00  0.00          Si  
+HETATM   40 SI39 SIO A   1       7.556  42.176  13.022  1.00  0.00          Si  
+HETATM   41 SI40 SIO A   1      10.054   0.020  11.950  1.00  0.00          Si  
+HETATM   42 SI41 SIO A   1      10.073   2.927  13.012  1.00  0.00          Si  
+HETATM   43 SI42 SIO A   1      12.575   4.369  11.988  1.00  0.00          Si  
+HETATM   44 SI43 SIO A   1      12.594   7.298  13.009  1.00  0.00          Si  
+HETATM   45 SI44 SIO A   1      10.074   8.726  12.016  1.00  0.00          Si  
+HETATM   46 SI45 SIO A   1      10.078  11.628  12.990  1.00  0.00          Si  
+HETATM   47 SI46 SIO A   1      12.568  13.071  11.968  1.00  0.00          Si  
+HETATM   48 SI47 SIO A   1      12.589  16.027  12.992  1.00  0.00          Si  
+HETATM   49 SI48 SIO A   1      10.074  17.471  12.001  1.00  0.00          Si  
+HETATM   50 SI49 SIO A   1      10.075  20.358  12.988  1.00  0.00          Si  
+HETATM   51 SI50 SIO A   1      12.564  21.819  11.975  1.00  0.00          Si  
+HETATM   52 SI51 SIO A   1      12.596  24.768  12.996  1.00  0.00          Si  
+HETATM   53 SI52 SIO A   1      10.081  26.205  12.005  1.00  0.00          Si  
+HETATM   54 SI53 SIO A   1      10.082  29.094  12.983  1.00  0.00          Si  
+HETATM   55 SI54 SIO A   1      12.570  30.559  11.982  1.00  0.00          Si  
+HETATM   56 SI55 SIO A   1      12.599  33.507  12.994  1.00  0.00          Si  
+HETATM   57 SI56 SIO A   1      10.076  34.942  12.010  1.00  0.00          Si  
+HETATM   58 SI57 SIO A   1      10.072  37.837  13.002  1.00  0.00          Si  
+HETATM   59 SI58 SIO A   1      12.573  39.280  11.982  1.00  0.00          Si  
+HETATM   60 SI59 SIO A   1      12.599  42.178  13.019  1.00  0.00          Si  
+HETATM   61 SI60 SIO A   1      15.099   0.016  11.957  1.00  0.00          Si  
+HETATM   62 SI61 SIO A   1      15.112   2.913  13.011  1.00  0.00          Si  
+HETATM   63 SI62 SIO A   1      17.623   4.374  11.996  1.00  0.00          Si  
+HETATM   64 SI63 SIO A   1      17.630   7.298  13.013  1.00  0.00          Si  
+HETATM   65 SI64 SIO A   1      15.123   8.725  12.013  1.00  0.00          Si  
+HETATM   66 SI65 SIO A   1      15.123  11.627  12.988  1.00  0.00          Si  
+HETATM   67 SI66 SIO A   1      17.613  13.088  11.985  1.00  0.00          Si  
+HETATM   68 SI67 SIO A   1      17.631  16.031  12.997  1.00  0.00          Si  
+HETATM   69 SI68 SIO A   1      15.122  17.473  12.000  1.00  0.00          Si  
+HETATM   70 SI69 SIO A   1      15.125  20.356  12.979  1.00  0.00          Si  
+HETATM   71 SI70 SIO A   1      17.611  21.822  11.981  1.00  0.00          Si  
+HETATM   72 SI71 SIO A   1      17.641  24.767  12.996  1.00  0.00          Si  
+HETATM   73 SI72 SIO A   1      15.118  26.204  12.007  1.00  0.00          Si  
+HETATM   74 SI73 SIO A   1      15.128  29.093  12.983  1.00  0.00          Si  
+HETATM   75 SI74 SIO A   1      17.613  30.560  11.982  1.00  0.00          Si  
+HETATM   76 SI75 SIO A   1      17.641  33.507  12.994  1.00  0.00          Si  
+HETATM   77 SI76 SIO A   1      15.119  34.949  12.005  1.00  0.00          Si  
+HETATM   78 SI77 SIO A   1      15.114  37.839  13.003  1.00  0.00          Si  
+HETATM   79 SI78 SIO A   1      17.621  39.271  11.986  1.00  0.00          Si  
+HETATM   80 SI79 SIO A   1      17.637  42.171  13.022  1.00  0.00          Si  
+HETATM   81 SI80 SIO A   1      20.131   0.010  11.950  1.00  0.00          Si  
+HETATM   82 SI81 SIO A   1      20.150   2.910  13.014  1.00  0.00          Si  
+HETATM   83 SI82 SIO A   1      22.664   4.362  11.985  1.00  0.00          Si  
+HETATM   84 SI83 SIO A   1      22.675   7.301  13.007  1.00  0.00          Si  
+HETATM   85 SI84 SIO A   1      20.152   8.718  12.022  1.00  0.00          Si  
+HETATM   86 SI85 SIO A   1      20.151  11.629  12.998  1.00  0.00          Si  
+HETATM   87 SI86 SIO A   1      22.652  13.079  11.974  1.00  0.00          Si  
+HETATM   88 SI87 SIO A   1      22.680  16.032  12.994  1.00  0.00          Si  
+HETATM   89 SI88 SIO A   1      20.161  17.469  12.006  1.00  0.00          Si  
+HETATM   90 SI89 SIO A   1      20.167  20.357  12.982  1.00  0.00          Si  
+HETATM   91 SI90 SIO A   1      22.654  21.824  11.982  1.00  0.00          Si  
+HETATM   92 SI91 SIO A   1      22.683  24.768  12.996  1.00  0.00          Si  
+HETATM   93 SI92 SIO A   1      20.161  26.210  12.002  1.00  0.00          Si  
+HETATM   94 SI93 SIO A   1      20.171  29.094  12.984  1.00  0.00          Si  
+HETATM   95 SI94 SIO A   1      22.657  30.555  11.980  1.00  0.00          Si  
+HETATM   96 SI95 SIO A   1      22.681  33.503  12.994  1.00  0.00          Si  
+HETATM   97 SI96 SIO A   1      20.161  34.945  12.007  1.00  0.00          Si  
+HETATM   98 SI97 SIO A   1      20.149  37.842  13.012  1.00  0.00          Si  
+HETATM   99 SI98 SIO A   1      22.672  39.266  11.986  1.00  0.00          Si  
+HETATM  100 SI99 SIO A   1      22.689  42.178  13.013  1.00  0.00          Si  
+HETATM  101 SI00 SIO A   1      25.193   0.022  11.963  1.00  0.00          Si  
+HETATM  102 SI01 SIO A   1      25.195   2.910  13.017  1.00  0.00          Si  
+HETATM  103 SI02 SIO A   1      27.710   4.383  12.001  1.00  0.00          Si  
+HETATM  104 SI03 SIO A   1      27.726   7.304  13.013  1.00  0.00          Si  
+HETATM  105 SI04 SIO A   1      25.212   8.715  12.023  1.00  0.00          Si  
+HETATM  106 SI05 SIO A   1      25.207  11.627  12.987  1.00  0.00          Si  
+HETATM  107 SI06 SIO A   1      27.702  13.090  11.986  1.00  0.00          Si  
+HETATM  108 SI07 SIO A   1      27.730  16.031  12.997  1.00  0.00          Si  
+HETATM  109 SI08 SIO A   1      25.205  17.468  12.007  1.00  0.00          Si  
+HETATM  110 SI09 SIO A   1      25.214  20.357  12.980  1.00  0.00          Si  
+HETATM  111 SI10 SIO A   1      27.697  21.820  11.980  1.00  0.00          Si  
+HETATM  112 SI11 SIO A   1      27.724  24.766  12.995  1.00  0.00          Si  
+HETATM  113 SI12 SIO A   1      25.201  26.210  12.004  1.00  0.00          Si  
+HETATM  114 SI13 SIO A   1      25.209  29.098  12.991  1.00  0.00          Si  
+HETATM  115 SI14 SIO A   1      27.700  30.546  11.972  1.00  0.00          Si  
+HETATM  116 SI15 SIO A   1      27.717  33.506  12.990  1.00  0.00          Si  
+HETATM  117 SI16 SIO A   1      25.202  34.946  12.004  1.00  0.00          Si  
+HETATM  118 SI17 SIO A   1      25.190  37.838  13.013  1.00  0.00          Si  
+HETATM  119 SI18 SIO A   1      27.708  39.277  11.993  1.00  0.00          Si  
+HETATM  120 SI19 SIO A   1      27.733  42.172  13.021  1.00  0.00          Si  
+HETATM  121 SI20 SIO A   1      30.244   0.022  11.962  1.00  0.00          Si  
+HETATM  122 SI21 SIO A   1      30.238   2.923  13.017  1.00  0.00          Si  
+HETATM  123 SI22 SIO A   1      32.754   4.377  12.000  1.00  0.00          Si  
+HETATM  124 SI23 SIO A   1      32.778   7.300  13.010  1.00  0.00          Si  
+HETATM  125 SI24 SIO A   1      30.247   8.715  12.026  1.00  0.00          Si  
+HETATM  126 SI25 SIO A   1      30.254  11.625  12.986  1.00  0.00          Si  
+HETATM  127 SI26 SIO A   1      32.746  13.093  11.990  1.00  0.00          Si  
+HETATM  128 SI27 SIO A   1      32.776  16.027  13.000  1.00  0.00          Si  
+HETATM  129 SI28 SIO A   1      30.250  17.465  12.012  1.00  0.00          Si  
+HETATM  130 SI29 SIO A   1      30.253  20.362  12.988  1.00  0.00          Si  
+HETATM  131 SI30 SIO A   1      32.755  21.822  11.989  1.00  0.00          Si  
+HETATM  132 SI31 SIO A   1      32.777  24.769  12.996  1.00  0.00          Si  
+HETATM  133 SI32 SIO A   1      30.254  26.197  12.010  1.00  0.00          Si  
+HETATM  134 SI33 SIO A   1      30.250  29.098  12.995  1.00  0.00          Si  
+HETATM  135 SI34 SIO A   1      32.751  30.570  11.997  1.00  0.00          Si  
+HETATM  136 SI35 SIO A   1      32.771  33.508  12.997  1.00  0.00          Si  
+HETATM  137 SI36 SIO A   1      30.254  34.935  12.014  1.00  0.00          Si  
+HETATM  138 SI37 SIO A   1      30.233  37.834  13.008  1.00  0.00          Si  
+HETATM  139 SI38 SIO A   1      32.748  39.284  11.997  1.00  0.00          Si  
+HETATM  140 SI39 SIO A   1      32.766  42.172  13.027  1.00  0.00          Si  
+HETATM  141 SI40 SIO A   1      35.291   0.023  11.976  1.00  0.00          Si  
+HETATM  142 SI41 SIO A   1      35.277   2.918  13.020  1.00  0.00          Si  
+HETATM  143 SI42 SIO A   1      37.762   4.368  11.978  1.00  0.00          Si  
+HETATM  144 SI43 SIO A   1      37.783   7.257  13.021  1.00  0.00          Si  
+HETATM  145 SI44 SIO A   1      35.284   8.740  11.999  1.00  0.00          Si  
+HETATM  146 SI45 SIO A   1      35.294  11.622  12.977  1.00  0.00          Si  
+HETATM  147 SI46 SIO A   1      37.753  13.080  11.966  1.00  0.00          Si  
+HETATM  148 SI47 SIO A   1      37.788  15.996  13.007  1.00  0.00          Si  
+HETATM  149 SI48 SIO A   1      35.291  17.466  11.998  1.00  0.00          Si  
+HETATM  150 SI49 SIO A   1      35.292  20.360  12.987  1.00  0.00          Si  
+HETATM  151 SI50 SIO A   1      37.760  21.824  11.967  1.00  0.00          Si  
+HETATM  152 SI51 SIO A   1      37.783  24.745  12.997  1.00  0.00          Si  
+HETATM  153 SI52 SIO A   1      35.295  26.210  11.988  1.00  0.00          Si  
+HETATM  154 SI53 SIO A   1      35.297  29.084  12.975  1.00  0.00          Si  
+HETATM  155 SI54 SIO A   1      37.750  30.555  11.966  1.00  0.00          Si  
+HETATM  156 SI55 SIO A   1      37.777  33.472  13.002  1.00  0.00          Si  
+HETATM  157 SI56 SIO A   1      35.285  34.948  11.997  1.00  0.00          Si  
+HETATM  158 SI57 SIO A   1      35.283  37.831  12.995  1.00  0.00          Si  
+HETATM  159 SI58 SIO A   1      37.757  39.294  11.983  1.00  0.00          Si  
+HETATM  160 SI59 SIO A   1      37.803  42.176  13.031  1.00  0.00          Si  
+HETATM  161 SI60 SIO A   1      -0.009   2.932  16.105  1.00  0.00          Si  
+HETATM  162 SI61 SIO A   1       0.000   5.836  17.166  1.00  0.00          Si  
+HETATM  163 SI62 SIO A   1       2.508   7.287  16.146  1.00  0.00          Si  
+HETATM  164 SI63 SIO A   1       2.477  10.177  17.157  1.00  0.00          Si  
+HETATM  165 SI64 SIO A   1      -0.001  11.633  16.104  1.00  0.00          Si  
+HETATM  166 SI65 SIO A   1      -0.021  14.549  17.156  1.00  0.00          Si  
+HETATM  167 SI66 SIO A   1       2.501  16.018  16.122  1.00  0.00          Si  
+HETATM  168 SI67 SIO A   1       2.474  18.923  17.153  1.00  0.00          Si  
+HETATM  169 SI68 SIO A   1      -0.003  20.379  16.094  1.00  0.00          Si  
+HETATM  170 SI69 SIO A   1      -0.023  23.283  17.154  1.00  0.00          Si  
+HETATM  171 SI70 SIO A   1       2.500  24.754  16.119  1.00  0.00          Si  
+HETATM  172 SI71 SIO A   1       2.475  27.662  17.149  1.00  0.00          Si  
+HETATM  173 SI72 SIO A   1      -0.004  29.117  16.094  1.00  0.00          Si  
+HETATM  174 SI73 SIO A   1      -0.022  32.022  17.157  1.00  0.00          Si  
+HETATM  175 SI74 SIO A   1       2.501  33.492  16.126  1.00  0.00          Si  
+HETATM  176 SI75 SIO A   1       2.479  36.405  17.147  1.00  0.00          Si  
+HETATM  177 SI76 SIO A   1      -0.004  37.868  16.084  1.00  0.00          Si  
+HETATM  178 SI77 SIO A   1      -0.017  40.757  17.145  1.00  0.00          Si  
+HETATM  179 SI78 SIO A   1       2.505  42.224  16.095  1.00  0.00          Si  
+HETATM  180 SI79 SIO A   1       2.478   1.526  17.185  1.00  0.00          Si  
+HETATM  181 SI80 SIO A   1       5.014   2.929  16.109  1.00  0.00          Si  
+HETATM  182 SI81 SIO A   1       5.014   5.835  17.177  1.00  0.00          Si  
+HETATM  183 SI82 SIO A   1       7.556   7.268  16.115  1.00  0.00          Si  
+HETATM  184 SI83 SIO A   1       7.550  10.176  17.148  1.00  0.00          Si  
+HETATM  185 SI84 SIO A   1       5.024  11.630  16.103  1.00  0.00          Si  
+HETATM  186 SI85 SIO A   1       5.039  14.536  17.123  1.00  0.00          Si  
+HETATM  187 SI86 SIO A   1       7.527  15.987  16.090  1.00  0.00          Si  
+HETATM  188 SI87 SIO A   1       7.550  18.920  17.138  1.00  0.00          Si  
+HETATM  189 SI88 SIO A   1       5.022  20.378  16.100  1.00  0.00          Si  
+HETATM  190 SI89 SIO A   1       5.039  23.275  17.127  1.00  0.00          Si  
+HETATM  191 SI90 SIO A   1       7.528  24.725  16.091  1.00  0.00          Si  
+HETATM  192 SI91 SIO A   1       7.551  27.660  17.136  1.00  0.00          Si  
+HETATM  193 SI92 SIO A   1       5.023  29.115  16.100  1.00  0.00          Si  
+HETATM  194 SI93 SIO A   1       5.036  32.013  17.132  1.00  0.00          Si  
+HETATM  195 SI94 SIO A   1       7.532  33.465  16.099  1.00  0.00          Si  
+HETATM  196 SI95 SIO A   1       7.552  36.405  17.131  1.00  0.00          Si  
+HETATM  197 SI96 SIO A   1       5.023  37.874  16.086  1.00  0.00          Si  
+HETATM  198 SI97 SIO A   1       5.041  40.750  17.119  1.00  0.00          Si  
+HETATM  199 SI98 SIO A   1       7.528  42.209  16.082  1.00  0.00          Si  
+HETATM  200 SI99 SIO A   1       7.542   1.528  17.168  1.00  0.00          Si  
+HETATM  201 SI00 SIO A   1      10.054   2.930  16.101  1.00  0.00          Si  
+HETATM  202 SI01 SIO A   1      10.060   5.830  17.179  1.00  0.00          Si  
+HETATM  203 SI02 SIO A   1      12.599   7.267  16.113  1.00  0.00          Si  
+HETATM  204 SI03 SIO A   1      12.598  10.175  17.149  1.00  0.00          Si  
+HETATM  205 SI04 SIO A   1      10.077  11.642  16.094  1.00  0.00          Si  
+HETATM  206 SI05 SIO A   1      10.087  14.534  17.123  1.00  0.00          Si  
+HETATM  207 SI06 SIO A   1      12.572  15.988  16.088  1.00  0.00          Si  
+HETATM  208 SI07 SIO A   1      12.600  18.921  17.138  1.00  0.00          Si  
+HETATM  209 SI08 SIO A   1      10.077  20.388  16.087  1.00  0.00          Si  
+HETATM  210 SI09 SIO A   1      10.087  23.271  17.125  1.00  0.00          Si  
+HETATM  211 SI10 SIO A   1      12.578  24.728  16.098  1.00  0.00          Si  
+HETATM  212 SI11 SIO A   1      12.599  27.658  17.139  1.00  0.00          Si  
+HETATM  213 SI12 SIO A   1      10.078  29.126  16.082  1.00  0.00          Si  
+HETATM  214 SI13 SIO A   1      10.084  32.008  17.130  1.00  0.00          Si  
+HETATM  215 SI14 SIO A   1      12.577  33.466  16.100  1.00  0.00          Si  
+HETATM  216 SI15 SIO A   1      12.598  36.405  17.132  1.00  0.00          Si  
+HETATM  217 SI16 SIO A   1      10.076  37.890  16.069  1.00  0.00          Si  
+HETATM  218 SI17 SIO A   1      10.085  40.747  17.116  1.00  0.00          Si  
+HETATM  219 SI18 SIO A   1      12.569  42.209  16.080  1.00  0.00          Si  
+HETATM  220 SI19 SIO A   1      12.583   1.526  17.167  1.00  0.00          Si  
+HETATM  221 SI20 SIO A   1      15.096   2.930  16.104  1.00  0.00          Si  
+HETATM  222 SI21 SIO A   1      15.101   5.828  17.181  1.00  0.00          Si  
+HETATM  223 SI22 SIO A   1      17.642   7.269  16.117  1.00  0.00          Si  
+HETATM  224 SI23 SIO A   1      17.640  10.175  17.149  1.00  0.00          Si  
+HETATM  225 SI24 SIO A   1      15.120  11.639  16.095  1.00  0.00          Si  
+HETATM  226 SI25 SIO A   1      15.129  14.534  17.123  1.00  0.00          Si  
+HETATM  227 SI26 SIO A   1      17.617  15.992  16.096  1.00  0.00          Si  
+HETATM  228 SI27 SIO A   1      17.640  18.922  17.140  1.00  0.00          Si  
+HETATM  229 SI28 SIO A   1      15.121  20.387  16.085  1.00  0.00          Si  
+HETATM  230 SI29 SIO A   1      15.127  23.273  17.131  1.00  0.00          Si  
+HETATM  231 SI30 SIO A   1      17.620  24.730  16.098  1.00  0.00          Si  
+HETATM  232 SI31 SIO A   1      17.640  27.658  17.141  1.00  0.00          Si  
+HETATM  233 SI32 SIO A   1      15.120  29.125  16.083  1.00  0.00          Si  
+HETATM  234 SI33 SIO A   1      15.127  32.009  17.130  1.00  0.00          Si  
+HETATM  235 SI34 SIO A   1      17.618  33.466  16.099  1.00  0.00          Si  
+HETATM  236 SI35 SIO A   1      17.640  36.405  17.133  1.00  0.00          Si  
+HETATM  237 SI36 SIO A   1      15.119  37.891  16.068  1.00  0.00          Si  
+HETATM  238 SI37 SIO A   1      15.127  40.747  17.116  1.00  0.00          Si  
+HETATM  239 SI38 SIO A   1      17.611  42.209  16.083  1.00  0.00          Si  
+HETATM  240 SI39 SIO A   1      17.624   1.526  17.167  1.00  0.00          Si  
+HETATM  241 SI40 SIO A   1      20.143   2.929  16.108  1.00  0.00          Si  
+HETATM  242 SI41 SIO A   1      20.146   5.828  17.175  1.00  0.00          Si  
+HETATM  243 SI42 SIO A   1      22.688   7.268  16.114  1.00  0.00          Si  
+HETATM  244 SI43 SIO A   1      22.685  10.175  17.150  1.00  0.00          Si  
+HETATM  245 SI44 SIO A   1      20.162  11.636  16.102  1.00  0.00          Si  
+HETATM  246 SI45 SIO A   1      20.170  14.537  17.128  1.00  0.00          Si  
+HETATM  247 SI46 SIO A   1      22.660  15.992  16.094  1.00  0.00          Si  
+HETATM  248 SI47 SIO A   1      22.682  18.922  17.140  1.00  0.00          Si  
+HETATM  249 SI48 SIO A   1      20.161  20.387  16.086  1.00  0.00          Si  
+HETATM  250 SI49 SIO A   1      20.168  23.273  17.129  1.00  0.00          Si  
+HETATM  251 SI50 SIO A   1      22.661  24.729  16.098  1.00  0.00          Si  
+HETATM  252 SI51 SIO A   1      22.682  27.658  17.140  1.00  0.00          Si  
+HETATM  253 SI52 SIO A   1      20.161  29.125  16.083  1.00  0.00          Si  
+HETATM  254 SI53 SIO A   1      20.170  32.008  17.127  1.00  0.00          Si  
+HETATM  255 SI54 SIO A   1      22.660  33.464  16.097  1.00  0.00          Si  
+HETATM  256 SI55 SIO A   1      22.683  36.406  17.131  1.00  0.00          Si  
+HETATM  257 SI56 SIO A   1      20.161  37.891  16.072  1.00  0.00          Si  
+HETATM  258 SI57 SIO A   1      20.169  40.750  17.120  1.00  0.00          Si  
+HETATM  259 SI58 SIO A   1      22.654  42.210  16.080  1.00  0.00          Si  
+HETATM  260 SI59 SIO A   1      22.665   1.525  17.173  1.00  0.00          Si  
+HETATM  261 SI60 SIO A   1      25.186   2.932  16.111  1.00  0.00          Si  
+HETATM  262 SI61 SIO A   1      25.186   5.826  17.182  1.00  0.00          Si  
+HETATM  263 SI62 SIO A   1      27.733   7.272  16.122  1.00  0.00          Si  
+HETATM  264 SI63 SIO A   1      27.733  10.175  17.150  1.00  0.00          Si  
+HETATM  265 SI64 SIO A   1      25.206  11.636  16.097  1.00  0.00          Si  
+HETATM  266 SI65 SIO A   1      25.214  14.533  17.123  1.00  0.00          Si  
+HETATM  267 SI66 SIO A   1      27.705  15.992  16.095  1.00  0.00          Si  
+HETATM  268 SI67 SIO A   1      27.730  18.922  17.140  1.00  0.00          Si  
+HETATM  269 SI68 SIO A   1      25.205  20.388  16.084  1.00  0.00          Si  
+HETATM  270 SI69 SIO A   1      25.213  23.272  17.127  1.00  0.00          Si  
+HETATM  271 SI70 SIO A   1      27.705  24.727  16.096  1.00  0.00          Si  
+HETATM  272 SI71 SIO A   1      27.730  27.659  17.138  1.00  0.00          Si  
+HETATM  273 SI72 SIO A   1      25.204  29.128  16.083  1.00  0.00          Si  
+HETATM  274 SI73 SIO A   1      25.214  32.008  17.129  1.00  0.00          Si  
+HETATM  275 SI74 SIO A   1      27.703  33.465  16.095  1.00  0.00          Si  
+HETATM  276 SI75 SIO A   1      27.731  36.407  17.130  1.00  0.00          Si  
+HETATM  277 SI76 SIO A   1      25.204  37.891  16.074  1.00  0.00          Si  
+HETATM  278 SI77 SIO A   1      25.210  40.750  17.121  1.00  0.00          Si  
+HETATM  279 SI78 SIO A   1      27.698  42.210  16.084  1.00  0.00          Si  
+HETATM  280 SI79 SIO A   1      27.708   1.527  17.170  1.00  0.00          Si  
+HETATM  281 SI80 SIO A   1      30.228   2.933  16.107  1.00  0.00          Si  
+HETATM  282 SI81 SIO A   1      30.232   5.830  17.182  1.00  0.00          Si  
+HETATM  283 SI82 SIO A   1      32.778   7.276  16.118  1.00  0.00          Si  
+HETATM  284 SI83 SIO A   1      32.792  10.182  17.147  1.00  0.00          Si  
+HETATM  285 SI84 SIO A   1      30.252  11.636  16.097  1.00  0.00          Si  
+HETATM  286 SI85 SIO A   1      30.265  14.532  17.121  1.00  0.00          Si  
+HETATM  287 SI86 SIO A   1      32.760  15.992  16.096  1.00  0.00          Si  
+HETATM  288 SI87 SIO A   1      32.794  18.925  17.134  1.00  0.00          Si  
+HETATM  289 SI88 SIO A   1      30.253  20.388  16.086  1.00  0.00          Si  
+HETATM  290 SI89 SIO A   1      30.262  23.271  17.127  1.00  0.00          Si  
+HETATM  291 SI90 SIO A   1      32.760  24.729  16.098  1.00  0.00          Si  
+HETATM  292 SI91 SIO A   1      32.794  27.663  17.134  1.00  0.00          Si  
+HETATM  293 SI92 SIO A   1      30.253  29.127  16.086  1.00  0.00          Si  
+HETATM  294 SI93 SIO A   1      30.262  32.007  17.127  1.00  0.00          Si  
+HETATM  295 SI94 SIO A   1      32.762  33.468  16.104  1.00  0.00          Si  
+HETATM  296 SI95 SIO A   1      32.789  36.407  17.130  1.00  0.00          Si  
+HETATM  297 SI96 SIO A   1      30.253  37.886  16.075  1.00  0.00          Si  
+HETATM  298 SI97 SIO A   1      30.253  40.747  17.119  1.00  0.00          Si  
+HETATM  299 SI98 SIO A   1      32.748  42.206  16.090  1.00  0.00          Si  
+HETATM  300 SI99 SIO A   1      32.755   1.525  17.166  1.00  0.00          Si  
+HETATM  301 SI00 SIO A   1      35.276   2.930  16.108  1.00  0.00          Si  
+HETATM  302 SI01 SIO A   1      35.277   5.833  17.177  1.00  0.00          Si  
+HETATM  303 SI02 SIO A   1      37.770   7.274  16.089  1.00  0.00          Si  
+HETATM  304 SI03 SIO A   1      37.770  10.168  17.143  1.00  0.00          Si  
+HETATM  305 SI04 SIO A   1      35.316  11.628  16.093  1.00  0.00          Si  
+HETATM  306 SI05 SIO A   1      35.310  14.521  17.127  1.00  0.00          Si  
+HETATM  307 SI06 SIO A   1      37.765  15.998  16.080  1.00  0.00          Si  
+HETATM  308 SI07 SIO A   1      37.769  18.907  17.137  1.00  0.00          Si  
+HETATM  309 SI08 SIO A   1      35.323  20.372  16.091  1.00  0.00          Si  
+HETATM  310 SI09 SIO A   1      35.310  23.261  17.129  1.00  0.00          Si  
+HETATM  311 SI10 SIO A   1      37.763  24.736  16.079  1.00  0.00          Si  
+HETATM  312 SI11 SIO A   1      37.766  27.647  17.135  1.00  0.00          Si  
+HETATM  313 SI12 SIO A   1      35.323  29.109  16.086  1.00  0.00          Si  
+HETATM  314 SI13 SIO A   1      35.306  31.996  17.135  1.00  0.00          Si  
+HETATM  315 SI14 SIO A   1      37.764  33.473  16.085  1.00  0.00          Si  
+HETATM  316 SI15 SIO A   1      37.762  36.391  17.128  1.00  0.00          Si  
+HETATM  317 SI16 SIO A   1      35.321  37.862  16.083  1.00  0.00          Si  
+HETATM  318 SI17 SIO A   1      35.294  40.735  17.124  1.00  0.00          Si  
+HETATM  319 SI18 SIO A   1      37.768  42.223  16.083  1.00  0.00          Si  
+HETATM  320 SI19 SIO A   1      37.763   1.506  17.181  1.00  0.00          Si  
+HETATM  321 SI20 SIO A   1       0.002   5.838  20.256  1.00  0.00          Si  
+HETATM  322 SI21 SIO A   1       0.002   8.745  21.272  1.00  0.00          Si  
+HETATM  323 SI22 SIO A   1       2.494  10.203  20.261  1.00  0.00          Si  
+HETATM  324 SI23 SIO A   1       2.515  13.102  21.264  1.00  0.00          Si  
+HETATM  325 SI24 SIO A   1      -0.025  14.548  20.253  1.00  0.00          Si  
+HETATM  326 SI25 SIO A   1       0.002  17.500  21.296  1.00  0.00          Si  
+HETATM  327 SI26 SIO A   1       2.485  18.937  20.272  1.00  0.00          Si  
+HETATM  328 SI27 SIO A   1       2.519  21.842  21.264  1.00  0.00          Si  
+HETATM  329 SI28 SIO A   1      -0.023  23.282  20.246  1.00  0.00          Si  
+HETATM  330 SI29 SIO A   1       0.002  26.214  21.285  1.00  0.00          Si  
+HETATM  331 SI30 SIO A   1       2.490  27.678  20.268  1.00  0.00          Si  
+HETATM  332 SI31 SIO A   1       2.511  30.569  21.269  1.00  0.00          Si  
+HETATM  333 SI32 SIO A   1      -0.020  32.022  20.243  1.00  0.00          Si  
+HETATM  334 SI33 SIO A   1       0.004  34.949  21.286  1.00  0.00          Si  
+HETATM  335 SI34 SIO A   1       2.483  36.409  20.272  1.00  0.00          Si  
+HETATM  336 SI35 SIO A   1       2.519  39.303  21.259  1.00  0.00          Si  
+HETATM  337 SI36 SIO A   1      -0.010  40.700  20.233  1.00  0.00          Si  
+HETATM  338 SI37 SIO A   1       0.016   0.010  21.299  1.00  0.00          Si  
+HETATM  339 SI38 SIO A   1       2.511   1.459  20.260  1.00  0.00          Si  
+HETATM  340 SI39 SIO A   1       2.512   4.396  21.272  1.00  0.00          Si  
+HETATM  341 SI40 SIO A   1       5.038   5.820  20.297  1.00  0.00          Si  
+HETATM  342 SI41 SIO A   1       5.045   8.723  21.276  1.00  0.00          Si  
+HETATM  343 SI42 SIO A   1       7.559  10.202  20.247  1.00  0.00          Si  
+HETATM  344 SI43 SIO A   1       7.561  13.100  21.256  1.00  0.00          Si  
+HETATM  345 SI44 SIO A   1       5.034  14.535  20.248  1.00  0.00          Si  
+HETATM  346 SI45 SIO A   1       5.046  17.464  21.299  1.00  0.00          Si  
+HETATM  347 SI46 SIO A   1       7.560  18.946  20.253  1.00  0.00          Si  
+HETATM  348 SI47 SIO A   1       7.562  21.845  21.262  1.00  0.00          Si  
+HETATM  349 SI48 SIO A   1       5.037  23.276  20.248  1.00  0.00          Si  
+HETATM  350 SI49 SIO A   1       5.044  26.209  21.299  1.00  0.00          Si  
+HETATM  351 SI50 SIO A   1       7.563  27.685  20.256  1.00  0.00          Si  
+HETATM  352 SI51 SIO A   1       7.566  30.575  21.279  1.00  0.00          Si  
+HETATM  353 SI52 SIO A   1       5.038  32.012  20.248  1.00  0.00          Si  
+HETATM  354 SI53 SIO A   1       5.043  34.938  21.300  1.00  0.00          Si  
+HETATM  355 SI54 SIO A   1       7.555  36.417  20.254  1.00  0.00          Si  
+HETATM  356 SI55 SIO A   1       7.560  39.305  21.256  1.00  0.00          Si  
+HETATM  357 SI56 SIO A   1       5.036  40.694  20.232  1.00  0.00          Si  
+HETATM  358 SI57 SIO A   1       5.055  -0.005  21.307  1.00  0.00          Si  
+HETATM  359 SI58 SIO A   1       7.564   1.466  20.242  1.00  0.00          Si  
+HETATM  360 SI59 SIO A   1       7.563   4.388  21.269  1.00  0.00          Si  
+HETATM  361 SI60 SIO A   1      10.081   5.821  20.295  1.00  0.00          Si  
+HETATM  362 SI61 SIO A   1      10.084   8.721  21.272  1.00  0.00          Si  
+HETATM  363 SI62 SIO A   1      12.604  10.198  20.248  1.00  0.00          Si  
+HETATM  364 SI63 SIO A   1      12.604  13.099  21.259  1.00  0.00          Si  
+HETATM  365 SI64 SIO A   1      10.080  14.542  20.248  1.00  0.00          Si  
+HETATM  366 SI65 SIO A   1      10.085  17.476  21.298  1.00  0.00          Si  
+HETATM  367 SI66 SIO A   1      12.612  18.951  20.254  1.00  0.00          Si  
+HETATM  368 SI67 SIO A   1      12.600  21.842  21.281  1.00  0.00          Si  
+HETATM  369 SI68 SIO A   1      10.089  23.279  20.243  1.00  0.00          Si  
+HETATM  370 SI69 SIO A   1      10.083  26.203  21.298  1.00  0.00          Si  
+HETATM  371 SI70 SIO A   1      12.599  27.687  20.257  1.00  0.00          Si  
+HETATM  372 SI71 SIO A   1      12.603  30.580  21.279  1.00  0.00          Si  
+HETATM  373 SI72 SIO A   1      10.082  32.014  20.244  1.00  0.00          Si  
+HETATM  374 SI73 SIO A   1      10.080  34.943  21.298  1.00  0.00          Si  
+HETATM  375 SI74 SIO A   1      12.601  36.416  20.255  1.00  0.00          Si  
+HETATM  376 SI75 SIO A   1      12.601  39.308  21.254  1.00  0.00          Si  
+HETATM  377 SI76 SIO A   1      10.075  40.698  20.229  1.00  0.00          Si  
+HETATM  378 SI77 SIO A   1      10.087   0.000  21.298  1.00  0.00          Si  
+HETATM  379 SI78 SIO A   1      12.603   1.464  20.243  1.00  0.00          Si  
+HETATM  380 SI79 SIO A   1      12.607   4.388  21.267  1.00  0.00          Si  
+HETATM  381 SI80 SIO A   1      15.124   5.824  20.297  1.00  0.00          Si  
+HETATM  382 SI81 SIO A   1      15.126   8.726  21.275  1.00  0.00          Si  
+HETATM  383 SI82 SIO A   1      17.644  10.203  20.248  1.00  0.00          Si  
+HETATM  384 SI83 SIO A   1      17.643  13.103  21.272  1.00  0.00          Si  
+HETATM  385 SI84 SIO A   1      15.127  14.544  20.245  1.00  0.00          Si  
+HETATM  386 SI85 SIO A   1      15.122  17.475  21.304  1.00  0.00          Si  
+HETATM  387 SI86 SIO A   1      17.637  18.953  20.257  1.00  0.00          Si  
+HETATM  388 SI87 SIO A   1      17.647  21.844  21.291  1.00  0.00          Si  
+HETATM  389 SI88 SIO A   1      15.126  23.280  20.247  1.00  0.00          Si  
+HETATM  390 SI89 SIO A   1      15.121  26.213  21.312  1.00  0.00          Si  
+HETATM  391 SI90 SIO A   1      17.643  27.683  20.257  1.00  0.00          Si  
+HETATM  392 SI91 SIO A   1      17.645  30.582  21.278  1.00  0.00          Si  
+HETATM  393 SI92 SIO A   1      15.121  32.011  20.243  1.00  0.00          Si  
+HETATM  394 SI93 SIO A   1      15.123  34.936  21.301  1.00  0.00          Si  
+HETATM  395 SI94 SIO A   1      17.646  36.419  20.257  1.00  0.00          Si  
+HETATM  396 SI95 SIO A   1      17.645  39.308  21.254  1.00  0.00          Si  
+HETATM  397 SI96 SIO A   1      15.119  40.699  20.229  1.00  0.00          Si  
+HETATM  398 SI97 SIO A   1      15.130   0.001  21.297  1.00  0.00          Si  
+HETATM  399 SI98 SIO A   1      17.643   1.467  20.240  1.00  0.00          Si  
+HETATM  400 SI99 SIO A   1      17.643   4.385  21.270  1.00  0.00          Si  
+HETATM  401 SI00 SIO A   1      20.161   5.825  20.283  1.00  0.00          Si  
+HETATM  402 SI01 SIO A   1      20.166   8.735  21.270  1.00  0.00          Si  
+HETATM  403 SI02 SIO A   1      22.690  10.201  20.250  1.00  0.00          Si  
+HETATM  404 SI03 SIO A   1      22.690  13.104  21.270  1.00  0.00          Si  
+HETATM  405 SI04 SIO A   1      20.166  14.542  20.249  1.00  0.00          Si  
+HETATM  406 SI05 SIO A   1      20.163  17.479  21.306  1.00  0.00          Si  
+HETATM  407 SI06 SIO A   1      22.684  18.949  20.256  1.00  0.00          Si  
+HETATM  408 SI07 SIO A   1      22.685  21.847  21.280  1.00  0.00          Si  
+HETATM  409 SI08 SIO A   1      20.162  23.277  20.244  1.00  0.00          Si  
+HETATM  410 SI09 SIO A   1      20.164  26.203  21.306  1.00  0.00          Si  
+HETATM  411 SI10 SIO A   1      22.687  27.685  20.257  1.00  0.00          Si  
+HETATM  412 SI11 SIO A   1      22.684  30.578  21.272  1.00  0.00          Si  
+HETATM  413 SI12 SIO A   1      20.161  32.011  20.241  1.00  0.00          Si  
+HETATM  414 SI13 SIO A   1      20.172  34.931  21.298  1.00  0.00          Si  
+HETATM  415 SI14 SIO A   1      22.689  36.419  20.255  1.00  0.00          Si  
+HETATM  416 SI15 SIO A   1      22.688  39.308  21.253  1.00  0.00          Si  
+HETATM  417 SI16 SIO A   1      20.168  40.711  20.231  1.00  0.00          Si  
+HETATM  418 SI17 SIO A   1      20.165   0.004  21.300  1.00  0.00          Si  
+HETATM  419 SI18 SIO A   1      22.690   1.475  20.243  1.00  0.00          Si  
+HETATM  420 SI19 SIO A   1      22.681   4.406  21.289  1.00  0.00          Si  
+HETATM  421 SI20 SIO A   1      25.206   5.815  20.302  1.00  0.00          Si  
+HETATM  422 SI21 SIO A   1      25.213   8.720  21.273  1.00  0.00          Si  
+HETATM  423 SI22 SIO A   1      27.735  10.200  20.249  1.00  0.00          Si  
+HETATM  424 SI23 SIO A   1      27.728  13.105  21.263  1.00  0.00          Si  
+HETATM  425 SI24 SIO A   1      25.210  14.538  20.245  1.00  0.00          Si  
+HETATM  426 SI25 SIO A   1      25.208  17.468  21.296  1.00  0.00          Si  
+HETATM  427 SI26 SIO A   1      27.732  18.948  20.255  1.00  0.00          Si  
+HETATM  428 SI27 SIO A   1      27.728  21.842  21.272  1.00  0.00          Si  
+HETATM  429 SI28 SIO A   1      25.205  23.277  20.243  1.00  0.00          Si  
+HETATM  430 SI29 SIO A   1      25.214  26.202  21.303  1.00  0.00          Si  
+HETATM  431 SI30 SIO A   1      27.730  27.681  20.254  1.00  0.00          Si  
+HETATM  432 SI31 SIO A   1      27.730  30.578  21.262  1.00  0.00          Si  
+HETATM  433 SI32 SIO A   1      25.206  32.014  20.245  1.00  0.00          Si  
+HETATM  434 SI33 SIO A   1      25.213  34.943  21.292  1.00  0.00          Si  
+HETATM  435 SI34 SIO A   1      27.741  36.419  20.256  1.00  0.00          Si  
+HETATM  436 SI35 SIO A   1      27.730  39.306  21.256  1.00  0.00          Si  
+HETATM  437 SI36 SIO A   1      25.213  40.708  20.232  1.00  0.00          Si  
+HETATM  438 SI37 SIO A   1      25.209   0.002  21.304  1.00  0.00          Si  
+HETATM  439 SI38 SIO A   1      27.724   1.473  20.239  1.00  0.00          Si  
+HETATM  440 SI39 SIO A   1      27.725   4.391  21.274  1.00  0.00          Si  
+HETATM  441 SI40 SIO A   1      30.245   5.822  20.297  1.00  0.00          Si  
+HETATM  442 SI41 SIO A   1      30.256   8.726  21.272  1.00  0.00          Si  
+HETATM  443 SI42 SIO A   1      32.786  10.200  20.244  1.00  0.00          Si  
+HETATM  444 SI43 SIO A   1      32.767  13.093  21.249  1.00  0.00          Si  
+HETATM  445 SI44 SIO A   1      30.255  14.537  20.247  1.00  0.00          Si  
+HETATM  446 SI45 SIO A   1      30.261  17.472  21.288  1.00  0.00          Si  
+HETATM  447 SI46 SIO A   1      32.787  18.942  20.247  1.00  0.00          Si  
+HETATM  448 SI47 SIO A   1      32.767  21.833  21.249  1.00  0.00          Si  
+HETATM  449 SI48 SIO A   1      30.253  23.279  20.246  1.00  0.00          Si  
+HETATM  450 SI49 SIO A   1      30.258  26.212  21.292  1.00  0.00          Si  
+HETATM  451 SI50 SIO A   1      32.793  27.680  20.250  1.00  0.00          Si  
+HETATM  452 SI51 SIO A   1      32.764  30.570  21.247  1.00  0.00          Si  
+HETATM  453 SI52 SIO A   1      30.257  32.017  20.243  1.00  0.00          Si  
+HETATM  454 SI53 SIO A   1      30.255  34.943  21.287  1.00  0.00          Si  
+HETATM  455 SI54 SIO A   1      32.781  36.415  20.252  1.00  0.00          Si  
+HETATM  456 SI55 SIO A   1      32.763  39.297  21.249  1.00  0.00          Si  
+HETATM  457 SI56 SIO A   1      30.251  40.706  20.232  1.00  0.00          Si  
+HETATM  458 SI57 SIO A   1      30.249   0.006  21.294  1.00  0.00          Si  
+HETATM  459 SI58 SIO A   1      32.770   1.467  20.240  1.00  0.00          Si  
+HETATM  460 SI59 SIO A   1      32.763   4.386  21.267  1.00  0.00          Si  
+HETATM  461 SI60 SIO A   1      35.284   5.825  20.284  1.00  0.00          Si  
+HETATM  462 SI61 SIO A   1      35.290   8.740  21.256  1.00  0.00          Si  
+HETATM  463 SI62 SIO A   1      37.778  10.220  20.235  1.00  0.00          Si  
+HETATM  464 SI63 SIO A   1      37.749  13.099  21.294  1.00  0.00          Si  
+HETATM  465 SI64 SIO A   1      35.286  14.544  20.252  1.00  0.00          Si  
+HETATM  466 SI65 SIO A   1      35.288  17.477  21.262  1.00  0.00          Si  
+HETATM  467 SI66 SIO A   1      37.785  18.944  20.238  1.00  0.00          Si  
+HETATM  468 SI67 SIO A   1      37.744  21.828  21.292  1.00  0.00          Si  
+HETATM  469 SI68 SIO A   1      35.285  23.283  20.248  1.00  0.00          Si  
+HETATM  470 SI69 SIO A   1      35.289  26.209  21.263  1.00  0.00          Si  
+HETATM  471 SI70 SIO A   1      37.791  27.680  20.243  1.00  0.00          Si  
+HETATM  472 SI71 SIO A   1      37.744  30.562  21.289  1.00  0.00          Si  
+HETATM  473 SI72 SIO A   1      35.293  32.015  20.254  1.00  0.00          Si  
+HETATM  474 SI73 SIO A   1      35.292  34.944  21.266  1.00  0.00          Si  
+HETATM  475 SI74 SIO A   1      37.787  36.413  20.238  1.00  0.00          Si  
+HETATM  476 SI75 SIO A   1      37.757  39.280  21.285  1.00  0.00          Si  
+HETATM  477 SI76 SIO A   1      35.274  40.695  20.241  1.00  0.00          Si  
+HETATM  478 SI77 SIO A   1      35.282  -0.002  21.281  1.00  0.00          Si  
+HETATM  479 SI78 SIO A   1      37.788   1.463  20.241  1.00  0.00          Si  
+HETATM  480 SI79 SIO A   1      37.760   4.377  21.283  1.00  0.00          Si  
+HETATM  481 OB00 SIO A   1       0.040   1.626  12.031  1.00  0.00           O  
+HETATM  482 OB01 SIO A   1       1.422  42.939  12.118  1.00  0.00           O  
+HETATM  483 OB02 SIO A   1      38.904  42.911  12.101  1.00  0.00           O  
+HETATM  484 OB03 SIO A   1       1.103   3.606  12.056  1.00  0.00           O  
+HETATM  485 OB04 SIO A   1      39.217   3.658  12.105  1.00  0.00           O  
+HETATM  486 OB05 SIO A   1       0.071   2.457  14.565  1.00  0.00           O  
+HETATM  487 OB06 SIO A   1       2.534   6.000  12.063  1.00  0.00           O  
+HETATM  488 OB07 SIO A   1       3.933   3.650  12.091  1.00  0.00           O  
+HETATM  489 OB08 SIO A   1       1.451   8.004  12.011  1.00  0.00           O  
+HETATM  490 OB09 SIO A   1       3.599   7.984  12.040  1.00  0.00           O  
+HETATM  491 OB10 SIO A   1       2.550   7.679  14.585  1.00  0.00           O  
+HETATM  492 OB11 SIO A   1       0.033  10.030  12.931  1.00  0.00           O  
+HETATM  493 OB12 SIO A   1      38.908   7.985  12.112  1.00  0.00           O  
+HETATM  494 OB13 SIO A   1       1.086  12.382  12.071  1.00  0.00           O  
+HETATM  495 OB14 SIO A   1      39.219  12.408  12.109  1.00  0.00           O  
+HETATM  496 OB15 SIO A   1       0.040  11.207  14.555  1.00  0.00           O  
+HETATM  497 OB16 SIO A   1       2.538  14.718  12.054  1.00  0.00           O  
+HETATM  498 OB17 SIO A   1       3.959  12.409  12.100  1.00  0.00           O  
+HETATM  499 OB18 SIO A   1       1.441  16.734  12.037  1.00  0.00           O  
+HETATM  500 OB19 SIO A   1       3.610  16.703  12.046  1.00  0.00           O  
+HETATM  501 OB20 SIO A   1       2.558  16.416  14.570  1.00  0.00           O  
+HETATM  502 OB21 SIO A   1       0.033  18.753  12.950  1.00  0.00           O  
+HETATM  503 OB22 SIO A   1      38.912  16.728  12.098  1.00  0.00           O  
+HETATM  504 OB23 SIO A   1       1.093  21.114  12.082  1.00  0.00           O  
+HETATM  505 OB24 SIO A   1      39.214  21.136  12.126  1.00  0.00           O  
+HETATM  506 OB25 SIO A   1       0.039  19.932  14.551  1.00  0.00           O  
+HETATM  507 OB26 SIO A   1       2.542  23.444  12.064  1.00  0.00           O  
+HETATM  508 OB27 SIO A   1       3.965  21.143  12.089  1.00  0.00           O  
+HETATM  509 OB28 SIO A   1       1.423  25.462  12.046  1.00  0.00           O  
+HETATM  510 OB29 SIO A   1       3.614  25.438  12.070  1.00  0.00           O  
+HETATM  511 OB30 SIO A   1       2.561  25.147  14.568  1.00  0.00           O  
+HETATM  512 OB31 SIO A   1       0.034  27.494  12.952  1.00  0.00           O  
+HETATM  513 OB32 SIO A   1      38.929  25.460  12.111  1.00  0.00           O  
+HETATM  514 OB33 SIO A   1       1.098  29.831  12.074  1.00  0.00           O  
+HETATM  515 OB34 SIO A   1      39.211  29.873  12.124  1.00  0.00           O  
+HETATM  516 OB35 SIO A   1       0.042  28.662  14.553  1.00  0.00           O  
+HETATM  517 OB36 SIO A   1       2.535  32.185  12.060  1.00  0.00           O  
+HETATM  518 OB37 SIO A   1       3.963  29.879  12.086  1.00  0.00           O  
+HETATM  519 OB38 SIO A   1       1.429  34.194  12.011  1.00  0.00           O  
+HETATM  520 OB39 SIO A   1       3.614  34.170  12.056  1.00  0.00           O  
+HETATM  521 OB40 SIO A   1       2.557  33.869  14.569  1.00  0.00           O  
+HETATM  522 OB41 SIO A   1       0.043  36.239  12.938  1.00  0.00           O  
+HETATM  523 OB42 SIO A   1      38.922  34.177  12.108  1.00  0.00           O  
+HETATM  524 OB43 SIO A   1       1.086  38.558  12.048  1.00  0.00           O  
+HETATM  525 OB44 SIO A   1      39.221  38.607  12.108  1.00  0.00           O  
+HETATM  526 OB45 SIO A   1       0.045  37.378  14.553  1.00  0.00           O  
+HETATM  527 OB46 SIO A   1       2.546  40.893  12.060  1.00  0.00           O  
+HETATM  528 OB47 SIO A   1       3.960  38.596  12.075  1.00  0.00           O  
+HETATM  529 OB48 SIO A   1       3.948  42.909  12.905  1.00  0.00           O  
+HETATM  530 OB49 SIO A   1       2.559  41.713  14.574  1.00  0.00           O  
+HETATM  531 OB50 SIO A   1       5.058   1.612  12.091  1.00  0.00           O  
+HETATM  532 OB51 SIO A   1       6.438  42.924  12.127  1.00  0.00           O  
+HETATM  533 OB52 SIO A   1       6.480   3.637  12.955  1.00  0.00           O  
+HETATM  534 OB53 SIO A   1       5.081   2.480  14.565  1.00  0.00           O  
+HETATM  535 OB54 SIO A   1       7.579   5.983  12.071  1.00  0.00           O  
+HETATM  536 OB55 SIO A   1       8.968   3.658  12.102  1.00  0.00           O  
+HETATM  537 OB56 SIO A   1       6.468   7.989  12.043  1.00  0.00           O  
+HETATM  538 OB57 SIO A   1       8.650   7.976  12.034  1.00  0.00           O  
+HETATM  539 OB58 SIO A   1       7.589   7.699  14.570  1.00  0.00           O  
+HETATM  540 OB59 SIO A   1       5.056  10.021  12.953  1.00  0.00           O  
+HETATM  541 OB60 SIO A   1       6.457  12.408  12.970  1.00  0.00           O  
+HETATM  542 OB61 SIO A   1       5.060  11.225  14.550  1.00  0.00           O  
+HETATM  543 OB62 SIO A   1       7.576  14.688  12.087  1.00  0.00           O  
+HETATM  544 OB63 SIO A   1       8.988  12.417  12.110  1.00  0.00           O  
+HETATM  545 OB64 SIO A   1       6.452  16.727  12.056  1.00  0.00           O  
+HETATM  546 OB65 SIO A   1       8.659  16.715  12.065  1.00  0.00           O  
+HETATM  547 OB66 SIO A   1       7.592  16.431  14.555  1.00  0.00           O  
+HETATM  548 OB67 SIO A   1       5.064  18.760  12.952  1.00  0.00           O  
+HETATM  549 OB68 SIO A   1       6.451  21.134  12.960  1.00  0.00           O  
+HETATM  550 OB69 SIO A   1       5.065  19.944  14.556  1.00  0.00           O  
+HETATM  551 OB70 SIO A   1       7.574  23.414  12.106  1.00  0.00           O  
+HETATM  552 OB71 SIO A   1       8.988  21.156  12.109  1.00  0.00           O  
+HETATM  553 OB72 SIO A   1       6.451  25.462  12.034  1.00  0.00           O  
+HETATM  554 OB73 SIO A   1       8.661  25.456  12.063  1.00  0.00           O  
+HETATM  555 OB74 SIO A   1       7.593  25.156  14.553  1.00  0.00           O  
+HETATM  556 OB75 SIO A   1       5.065  27.493  12.954  1.00  0.00           O  
+HETATM  557 OB76 SIO A   1       6.449  29.865  12.951  1.00  0.00           O  
+HETATM  558 OB77 SIO A   1       5.065  28.674  14.557  1.00  0.00           O  
+HETATM  559 OB78 SIO A   1       7.570  32.164  12.091  1.00  0.00           O  
+HETATM  560 OB79 SIO A   1       8.978  29.882  12.119  1.00  0.00           O  
+HETATM  561 OB80 SIO A   1       6.459  34.188  12.020  1.00  0.00           O  
+HETATM  562 OB81 SIO A   1       8.656  34.183  12.028  1.00  0.00           O  
+HETATM  563 OB82 SIO A   1       7.590  33.883  14.556  1.00  0.00           O  
+HETATM  564 OB83 SIO A   1       5.059  36.233  12.950  1.00  0.00           O  
+HETATM  565 OB84 SIO A   1       6.456  38.574  12.946  1.00  0.00           O  
+HETATM  566 OB85 SIO A   1       5.063  37.383  14.558  1.00  0.00           O  
+HETATM  567 OB86 SIO A   1       7.577  40.884  12.064  1.00  0.00           O  
+HETATM  568 OB87 SIO A   1       8.984  38.597  12.094  1.00  0.00           O  
+HETATM  569 OB88 SIO A   1       8.997  42.910  12.906  1.00  0.00           O  
+HETATM  570 OB89 SIO A   1       7.613  41.717  14.561  1.00  0.00           O  
+HETATM  571 OB90 SIO A   1      10.105   1.617  12.089  1.00  0.00           O  
+HETATM  572 OB91 SIO A   1      11.475  42.926  12.133  1.00  0.00           O  
+HETATM  573 OB92 SIO A   1      11.522   3.633  12.954  1.00  0.00           O  
+HETATM  574 OB93 SIO A   1      10.132   2.473  14.563  1.00  0.00           O  
+HETATM  575 OB94 SIO A   1      12.621   5.974  12.079  1.00  0.00           O  
+HETATM  576 OB95 SIO A   1      14.015   3.652  12.095  1.00  0.00           O  
+HETATM  577 OB96 SIO A   1      11.502   7.989  12.051  1.00  0.00           O  
+HETATM  578 OB97 SIO A   1      13.701   7.980  12.059  1.00  0.00           O  
+HETATM  579 OB98 SIO A   1      12.630   7.699  14.569  1.00  0.00           O  
+HETATM  580 OB99 SIO A   1      10.104  10.028  12.949  1.00  0.00           O  
+HETATM  581 OB00 SIO A   1      11.494  12.404  12.960  1.00  0.00           O  
+HETATM  582 OB01 SIO A   1      10.108  11.212  14.549  1.00  0.00           O  
+HETATM  583 OB02 SIO A   1      12.610  14.679  12.105  1.00  0.00           O  
+HETATM  584 OB03 SIO A   1      14.028  12.412  12.107  1.00  0.00           O  
+HETATM  585 OB04 SIO A   1      11.499  16.731  12.041  1.00  0.00           O  
+HETATM  586 OB05 SIO A   1      13.699  16.732  12.067  1.00  0.00           O  
+HETATM  587 OB06 SIO A   1      12.631  16.430  14.553  1.00  0.00           O  
+HETATM  588 OB07 SIO A   1      10.100  18.758  12.955  1.00  0.00           O  
+HETATM  589 OB08 SIO A   1      11.491  21.137  12.957  1.00  0.00           O  
+HETATM  590 OB09 SIO A   1      10.107  19.940  14.548  1.00  0.00           O  
+HETATM  591 OB10 SIO A   1      12.610  23.431  12.085  1.00  0.00           O  
+HETATM  592 OB11 SIO A   1      14.023  21.156  12.122  1.00  0.00           O  
+HETATM  593 OB12 SIO A   1      11.507  25.454  12.024  1.00  0.00           O  
+HETATM  594 OB13 SIO A   1      13.695  25.451  12.032  1.00  0.00           O  
+HETATM  595 OB14 SIO A   1      12.630  25.157  14.558  1.00  0.00           O  
+HETATM  596 OB15 SIO A   1      10.101  27.490  12.960  1.00  0.00           O  
+HETATM  597 OB16 SIO A   1      11.502  29.862  12.962  1.00  0.00           O  
+HETATM  598 OB17 SIO A   1      10.107  28.670  14.543  1.00  0.00           O  
+HETATM  599 OB18 SIO A   1      12.618  32.167  12.083  1.00  0.00           O  
+HETATM  600 OB19 SIO A   1      14.020  29.876  12.118  1.00  0.00           O  
+HETATM  601 OB20 SIO A   1      11.497  34.182  12.039  1.00  0.00           O  
+HETATM  602 OB21 SIO A   1      13.709  34.174  12.034  1.00  0.00           O  
+HETATM  603 OB22 SIO A   1      12.631  33.883  14.558  1.00  0.00           O  
+HETATM  604 OB23 SIO A   1      10.097  36.232  12.957  1.00  0.00           O  
+HETATM  605 OB24 SIO A   1      11.504  38.575  12.950  1.00  0.00           O  
+HETATM  606 OB25 SIO A   1      10.104  37.375  14.549  1.00  0.00           O  
+HETATM  607 OB26 SIO A   1      12.619  40.883  12.066  1.00  0.00           O  
+HETATM  608 OB27 SIO A   1      14.021  38.591  12.094  1.00  0.00           O  
+HETATM  609 OB28 SIO A   1      14.040  42.913  12.917  1.00  0.00           O  
+HETATM  610 OB29 SIO A   1      12.654  41.719  14.559  1.00  0.00           O  
+HETATM  611 OB30 SIO A   1      15.141   1.619  12.058  1.00  0.00           O  
+HETATM  612 OB31 SIO A   1      16.530  42.943  12.138  1.00  0.00           O  
+HETATM  613 OB32 SIO A   1      16.556   3.632  12.941  1.00  0.00           O  
+HETATM  614 OB33 SIO A   1      15.176   2.474  14.564  1.00  0.00           O  
+HETATM  615 OB34 SIO A   1      17.654   5.984  12.065  1.00  0.00           O  
+HETATM  616 OB35 SIO A   1      19.061   3.656  12.094  1.00  0.00           O  
+HETATM  617 OB36 SIO A   1      16.551   7.982  12.027  1.00  0.00           O  
+HETATM  618 OB37 SIO A   1      18.723   7.979  12.045  1.00  0.00           O  
+HETATM  619 OB38 SIO A   1      17.670   7.700  14.571  1.00  0.00           O  
+HETATM  620 OB39 SIO A   1      15.140  10.027  12.946  1.00  0.00           O  
+HETATM  621 OB40 SIO A   1      16.538  12.403  12.962  1.00  0.00           O  
+HETATM  622 OB41 SIO A   1      15.150  11.215  14.548  1.00  0.00           O  
+HETATM  623 OB42 SIO A   1      17.656  14.698  12.077  1.00  0.00           O  
+HETATM  624 OB43 SIO A   1      19.076  12.424  12.104  1.00  0.00           O  
+HETATM  625 OB44 SIO A   1      16.545  16.720  12.028  1.00  0.00           O  
+HETATM  626 OB45 SIO A   1      18.739  16.716  12.052  1.00  0.00           O  
+HETATM  627 OB46 SIO A   1      17.674  16.427  14.557  1.00  0.00           O  
+HETATM  628 OB47 SIO A   1      15.142  18.754  12.961  1.00  0.00           O  
+HETATM  629 OB48 SIO A   1      16.540  21.135  12.963  1.00  0.00           O  
+HETATM  630 OB49 SIO A   1      15.147  19.943  14.542  1.00  0.00           O  
+HETATM  631 OB50 SIO A   1      17.660  23.432  12.080  1.00  0.00           O  
+HETATM  632 OB51 SIO A   1      19.066  21.152  12.120  1.00  0.00           O  
+HETATM  633 OB52 SIO A   1      16.543  25.453  12.044  1.00  0.00           O  
+HETATM  634 OB53 SIO A   1      18.746  25.445  12.037  1.00  0.00           O  
+HETATM  635 OB54 SIO A   1      17.671  25.156  14.558  1.00  0.00           O  
+HETATM  636 OB55 SIO A   1      15.138  27.490  12.960  1.00  0.00           O  
+HETATM  637 OB56 SIO A   1      16.545  29.865  12.963  1.00  0.00           O  
+HETATM  638 OB57 SIO A   1      15.145  28.669  14.544  1.00  0.00           O  
+HETATM  639 OB58 SIO A   1      17.662  32.168  12.082  1.00  0.00           O  
+HETATM  640 OB59 SIO A   1      19.061  29.873  12.118  1.00  0.00           O  
+HETATM  641 OB60 SIO A   1      16.537  34.184  12.042  1.00  0.00           O  
+HETATM  642 OB61 SIO A   1      18.748  34.174  12.029  1.00  0.00           O  
+HETATM  643 OB62 SIO A   1      17.672  33.884  14.557  1.00  0.00           O  
+HETATM  644 OB63 SIO A   1      15.144  36.234  12.958  1.00  0.00           O  
+HETATM  645 OB64 SIO A   1      16.548  38.573  12.953  1.00  0.00           O  
+HETATM  646 OB65 SIO A   1      15.148  37.373  14.549  1.00  0.00           O  
+HETATM  647 OB66 SIO A   1      17.680  40.874  12.079  1.00  0.00           O  
+HETATM  648 OB67 SIO A   1      19.075  38.590  12.070  1.00  0.00           O  
+HETATM  649 OB68 SIO A   1      19.075  42.913  12.918  1.00  0.00           O  
+HETATM  650 OB69 SIO A   1      17.699  41.718  14.562  1.00  0.00           O  
+HETATM  651 OB70 SIO A   1      20.192   1.615  12.065  1.00  0.00           O  
+HETATM  652 OB71 SIO A   1      21.560  42.943  12.149  1.00  0.00           O  
+HETATM  653 OB72 SIO A   1      21.592   3.633  12.936  1.00  0.00           O  
+HETATM  654 OB73 SIO A   1      20.215   2.476  14.568  1.00  0.00           O  
+HETATM  655 OB74 SIO A   1      22.692   5.970  12.092  1.00  0.00           O  
+HETATM  656 OB75 SIO A   1      24.102   3.641  12.086  1.00  0.00           O  
+HETATM  657 OB76 SIO A   1      21.590   7.997  12.035  1.00  0.00           O  
+HETATM  658 OB77 SIO A   1      23.772   7.999  12.056  1.00  0.00           O  
+HETATM  659 OB78 SIO A   1      22.708   7.699  14.568  1.00  0.00           O  
+HETATM  660 OB79 SIO A   1      20.186  10.030  12.940  1.00  0.00           O  
+HETATM  661 OB80 SIO A   1      21.569  12.403  12.949  1.00  0.00           O  
+HETATM  662 OB81 SIO A   1      20.190  11.213  14.555  1.00  0.00           O  
+HETATM  663 OB82 SIO A   1      22.696  14.692  12.089  1.00  0.00           O  
+HETATM  664 OB83 SIO A   1      24.110  12.417  12.113  1.00  0.00           O  
+HETATM  665 OB84 SIO A   1      21.590  16.726  12.030  1.00  0.00           O  
+HETATM  666 OB85 SIO A   1      23.778  16.723  12.034  1.00  0.00           O  
+HETATM  667 OB86 SIO A   1      22.712  16.428  14.555  1.00  0.00           O  
+HETATM  668 OB87 SIO A   1      20.182  18.755  12.959  1.00  0.00           O  
+HETATM  669 OB88 SIO A   1      21.582  21.134  12.961  1.00  0.00           O  
+HETATM  670 OB89 SIO A   1      20.189  19.941  14.544  1.00  0.00           O  
+HETATM  671 OB90 SIO A   1      22.702  23.433  12.080  1.00  0.00           O  
+HETATM  672 OB91 SIO A   1      24.106  21.146  12.121  1.00  0.00           O  
+HETATM  673 OB92 SIO A   1      21.582  25.453  12.046  1.00  0.00           O  
+HETATM  674 OB93 SIO A   1      23.786  25.444  12.034  1.00  0.00           O  
+HETATM  675 OB94 SIO A   1      22.712  25.157  14.558  1.00  0.00           O  
+HETATM  676 OB95 SIO A   1      20.180  27.491  12.962  1.00  0.00           O  
+HETATM  677 OB96 SIO A   1      21.589  29.864  12.964  1.00  0.00           O  
+HETATM  678 OB97 SIO A   1      20.186  28.668  14.544  1.00  0.00           O  
+HETATM  679 OB98 SIO A   1      22.696  32.160  12.093  1.00  0.00           O  
+HETATM  680 OB99 SIO A   1      24.104  29.868  12.114  1.00  0.00           O  
+HETATM  681 OB00 SIO A   1      21.570  34.175  12.052  1.00  0.00           O  
+HETATM  682 OB01 SIO A   1      23.794  34.175  12.055  1.00  0.00           O  
+HETATM  683 OB02 SIO A   1      22.711  33.885  14.557  1.00  0.00           O  
+HETATM  684 OB03 SIO A   1      20.175  36.238  12.951  1.00  0.00           O  
+HETATM  685 OB04 SIO A   1      21.580  38.580  12.941  1.00  0.00           O  
+HETATM  686 OB05 SIO A   1      20.186  37.372  14.555  1.00  0.00           O  
+HETATM  687 OB06 SIO A   1      22.706  40.868  12.088  1.00  0.00           O  
+HETATM  688 OB07 SIO A   1      24.127  38.591  12.065  1.00  0.00           O  
+HETATM  689 OB08 SIO A   1      24.127  42.918  12.914  1.00  0.00           O  
+HETATM  690 OB09 SIO A   1      22.737  41.723  14.556  1.00  0.00           O  
+HETATM  691 OB10 SIO A   1      25.215   1.628  12.046  1.00  0.00           O  
+HETATM  692 OB11 SIO A   1      26.607  42.919  12.139  1.00  0.00           O  
+HETATM  693 OB12 SIO A   1      26.634   3.635  12.933  1.00  0.00           O  
+HETATM  694 OB13 SIO A   1      25.255   2.475  14.570  1.00  0.00           O  
+HETATM  695 OB14 SIO A   1      27.738   5.996  12.052  1.00  0.00           O  
+HETATM  696 OB15 SIO A   1      29.144   3.662  12.099  1.00  0.00           O  
+HETATM  697 OB16 SIO A   1      26.648   7.981  12.016  1.00  0.00           O  
+HETATM  698 OB17 SIO A   1      28.811   7.977  12.018  1.00  0.00           O  
+HETATM  699 OB18 SIO A   1      27.747   7.697  14.573  1.00  0.00           O  
+HETATM  700 OB19 SIO A   1      25.221  10.026  12.942  1.00  0.00           O  
+HETATM  701 OB20 SIO A   1      26.620  12.406  12.958  1.00  0.00           O  
+HETATM  702 OB21 SIO A   1      25.227  11.216  14.548  1.00  0.00           O  
+HETATM  703 OB22 SIO A   1      27.740  14.701  12.073  1.00  0.00           O  
+HETATM  704 OB23 SIO A   1      29.155  12.415  12.115  1.00  0.00           O  
+HETATM  705 OB24 SIO A   1      26.630  16.719  12.045  1.00  0.00           O  
+HETATM  706 OB25 SIO A   1      28.826  16.716  12.032  1.00  0.00           O  
+HETATM  707 OB26 SIO A   1      27.749  16.429  14.557  1.00  0.00           O  
+HETATM  708 OB27 SIO A   1      25.219  18.755  12.959  1.00  0.00           O  
+HETATM  709 OB28 SIO A   1      26.627  21.136  12.966  1.00  0.00           O  
+HETATM  710 OB29 SIO A   1      25.227  19.940  14.542  1.00  0.00           O  
+HETATM  711 OB30 SIO A   1      27.742  23.427  12.086  1.00  0.00           O  
+HETATM  712 OB31 SIO A   1      29.148  21.141  12.116  1.00  0.00           O  
+HETATM  713 OB32 SIO A   1      26.617  25.450  12.055  1.00  0.00           O  
+HETATM  714 OB33 SIO A   1      28.834  25.446  12.053  1.00  0.00           O  
+HETATM  715 OB34 SIO A   1      27.750  25.158  14.557  1.00  0.00           O  
+HETATM  716 OB35 SIO A   1      25.223  27.495  12.958  1.00  0.00           O  
+HETATM  717 OB36 SIO A   1      26.629  29.864  12.959  1.00  0.00           O  
+HETATM  718 OB37 SIO A   1      25.228  28.664  14.547  1.00  0.00           O  
+HETATM  719 OB38 SIO A   1      27.737  32.152  12.109  1.00  0.00           O  
+HETATM  720 OB39 SIO A   1      29.151  29.863  12.100  1.00  0.00           O  
+HETATM  721 OB40 SIO A   1      26.618  34.187  12.033  1.00  0.00           O  
+HETATM  722 OB41 SIO A   1      28.833  34.186  12.055  1.00  0.00           O  
+HETATM  723 OB42 SIO A   1      27.752  33.884  14.554  1.00  0.00           O  
+HETATM  724 OB43 SIO A   1      25.219  36.235  12.954  1.00  0.00           O  
+HETATM  725 OB44 SIO A   1      26.619  38.579  12.942  1.00  0.00           O  
+HETATM  726 OB45 SIO A   1      25.227  37.373  14.557  1.00  0.00           O  
+HETATM  727 OB46 SIO A   1      27.747  40.881  12.059  1.00  0.00           O  
+HETATM  728 OB47 SIO A   1      29.162  38.603  12.088  1.00  0.00           O  
+HETATM  729 OB48 SIO A   1      29.169  42.913  12.901  1.00  0.00           O  
+HETATM  730 OB49 SIO A   1      27.777  41.718  14.562  1.00  0.00           O  
+HETATM  731 OB50 SIO A   1      30.258   1.622  12.082  1.00  0.00           O  
+HETATM  732 OB51 SIO A   1      31.658  42.915  12.114  1.00  0.00           O  
+HETATM  733 OB52 SIO A   1      31.681   3.638  12.941  1.00  0.00           O  
+HETATM  734 OB53 SIO A   1      30.293   2.473  14.568  1.00  0.00           O  
+HETATM  735 OB54 SIO A   1      32.777   5.987  12.059  1.00  0.00           O  
+HETATM  736 OB55 SIO A   1      34.188   3.657  12.095  1.00  0.00           O  
+HETATM  737 OB56 SIO A   1      31.680   7.978  12.041  1.00  0.00           O  
+HETATM  738 OB57 SIO A   1      33.862   7.986  12.030  1.00  0.00           O  
+HETATM  739 OB58 SIO A   1      32.767   7.697  14.570  1.00  0.00           O  
+HETATM  740 OB59 SIO A   1      30.252  10.024  12.946  1.00  0.00           O  
+HETATM  741 OB60 SIO A   1      31.662  12.411  12.958  1.00  0.00           O  
+HETATM  742 OB61 SIO A   1      30.259  11.216  14.548  1.00  0.00           O  
+HETATM  743 OB62 SIO A   1      32.779  14.705  12.064  1.00  0.00           O  
+HETATM  744 OB63 SIO A   1      34.197  12.412  12.106  1.00  0.00           O  
+HETATM  745 OB64 SIO A   1      31.676  16.716  12.047  1.00  0.00           O  
+HETATM  746 OB65 SIO A   1      33.865  16.721  12.034  1.00  0.00           O  
+HETATM  747 OB66 SIO A   1      32.768  16.432  14.558  1.00  0.00           O  
+HETATM  748 OB67 SIO A   1      30.261  18.760  12.952  1.00  0.00           O  
+HETATM  749 OB68 SIO A   1      31.667  21.138  12.954  1.00  0.00           O  
+HETATM  750 OB69 SIO A   1      30.263  19.937  14.546  1.00  0.00           O  
+HETATM  751 OB70 SIO A   1      32.772  23.434  12.083  1.00  0.00           O  
+HETATM  752 OB71 SIO A   1      34.201  21.126  12.080  1.00  0.00           O  
+HETATM  753 OB72 SIO A   1      31.679  25.450  12.031  1.00  0.00           O  
+HETATM  754 OB73 SIO A   1      33.869  25.464  12.036  1.00  0.00           O  
+HETATM  755 OB74 SIO A   1      32.766  25.159  14.557  1.00  0.00           O  
+HETATM  756 OB75 SIO A   1      30.255  27.496  12.946  1.00  0.00           O  
+HETATM  757 OB76 SIO A   1      31.666  29.867  12.950  1.00  0.00           O  
+HETATM  758 OB77 SIO A   1      30.262  28.665  14.550  1.00  0.00           O  
+HETATM  759 OB78 SIO A   1      32.771  32.184  12.059  1.00  0.00           O  
+HETATM  760 OB79 SIO A   1      34.194  29.871  12.108  1.00  0.00           O  
+HETATM  761 OB80 SIO A   1      31.678  34.176  12.012  1.00  0.00           O  
+HETATM  762 OB81 SIO A   1      33.863  34.185  12.020  1.00  0.00           O  
+HETATM  763 OB82 SIO A   1      32.769  33.884  14.560  1.00  0.00           O  
+HETATM  764 OB83 SIO A   1      30.268  36.231  12.952  1.00  0.00           O  
+HETATM  765 OB84 SIO A   1      31.664  38.573  12.941  1.00  0.00           O  
+HETATM  766 OB85 SIO A   1      30.267  37.374  14.554  1.00  0.00           O  
+HETATM  767 OB86 SIO A   1      32.788  40.890  12.051  1.00  0.00           O  
+HETATM  768 OB87 SIO A   1      34.196  38.593  12.085  1.00  0.00           O  
+HETATM  769 OB88 SIO A   1      34.201  42.911  12.894  1.00  0.00           O  
+HETATM  770 OB89 SIO A   1      32.814  41.717  14.566  1.00  0.00           O  
+HETATM  771 OB90 SIO A   1      35.293   1.624  12.074  1.00  0.00           O  
+HETATM  772 OB91 SIO A   1      36.706  42.911  12.093  1.00  0.00           O  
+HETATM  773 OB92 SIO A   1      36.718   3.632  12.946  1.00  0.00           O  
+HETATM  774 OB93 SIO A   1      35.320   2.467  14.569  1.00  0.00           O  
+HETATM  775 OB94 SIO A   1      37.832   5.969  12.053  1.00  0.00           O  
+HETATM  776 OB95 SIO A   1      36.362   7.993  12.925  1.00  0.00           O  
+HETATM  777 OB96 SIO A   1      37.827   7.730  14.558  1.00  0.00           O  
+HETATM  778 OB97 SIO A   1      35.306  10.020  12.965  1.00  0.00           O  
+HETATM  779 OB98 SIO A   1      36.709  12.397  12.976  1.00  0.00           O  
+HETATM  780 OB99 SIO A   1      35.294  11.225  14.541  1.00  0.00           O  
+HETATM  781 OB00 SIO A   1      37.832  14.682  12.081  1.00  0.00           O  
+HETATM  782 OB01 SIO A   1      36.363  16.728  12.938  1.00  0.00           O  
+HETATM  783 OB02 SIO A   1      37.824  16.456  14.550  1.00  0.00           O  
+HETATM  784 OB03 SIO A   1      35.301  18.757  12.951  1.00  0.00           O  
+HETATM  785 OB04 SIO A   1      36.711  21.125  12.964  1.00  0.00           O  
+HETATM  786 OB05 SIO A   1      35.289  19.947  14.546  1.00  0.00           O  
+HETATM  787 OB06 SIO A   1      37.824  23.422  12.082  1.00  0.00           O  
+HETATM  788 OB07 SIO A   1      36.347  25.455  12.940  1.00  0.00           O  
+HETATM  789 OB08 SIO A   1      37.824  25.181  14.547  1.00  0.00           O  
+HETATM  790 OB09 SIO A   1      35.303  27.481  12.968  1.00  0.00           O  
+HETATM  791 OB10 SIO A   1      36.714  29.855  12.974  1.00  0.00           O  
+HETATM  792 OB11 SIO A   1      35.292  28.683  14.540  1.00  0.00           O  
+HETATM  793 OB12 SIO A   1      37.830  32.154  12.075  1.00  0.00           O  
+HETATM  794 OB13 SIO A   1      36.342  34.179  12.932  1.00  0.00           O  
+HETATM  795 OB14 SIO A   1      37.827  33.907  14.550  1.00  0.00           O  
+HETATM  796 OB15 SIO A   1      35.301  36.225  12.965  1.00  0.00           O  
+HETATM  797 OB16 SIO A   1      36.713  38.570  12.964  1.00  0.00           O  
+HETATM  798 OB17 SIO A   1      35.295  37.394  14.549  1.00  0.00           O  
+HETATM  799 OB18 SIO A   1      37.832  40.898  12.047  1.00  0.00           O  
+HETATM  800 OB19 SIO A   1      37.843  41.709  14.565  1.00  0.00           O  
+HETATM  801 OB20 SIO A   1       0.064   4.538  16.200  1.00  0.00           O  
+HETATM  802 OB21 SIO A   1       1.430   2.192  16.166  1.00  0.00           O  
+HETATM  803 OB22 SIO A   1      38.910   2.153  16.237  1.00  0.00           O  
+HETATM  804 OB23 SIO A   1       1.112   6.488  16.190  1.00  0.00           O  
+HETATM  805 OB24 SIO A   1      39.216   6.548  16.234  1.00  0.00           O  
+HETATM  806 OB25 SIO A   1       0.053   5.354  18.704  1.00  0.00           O  
+HETATM  807 OB26 SIO A   1       2.556   8.891  16.194  1.00  0.00           O  
+HETATM  808 OB27 SIO A   1       3.942   6.536  16.196  1.00  0.00           O  
+HETATM  809 OB28 SIO A   1       1.467  10.973  16.197  1.00  0.00           O  
+HETATM  810 OB29 SIO A   1       3.586  10.928  16.255  1.00  0.00           O  
+HETATM  811 OB30 SIO A   1       2.553  10.627  18.702  1.00  0.00           O  
+HETATM  812 OB31 SIO A   1       0.071  12.950  17.033  1.00  0.00           O  
+HETATM  813 OB32 SIO A   1      38.885  10.936  16.261  1.00  0.00           O  
+HETATM  814 OB33 SIO A   1       1.103  15.237  16.222  1.00  0.00           O  
+HETATM  815 OB34 SIO A   1      39.223  15.302  16.228  1.00  0.00           O  
+HETATM  816 OB35 SIO A   1       0.075  14.105  18.700  1.00  0.00           O  
+HETATM  817 OB36 SIO A   1       2.563  17.620  16.213  1.00  0.00           O  
+HETATM  818 OB37 SIO A   1       3.942  15.297  16.226  1.00  0.00           O  
+HETATM  819 OB38 SIO A   1       1.457  19.705  16.193  1.00  0.00           O  
+HETATM  820 OB39 SIO A   1       3.595  19.653  16.254  1.00  0.00           O  
+HETATM  821 OB40 SIO A   1       2.554  19.343  18.707  1.00  0.00           O  
+HETATM  822 OB41 SIO A   1       0.072  21.682  17.041  1.00  0.00           O  
+HETATM  823 OB42 SIO A   1      38.892  19.665  16.260  1.00  0.00           O  
+HETATM  824 OB43 SIO A   1       1.108  23.964  16.226  1.00  0.00           O  
+HETATM  825 OB44 SIO A   1      39.216  24.032  16.230  1.00  0.00           O  
+HETATM  826 OB45 SIO A   1       0.076  22.832  18.696  1.00  0.00           O  
+HETATM  827 OB46 SIO A   1       2.565  26.353  16.217  1.00  0.00           O  
+HETATM  828 OB47 SIO A   1       3.938  24.025  16.227  1.00  0.00           O  
+HETATM  829 OB48 SIO A   1       1.454  28.436  16.189  1.00  0.00           O  
+HETATM  830 OB49 SIO A   1       3.599  28.384  16.249  1.00  0.00           O  
+HETATM  831 OB50 SIO A   1       2.551  28.073  18.703  1.00  0.00           O  
+HETATM  832 OB51 SIO A   1       0.073  30.420  17.041  1.00  0.00           O  
+HETATM  833 OB52 SIO A   1      38.896  28.396  16.259  1.00  0.00           O  
+HETATM  834 OB53 SIO A   1       1.112  32.692  16.222  1.00  0.00           O  
+HETATM  835 OB54 SIO A   1      39.215  32.761  16.226  1.00  0.00           O  
+HETATM  836 OB55 SIO A   1       0.076  31.559  18.696  1.00  0.00           O  
+HETATM  837 OB56 SIO A   1       2.561  35.091  16.218  1.00  0.00           O  
+HETATM  838 OB57 SIO A   1       3.934  32.751  16.222  1.00  0.00           O  
+HETATM  839 OB58 SIO A   1       1.440  37.157  16.187  1.00  0.00           O  
+HETATM  840 OB59 SIO A   1       3.616  37.109  16.248  1.00  0.00           O  
+HETATM  841 OB60 SIO A   1       2.551  36.799  18.705  1.00  0.00           O  
+HETATM  842 OB61 SIO A   1       0.071  39.152  17.056  1.00  0.00           O  
+HETATM  843 OB62 SIO A   1      38.908  37.121  16.259  1.00  0.00           O  
+HETATM  844 OB63 SIO A   1       1.112  41.426  16.203  1.00  0.00           O  
+HETATM  845 OB64 SIO A   1      39.213  41.487  16.210  1.00  0.00           O  
+HETATM  846 OB65 SIO A   1       0.076  40.286  18.679  1.00  0.00           O  
+HETATM  847 OB66 SIO A   1       2.541   0.171  16.289  1.00  0.00           O  
+HETATM  848 OB67 SIO A   1       3.927  41.466  16.211  1.00  0.00           O  
+HETATM  849 OB68 SIO A   1       3.962   2.137  17.039  1.00  0.00           O  
+HETATM  850 OB69 SIO A   1       2.549   0.994  18.707  1.00  0.00           O  
+HETATM  851 OB70 SIO A   1       5.055   4.533  16.224  1.00  0.00           O  
+HETATM  852 OB71 SIO A   1       6.437   2.174  16.204  1.00  0.00           O  
+HETATM  853 OB72 SIO A   1       6.460   6.534  17.033  1.00  0.00           O  
+HETATM  854 OB73 SIO A   1       5.056   5.391  18.727  1.00  0.00           O  
+HETATM  855 OB74 SIO A   1       7.580   8.870  16.216  1.00  0.00           O  
+HETATM  856 OB75 SIO A   1       8.994   6.541  16.204  1.00  0.00           O  
+HETATM  857 OB76 SIO A   1       6.476  10.954  16.245  1.00  0.00           O  
+HETATM  858 OB77 SIO A   1       8.640  10.941  16.249  1.00  0.00           O  
+HETATM  859 OB78 SIO A   1       7.570  10.637  18.694  1.00  0.00           O  
+HETATM  860 OB79 SIO A   1       5.057  12.931  17.064  1.00  0.00           O  
+HETATM  861 OB80 SIO A   1       6.469  15.286  17.084  1.00  0.00           O  
+HETATM  862 OB81 SIO A   1       5.060  14.128  18.684  1.00  0.00           O  
+HETATM  863 OB82 SIO A   1       7.582  17.587  16.243  1.00  0.00           O  
+HETATM  864 OB83 SIO A   1       8.979  15.301  16.248  1.00  0.00           O  
+HETATM  865 OB84 SIO A   1       6.464  19.680  16.238  1.00  0.00           O  
+HETATM  866 OB85 SIO A   1       8.650  19.668  16.242  1.00  0.00           O  
+HETATM  867 OB86 SIO A   1       7.567  19.351  18.691  1.00  0.00           O  
+HETATM  868 OB87 SIO A   1       5.057  21.670  17.071  1.00  0.00           O  
+HETATM  869 OB88 SIO A   1       6.474  24.013  17.083  1.00  0.00           O  
+HETATM  870 OB89 SIO A   1       5.060  22.856  18.686  1.00  0.00           O  
+HETATM  871 OB90 SIO A   1       7.581  26.323  16.245  1.00  0.00           O  
+HETATM  872 OB91 SIO A   1       8.975  24.028  16.245  1.00  0.00           O  
+HETATM  873 OB92 SIO A   1       6.460  28.407  16.233  1.00  0.00           O  
+HETATM  874 OB93 SIO A   1       8.656  28.396  16.237  1.00  0.00           O  
+HETATM  875 OB94 SIO A   1       7.566  28.076  18.691  1.00  0.00           O  
+HETATM  876 OB95 SIO A   1       5.055  30.407  17.069  1.00  0.00           O  
+HETATM  877 OB96 SIO A   1       6.475  32.742  17.078  1.00  0.00           O  
+HETATM  878 OB97 SIO A   1       5.056  31.586  18.687  1.00  0.00           O  
+HETATM  879 OB98 SIO A   1       7.581  35.062  16.246  1.00  0.00           O  
+HETATM  880 OB99 SIO A   1       8.975  32.755  16.238  1.00  0.00           O  
+HETATM  881 OB00 SIO A   1       6.442  37.129  16.233  1.00  0.00           O  
+HETATM  882 OB01 SIO A   1       8.675  37.118  16.238  1.00  0.00           O  
+HETATM  883 OB02 SIO A   1       7.571  36.806  18.690  1.00  0.00           O  
+HETATM  884 OB03 SIO A   1       5.054  39.140  17.088  1.00  0.00           O  
+HETATM  885 OB04 SIO A   1       6.490  41.451  17.064  1.00  0.00           O  
+HETATM  886 OB05 SIO A   1       5.057  40.308  18.669  1.00  0.00           O  
+HETATM  887 OB06 SIO A   1       7.573   0.154  16.302  1.00  0.00           O  
+HETATM  888 OB07 SIO A   1       8.959  41.472  16.232  1.00  0.00           O  
+HETATM  889 OB08 SIO A   1       9.023   2.139  17.053  1.00  0.00           O  
+HETATM  890 OB09 SIO A   1       7.586   0.998  18.694  1.00  0.00           O  
+HETATM  891 OB10 SIO A   1      10.102   4.534  16.220  1.00  0.00           O  
+HETATM  892 OB11 SIO A   1      11.477   2.176  16.207  1.00  0.00           O  
+HETATM  893 OB12 SIO A   1      11.503   6.536  17.034  1.00  0.00           O  
+HETATM  894 OB13 SIO A   1      10.104   5.386  18.728  1.00  0.00           O  
+HETATM  895 OB14 SIO A   1      12.620   8.870  16.217  1.00  0.00           O  
+HETATM  896 OB15 SIO A   1      14.037   6.541  16.204  1.00  0.00           O  
+HETATM  897 OB16 SIO A   1      11.520  10.949  16.247  1.00  0.00           O  
+HETATM  898 OB17 SIO A   1      13.681  10.943  16.246  1.00  0.00           O  
+HETATM  899 OB18 SIO A   1      12.605  10.636  18.694  1.00  0.00           O  
+HETATM  900 OB19 SIO A   1      10.095  12.929  17.073  1.00  0.00           O  
+HETATM  901 OB20 SIO A   1      11.514  15.288  17.085  1.00  0.00           O  
+HETATM  902 OB21 SIO A   1      10.104  14.124  18.686  1.00  0.00           O  
+HETATM  903 OB22 SIO A   1      12.620  17.587  16.242  1.00  0.00           O  
+HETATM  904 OB23 SIO A   1      14.022  15.300  16.246  1.00  0.00           O  
+HETATM  905 OB24 SIO A   1      11.507  19.673  16.239  1.00  0.00           O  
+HETATM  906 OB25 SIO A   1      13.692  19.670  16.236  1.00  0.00           O  
+HETATM  907 OB26 SIO A   1      12.601  19.347  18.691  1.00  0.00           O  
+HETATM  908 OB27 SIO A   1      10.093  21.666  17.075  1.00  0.00           O  
+HETATM  909 OB28 SIO A   1      11.516  24.017  17.080  1.00  0.00           O  
+HETATM  910 OB29 SIO A   1      10.098  22.852  18.684  1.00  0.00           O  
+HETATM  911 OB30 SIO A   1      12.619  26.327  16.238  1.00  0.00           O  
+HETATM  912 OB31 SIO A   1      14.022  24.025  16.238  1.00  0.00           O  
+HETATM  913 OB32 SIO A   1      11.504  28.400  16.236  1.00  0.00           O  
+HETATM  914 OB33 SIO A   1      13.697  28.396  16.234  1.00  0.00           O  
+HETATM  915 OB34 SIO A   1      12.607  28.078  18.692  1.00  0.00           O  
+HETATM  916 OB35 SIO A   1      10.094  30.402  17.072  1.00  0.00           O  
+HETATM  917 OB36 SIO A   1      11.519  32.743  17.079  1.00  0.00           O  
+HETATM  918 OB37 SIO A   1      10.100  31.580  18.686  1.00  0.00           O  
+HETATM  919 OB38 SIO A   1      12.620  35.063  16.247  1.00  0.00           O  
+HETATM  920 OB39 SIO A   1      14.017  32.753  16.238  1.00  0.00           O  
+HETATM  921 OB40 SIO A   1      11.482  37.125  16.238  1.00  0.00           O  
+HETATM  922 OB41 SIO A   1      13.718  37.120  16.238  1.00  0.00           O  
+HETATM  923 OB42 SIO A   1      12.609  36.807  18.691  1.00  0.00           O  
+HETATM  924 OB43 SIO A   1      10.095  39.137  17.095  1.00  0.00           O  
+HETATM  925 OB44 SIO A   1      11.534  41.450  17.066  1.00  0.00           O  
+HETATM  926 OB45 SIO A   1      10.103  40.304  18.668  1.00  0.00           O  
+HETATM  927 OB46 SIO A   1      12.616   0.152  16.303  1.00  0.00           O  
+HETATM  928 OB47 SIO A   1      14.000  41.473  16.234  1.00  0.00           O  
+HETATM  929 OB48 SIO A   1      14.064   2.139  17.054  1.00  0.00           O  
+HETATM  930 OB49 SIO A   1      12.627   0.999  18.694  1.00  0.00           O  
+HETATM  931 OB50 SIO A   1      15.145   4.534  16.219  1.00  0.00           O  
+HETATM  932 OB51 SIO A   1      16.520   2.176  16.205  1.00  0.00           O  
+HETATM  933 OB52 SIO A   1      16.543   6.535  17.032  1.00  0.00           O  
+HETATM  934 OB53 SIO A   1      15.146   5.386  18.730  1.00  0.00           O  
+HETATM  935 OB54 SIO A   1      17.661   8.872  16.213  1.00  0.00           O  
+HETATM  936 OB55 SIO A   1      19.078   6.540  16.202  1.00  0.00           O  
+HETATM  937 OB56 SIO A   1      16.563  10.947  16.244  1.00  0.00           O  
+HETATM  938 OB57 SIO A   1      18.721  10.942  16.241  1.00  0.00           O  
+HETATM  939 OB58 SIO A   1      17.647  10.636  18.693  1.00  0.00           O  
+HETATM  940 OB59 SIO A   1      15.135  12.929  17.070  1.00  0.00           O  
+HETATM  941 OB60 SIO A   1      16.555  15.287  17.083  1.00  0.00           O  
+HETATM  942 OB61 SIO A   1      15.142  14.125  18.684  1.00  0.00           O  
+HETATM  943 OB62 SIO A   1      17.663  17.592  16.238  1.00  0.00           O  
+HETATM  944 OB63 SIO A   1      19.065  15.297  16.240  1.00  0.00           O  
+HETATM  945 OB64 SIO A   1      16.551  19.670  16.235  1.00  0.00           O  
+HETATM  946 OB65 SIO A   1      18.735  19.665  16.235  1.00  0.00           O  
+HETATM  947 OB66 SIO A   1      17.652  19.346  18.692  1.00  0.00           O  
+HETATM  948 OB67 SIO A   1      15.133  21.668  17.068  1.00  0.00           O  
+HETATM  949 OB68 SIO A   1      16.557  24.016  17.076  1.00  0.00           O  
+HETATM  950 OB69 SIO A   1      15.140  22.851  18.687  1.00  0.00           O  
+HETATM  951 OB70 SIO A   1      17.662  26.328  16.238  1.00  0.00           O  
+HETATM  952 OB71 SIO A   1      19.064  24.026  16.237  1.00  0.00           O  
+HETATM  953 OB72 SIO A   1      16.547  28.400  16.235  1.00  0.00           O  
+HETATM  954 OB73 SIO A   1      18.739  28.396  16.236  1.00  0.00           O  
+HETATM  955 OB74 SIO A   1      17.651  28.080  18.693  1.00  0.00           O  
+HETATM  956 OB75 SIO A   1      15.135  30.402  17.072  1.00  0.00           O  
+HETATM  957 OB76 SIO A   1      16.562  32.743  17.079  1.00  0.00           O  
+HETATM  958 OB77 SIO A   1      15.143  31.579  18.685  1.00  0.00           O  
+HETATM  959 OB78 SIO A   1      17.662  35.063  16.247  1.00  0.00           O  
+HETATM  960 OB79 SIO A   1      19.058  32.753  16.240  1.00  0.00           O  
+HETATM  961 OB80 SIO A   1      16.525  37.125  16.238  1.00  0.00           O  
+HETATM  962 OB81 SIO A   1      18.759  37.120  16.236  1.00  0.00           O  
+HETATM  963 OB82 SIO A   1      17.649  36.808  18.692  1.00  0.00           O  
+HETATM  964 OB83 SIO A   1      15.136  39.136  17.096  1.00  0.00           O  
+HETATM  965 OB84 SIO A   1      16.576  41.450  17.066  1.00  0.00           O  
+HETATM  966 OB85 SIO A   1      15.144  40.303  18.669  1.00  0.00           O  
+HETATM  967 OB86 SIO A   1      17.656   0.153  16.301  1.00  0.00           O  
+HETATM  968 OB87 SIO A   1      19.041  41.470  16.234  1.00  0.00           O  
+HETATM  969 OB88 SIO A   1      19.104   2.141  17.052  1.00  0.00           O  
+HETATM  970 OB89 SIO A   1      17.666   0.997  18.693  1.00  0.00           O  
+HETATM  971 OB90 SIO A   1      20.182   4.533  16.215  1.00  0.00           O  
+HETATM  972 OB91 SIO A   1      21.566   2.174  16.202  1.00  0.00           O  
+HETATM  973 OB92 SIO A   1      21.586   6.540  17.030  1.00  0.00           O  
+HETATM  974 OB93 SIO A   1      20.184   5.381  18.722  1.00  0.00           O  
+HETATM  975 OB94 SIO A   1      22.699   8.872  16.214  1.00  0.00           O  
+HETATM  976 OB95 SIO A   1      24.123   6.538  16.203  1.00  0.00           O  
+HETATM  977 OB96 SIO A   1      21.606  10.945  16.244  1.00  0.00           O  
+HETATM  978 OB97 SIO A   1      23.763  10.945  16.242  1.00  0.00           O  
+HETATM  979 OB98 SIO A   1      22.688  10.635  18.695  1.00  0.00           O  
+HETATM  980 OB99 SIO A   1      20.176  12.932  17.067  1.00  0.00           O  
+HETATM  981 OB00 SIO A   1      21.597  15.288  17.079  1.00  0.00           O  
+HETATM  982 OB01 SIO A   1      20.185  14.123  18.687  1.00  0.00           O  
+HETATM  983 OB02 SIO A   1      22.703  17.592  16.238  1.00  0.00           O  
+HETATM  984 OB03 SIO A   1      24.107  15.298  16.242  1.00  0.00           O  
+HETATM  985 OB04 SIO A   1      21.591  19.670  16.236  1.00  0.00           O  
+HETATM  986 OB05 SIO A   1      23.778  19.667  16.237  1.00  0.00           O  
+HETATM  987 OB06 SIO A   1      22.693  19.347  18.692  1.00  0.00           O  
+HETATM  988 OB07 SIO A   1      20.178  21.668  17.069  1.00  0.00           O  
+HETATM  989 OB08 SIO A   1      21.599  24.015  17.077  1.00  0.00           O  
+HETATM  990 OB09 SIO A   1      20.187  22.849  18.685  1.00  0.00           O  
+HETATM  991 OB10 SIO A   1      22.703  26.327  16.240  1.00  0.00           O  
+HETATM  992 OB11 SIO A   1      24.104  24.025  16.241  1.00  0.00           O  
+HETATM  993 OB12 SIO A   1      21.587  28.401  16.238  1.00  0.00           O  
+HETATM  994 OB13 SIO A   1      23.781  28.397  16.237  1.00  0.00           O  
+HETATM  995 OB14 SIO A   1      22.691  28.081  18.693  1.00  0.00           O  
+HETATM  996 OB15 SIO A   1      20.177  30.401  17.073  1.00  0.00           O  
+HETATM  997 OB16 SIO A   1      21.604  32.744  17.081  1.00  0.00           O  
+HETATM  998 OB17 SIO A   1      20.186  31.579  18.683  1.00  0.00           O  
+HETATM  999 OB18 SIO A   1      22.701  35.061  16.250  1.00  0.00           O  
+HETATM 1000 OB19 SIO A   1      24.099  32.752  16.243  1.00  0.00           O  
+HETATM 1001 OB20 SIO A   1      21.566  37.125  16.238  1.00  0.00           O  
+HETATM 1002 OB21 SIO A   1      23.801  37.123  16.235  1.00  0.00           O  
+HETATM 1003 OB22 SIO A   1      22.688  36.807  18.691  1.00  0.00           O  
+HETATM 1004 OB23 SIO A   1      20.177  39.139  17.096  1.00  0.00           O  
+HETATM 1005 OB24 SIO A   1      21.619  41.449  17.063  1.00  0.00           O  
+HETATM 1006 OB25 SIO A   1      20.185  40.302  18.672  1.00  0.00           O  
+HETATM 1007 OB26 SIO A   1      22.697   0.155  16.301  1.00  0.00           O  
+HETATM 1008 OB27 SIO A   1      24.083  41.469  16.233  1.00  0.00           O  
+HETATM 1009 OB28 SIO A   1      24.144   2.139  17.047  1.00  0.00           O  
+HETATM 1010 OB29 SIO A   1      22.707   0.995  18.697  1.00  0.00           O  
+HETATM 1011 OB30 SIO A   1      25.225   4.537  16.212  1.00  0.00           O  
+HETATM 1012 OB31 SIO A   1      26.607   2.173  16.200  1.00  0.00           O  
+HETATM 1013 OB32 SIO A   1      26.624   6.538  17.025  1.00  0.00           O  
+HETATM 1014 OB33 SIO A   1      25.227   5.389  18.732  1.00  0.00           O  
+HETATM 1015 OB34 SIO A   1      27.736   8.875  16.209  1.00  0.00           O  
+HETATM 1016 OB35 SIO A   1      29.164   6.533  16.200  1.00  0.00           O  
+HETATM 1017 OB36 SIO A   1      26.648  10.942  16.247  1.00  0.00           O  
+HETATM 1018 OB37 SIO A   1      28.806  10.948  16.239  1.00  0.00           O  
+HETATM 1019 OB38 SIO A   1      27.726  10.637  18.695  1.00  0.00           O  
+HETATM 1020 OB39 SIO A   1      25.215  12.929  17.068  1.00  0.00           O  
+HETATM 1021 OB40 SIO A   1      26.638  15.291  17.080  1.00  0.00           O  
+HETATM 1022 OB41 SIO A   1      25.225  14.124  18.683  1.00  0.00           O  
+HETATM 1023 OB42 SIO A   1      27.738  17.592  16.239  1.00  0.00           O  
+HETATM 1024 OB43 SIO A   1      29.150  15.293  16.247  1.00  0.00           O  
+HETATM 1025 OB44 SIO A   1      26.632  19.668  16.241  1.00  0.00           O  
+HETATM 1026 OB45 SIO A   1      28.821  19.673  16.235  1.00  0.00           O  
+HETATM 1027 OB46 SIO A   1      27.729  19.349  18.692  1.00  0.00           O  
+HETATM 1028 OB47 SIO A   1      25.217  21.666  17.072  1.00  0.00           O  
+HETATM 1029 OB48 SIO A   1      26.642  24.018  17.079  1.00  0.00           O  
+HETATM 1030 OB49 SIO A   1      25.226  22.850  18.684  1.00  0.00           O  
+HETATM 1031 OB50 SIO A   1      27.739  26.325  16.242  1.00  0.00           O  
+HETATM 1032 OB51 SIO A   1      29.146  24.021  16.246  1.00  0.00           O  
+HETATM 1033 OB52 SIO A   1      26.628  28.399  16.240  1.00  0.00           O  
+HETATM 1034 OB53 SIO A   1      28.825  28.404  16.235  1.00  0.00           O  
+HETATM 1035 OB54 SIO A   1      27.729  28.080  18.691  1.00  0.00           O  
+HETATM 1036 OB55 SIO A   1      25.217  30.401  17.077  1.00  0.00           O  
+HETATM 1037 OB56 SIO A   1      26.648  32.745  17.081  1.00  0.00           O  
+HETATM 1038 OB57 SIO A   1      25.228  31.580  18.686  1.00  0.00           O  
+HETATM 1039 OB58 SIO A   1      27.739  35.061  16.251  1.00  0.00           O  
+HETATM 1040 OB59 SIO A   1      29.140  32.748  16.247  1.00  0.00           O  
+HETATM 1041 OB60 SIO A   1      26.608  37.122  16.240  1.00  0.00           O  
+HETATM 1042 OB61 SIO A   1      28.843  37.127  16.231  1.00  0.00           O  
+HETATM 1043 OB62 SIO A   1      27.722  36.803  18.691  1.00  0.00           O  
+HETATM 1044 OB63 SIO A   1      25.216  39.140  17.097  1.00  0.00           O  
+HETATM 1045 OB64 SIO A   1      26.659  41.450  17.063  1.00  0.00           O  
+HETATM 1046 OB65 SIO A   1      25.225  40.302  18.673  1.00  0.00           O  
+HETATM 1047 OB66 SIO A   1      27.738   0.156  16.300  1.00  0.00           O  
+HETATM 1048 OB67 SIO A   1      29.127  41.469  16.231  1.00  0.00           O  
+HETATM 1049 OB68 SIO A   1      29.188   2.141  17.048  1.00  0.00           O  
+HETATM 1050 OB69 SIO A   1      27.753   0.996  18.694  1.00  0.00           O  
+HETATM 1051 OB70 SIO A   1      30.260   4.537  16.216  1.00  0.00           O  
+HETATM 1052 OB71 SIO A   1      31.645   2.169  16.205  1.00  0.00           O  
+HETATM 1053 OB72 SIO A   1      31.670   6.540  17.024  1.00  0.00           O  
+HETATM 1054 OB73 SIO A   1      30.269   5.386  18.730  1.00  0.00           O  
+HETATM 1055 OB74 SIO A   1      32.762   8.877  16.213  1.00  0.00           O  
+HETATM 1056 OB75 SIO A   1      34.198   6.524  16.204  1.00  0.00           O  
+HETATM 1057 OB76 SIO A   1      31.688  10.933  16.251  1.00  0.00           O  
+HETATM 1058 OB77 SIO A   1      33.858  10.962  16.238  1.00  0.00           O  
+HETATM 1059 OB78 SIO A   1      32.743  10.635  18.693  1.00  0.00           O  
+HETATM 1060 OB79 SIO A   1      30.247  12.928  17.070  1.00  0.00           O  
+HETATM 1061 OB80 SIO A   1      31.680  15.302  17.077  1.00  0.00           O  
+HETATM 1062 OB81 SIO A   1      30.261  14.126  18.684  1.00  0.00           O  
+HETATM 1063 OB82 SIO A   1      32.760  17.592  16.238  1.00  0.00           O  
+HETATM 1064 OB83 SIO A   1      34.195  15.282  16.250  1.00  0.00           O  
+HETATM 1065 OB84 SIO A   1      31.674  19.659  16.248  1.00  0.00           O  
+HETATM 1066 OB85 SIO A   1      33.871  19.692  16.232  1.00  0.00           O  
+HETATM 1067 OB86 SIO A   1      32.741  19.347  18.689  1.00  0.00           O  
+HETATM 1068 OB87 SIO A   1      30.249  21.665  17.076  1.00  0.00           O  
+HETATM 1069 OB88 SIO A   1      31.685  24.027  17.076  1.00  0.00           O  
+HETATM 1070 OB89 SIO A   1      30.264  22.852  18.686  1.00  0.00           O  
+HETATM 1071 OB90 SIO A   1      32.759  26.328  16.240  1.00  0.00           O  
+HETATM 1072 OB91 SIO A   1      34.189  24.007  16.249  1.00  0.00           O  
+HETATM 1073 OB92 SIO A   1      31.670  28.388  16.247  1.00  0.00           O  
+HETATM 1074 OB93 SIO A   1      33.874  28.422  16.231  1.00  0.00           O  
+HETATM 1075 OB94 SIO A   1      32.738  28.077  18.690  1.00  0.00           O  
+HETATM 1076 OB95 SIO A   1      30.248  30.400  17.080  1.00  0.00           O  
+HETATM 1077 OB96 SIO A   1      31.689  32.754  17.076  1.00  0.00           O  
+HETATM 1078 OB97 SIO A   1      30.260  31.581  18.686  1.00  0.00           O  
+HETATM 1079 OB98 SIO A   1      32.762  35.066  16.242  1.00  0.00           O  
+HETATM 1080 OB99 SIO A   1      34.187  32.735  16.246  1.00  0.00           O  
+HETATM 1081 OB00 SIO A   1      31.653  37.112  16.243  1.00  0.00           O  
+HETATM 1082 OB01 SIO A   1      33.888  37.141  16.230  1.00  0.00           O  
+HETATM 1083 OB02 SIO A   1      32.745  36.803  18.690  1.00  0.00           O  
+HETATM 1084 OB03 SIO A   1      30.251  39.137  17.095  1.00  0.00           O  
+HETATM 1085 OB04 SIO A   1      31.697  41.458  17.064  1.00  0.00           O  
+HETATM 1086 OB05 SIO A   1      30.264  40.306  18.671  1.00  0.00           O  
+HETATM 1087 OB06 SIO A   1      32.776   0.152  16.300  1.00  0.00           O  
+HETATM 1088 OB07 SIO A   1      34.178  41.468  16.229  1.00  0.00           O  
+HETATM 1089 OB08 SIO A   1      34.232   2.145  17.052  1.00  0.00           O  
+HETATM 1090 OB09 SIO A   1      32.794   0.999  18.693  1.00  0.00           O  
+HETATM 1091 OB10 SIO A   1      35.295   4.533  16.223  1.00  0.00           O  
+HETATM 1092 OB11 SIO A   1      36.695   2.169  16.186  1.00  0.00           O  
+HETATM 1093 OB12 SIO A   1      36.722   6.528  17.050  1.00  0.00           O  
+HETATM 1094 OB13 SIO A   1      35.308   5.375  18.723  1.00  0.00           O  
+HETATM 1095 OB14 SIO A   1      37.837   8.869  16.212  1.00  0.00           O  
+HETATM 1096 OB15 SIO A   1      36.357  10.926  17.096  1.00  0.00           O  
+HETATM 1097 OB16 SIO A   1      37.815  10.624  18.681  1.00  0.00           O  
+HETATM 1098 OB17 SIO A   1      35.264  12.919  17.062  1.00  0.00           O  
+HETATM 1099 OB18 SIO A   1      36.711  15.305  17.073  1.00  0.00           O  
+HETATM 1100 OB19 SIO A   1      35.282  14.135  18.691  1.00  0.00           O  
+HETATM 1101 OB20 SIO A   1      37.833  17.593  16.224  1.00  0.00           O  
+HETATM 1102 OB21 SIO A   1      36.348  19.650  17.097  1.00  0.00           O  
+HETATM 1103 OB22 SIO A   1      37.813  19.342  18.682  1.00  0.00           O  
+HETATM 1104 OB23 SIO A   1      35.262  21.656  17.067  1.00  0.00           O  
+HETATM 1105 OB24 SIO A   1      36.718  24.031  17.073  1.00  0.00           O  
+HETATM 1106 OB25 SIO A   1      35.282  22.859  18.690  1.00  0.00           O  
+HETATM 1107 OB26 SIO A   1      37.835  26.329  16.230  1.00  0.00           O  
+HETATM 1108 OB27 SIO A   1      36.342  28.381  17.096  1.00  0.00           O  
+HETATM 1109 OB28 SIO A   1      37.814  28.067  18.684  1.00  0.00           O  
+HETATM 1110 OB29 SIO A   1      35.263  30.391  17.065  1.00  0.00           O  
+HETATM 1111 OB30 SIO A   1      36.719  32.757  17.070  1.00  0.00           O  
+HETATM 1112 OB31 SIO A   1      35.281  31.589  18.695  1.00  0.00           O  
+HETATM 1113 OB32 SIO A   1      37.838  35.065  16.231  1.00  0.00           O  
+HETATM 1114 OB33 SIO A   1      36.331  37.112  17.089  1.00  0.00           O  
+HETATM 1115 OB34 SIO A   1      37.817  36.798  18.680  1.00  0.00           O  
+HETATM 1116 OB35 SIO A   1      35.269  39.127  17.083  1.00  0.00           O  
+HETATM 1117 OB36 SIO A   1      36.722  41.465  17.042  1.00  0.00           O  
+HETATM 1118 OB37 SIO A   1      35.287  40.316  18.679  1.00  0.00           O  
+HETATM 1119 OB38 SIO A   1      37.822   0.170  16.259  1.00  0.00           O  
+HETATM 1120 OB39 SIO A   1      37.836   0.991  18.700  1.00  0.00           O  
+HETATM 1121 OB40 SIO A   1       0.046   7.451  20.295  1.00  0.00           O  
+HETATM 1122 OB41 SIO A   1       1.438   5.086  20.284  1.00  0.00           O  
+HETATM 1123 OB42 SIO A   1      38.909   5.063  20.362  1.00  0.00           O  
+HETATM 1124 OB43 SIO A   1       1.101   9.401  20.291  1.00  0.00           O  
+HETATM 1125 OB44 SIO A   1      39.210   9.451  20.339  1.00  0.00           O  
+HETATM 1126 OB45 SIO A   1       2.542  11.499  21.202  1.00  0.00           O  
+HETATM 1127 OB46 SIO A   1       3.619   9.447  21.136  1.00  0.00           O  
+HETATM 1128 OB47 SIO A   1       1.106  13.851  21.163  1.00  0.00           O  
+HETATM 1129 OB48 SIO A   1       3.949  13.822  21.197  1.00  0.00           O  
+HETATM 1130 OB49 SIO A   1       0.043  15.897  21.130  1.00  0.00           O  
+HETATM 1131 OB50 SIO A   1      38.873  13.816  20.371  1.00  0.00           O  
+HETATM 1132 OB51 SIO A   1       1.093  18.135  20.287  1.00  0.00           O  
+HETATM 1133 OB52 SIO A   1      39.222  18.188  20.332  1.00  0.00           O  
+HETATM 1134 OB53 SIO A   1       2.539  20.241  21.200  1.00  0.00           O  
+HETATM 1135 OB54 SIO A   1       3.623  18.186  21.123  1.00  0.00           O  
+HETATM 1136 OB55 SIO A   1       1.108  22.595  21.167  1.00  0.00           O  
+HETATM 1137 OB56 SIO A   1       3.963  22.543  21.195  1.00  0.00           O  
+HETATM 1138 OB57 SIO A   1       0.046  24.609  21.163  1.00  0.00           O  
+HETATM 1139 OB58 SIO A   1      38.875  22.550  20.378  1.00  0.00           O  
+HETATM 1140 OB59 SIO A   1       1.100  26.870  20.299  1.00  0.00           O  
+HETATM 1141 OB60 SIO A   1      39.226  26.918  20.327  1.00  0.00           O  
+HETATM 1142 OB61 SIO A   1       2.522  28.968  21.215  1.00  0.00           O  
+HETATM 1143 OB62 SIO A   1       3.608  26.906  21.127  1.00  0.00           O  
+HETATM 1144 OB63 SIO A   1       1.099  31.320  21.171  1.00  0.00           O  
+HETATM 1145 OB64 SIO A   1       3.940  31.293  21.171  1.00  0.00           O  
+HETATM 1146 OB65 SIO A   1       0.047  33.342  21.169  1.00  0.00           O  
+HETATM 1147 OB66 SIO A   1      38.883  31.279  20.380  1.00  0.00           O  
+HETATM 1148 OB67 SIO A   1       1.098  35.594  20.290  1.00  0.00           O  
+HETATM 1149 OB68 SIO A   1      39.223  35.652  20.332  1.00  0.00           O  
+HETATM 1150 OB69 SIO A   1       2.536  37.705  21.206  1.00  0.00           O  
+HETATM 1151 OB70 SIO A   1       3.610  35.636  21.120  1.00  0.00           O  
+HETATM 1152 OB71 SIO A   1       1.109  40.058  21.192  1.00  0.00           O  
+HETATM 1153 OB72 SIO A   1       3.950  40.025  21.208  1.00  0.00           O  
+HETATM 1154 OB73 SIO A   1       0.033  42.069  21.100  1.00  0.00           O  
+HETATM 1155 OB74 SIO A   1      38.872  40.013  20.370  1.00  0.00           O  
+HETATM 1156 OB75 SIO A   1       1.086   0.717  20.310  1.00  0.00           O  
+HETATM 1157 OB76 SIO A   1      39.239   0.735  20.348  1.00  0.00           O  
+HETATM 1158 OB77 SIO A   1       2.526   2.788  21.175  1.00  0.00           O  
+HETATM 1159 OB78 SIO A   1       3.632   0.743  21.164  1.00  0.00           O  
+HETATM 1160 OB79 SIO A   1       3.605   5.072  20.292  1.00  0.00           O  
+HETATM 1161 OB80 SIO A   1       5.035   7.436  20.298  1.00  0.00           O  
+HETATM 1162 OB81 SIO A   1       6.470   5.070  20.295  1.00  0.00           O  
+HETATM 1163 OB82 SIO A   1       6.470   9.456  21.172  1.00  0.00           O  
+HETATM 1164 OB83 SIO A   1       7.568  11.490  21.215  1.00  0.00           O  
+HETATM 1165 OB84 SIO A   1       8.658   9.456  21.160  1.00  0.00           O  
+HETATM 1166 OB85 SIO A   1       6.126  13.816  21.181  1.00  0.00           O  
+HETATM 1167 OB86 SIO A   1       9.003  13.802  21.184  1.00  0.00           O  
+HETATM 1168 OB87 SIO A   1       5.031  15.864  21.156  1.00  0.00           O  
+HETATM 1169 OB88 SIO A   1       6.474  18.179  21.159  1.00  0.00           O  
+HETATM 1170 OB89 SIO A   1       7.557  20.241  21.194  1.00  0.00           O  
+HETATM 1171 OB90 SIO A   1       8.645  18.168  21.146  1.00  0.00           O  
+HETATM 1172 OB91 SIO A   1       6.122  22.555  21.198  1.00  0.00           O  
+HETATM 1173 OB92 SIO A   1       8.996  22.566  21.182  1.00  0.00           O  
+HETATM 1174 OB93 SIO A   1       5.046  24.603  21.158  1.00  0.00           O  
+HETATM 1175 OB94 SIO A   1       6.483  26.901  21.155  1.00  0.00           O  
+HETATM 1176 OB95 SIO A   1       7.550  28.972  21.202  1.00  0.00           O  
+HETATM 1177 OB96 SIO A   1       8.639  26.886  21.142  1.00  0.00           O  
+HETATM 1178 OB97 SIO A   1       6.134  31.290  21.171  1.00  0.00           O  
+HETATM 1179 OB98 SIO A   1       8.996  31.289  21.182  1.00  0.00           O  
+HETATM 1180 OB99 SIO A   1       5.039  33.336  21.166  1.00  0.00           O  
+HETATM 1181 OB00 SIO A   1       6.485  35.624  21.151  1.00  0.00           O  
+HETATM 1182 OB01 SIO A   1       7.580  37.702  21.208  1.00  0.00           O  
+HETATM 1183 OB02 SIO A   1       8.643  35.643  21.156  1.00  0.00           O  
+HETATM 1184 OB03 SIO A   1       6.127  40.025  21.199  1.00  0.00           O  
+HETATM 1185 OB04 SIO A   1       8.995  40.020  21.210  1.00  0.00           O  
+HETATM 1186 OB05 SIO A   1       5.029  42.053  21.110  1.00  0.00           O  
+HETATM 1187 OB06 SIO A   1       6.470   0.753  21.185  1.00  0.00           O  
+HETATM 1188 OB07 SIO A   1       7.559   2.778  21.185  1.00  0.00           O  
+HETATM 1189 OB08 SIO A   1       8.659   0.744  21.177  1.00  0.00           O  
+HETATM 1190 OB09 SIO A   1       8.650   5.072  20.289  1.00  0.00           O  
+HETATM 1191 OB10 SIO A   1      10.078   7.436  20.293  1.00  0.00           O  
+HETATM 1192 OB11 SIO A   1      11.512   5.070  20.296  1.00  0.00           O  
+HETATM 1193 OB12 SIO A   1      11.511   9.452  21.172  1.00  0.00           O  
+HETATM 1194 OB13 SIO A   1      12.590  11.492  21.199  1.00  0.00           O  
+HETATM 1195 OB14 SIO A   1      13.688   9.434  21.160  1.00  0.00           O  
+HETATM 1196 OB15 SIO A   1      11.169  13.821  21.194  1.00  0.00           O  
+HETATM 1197 OB16 SIO A   1      14.029  13.835  21.180  1.00  0.00           O  
+HETATM 1198 OB17 SIO A   1      10.095  15.871  21.154  1.00  0.00           O  
+HETATM 1199 OB18 SIO A   1      11.523  18.174  21.153  1.00  0.00           O  
+HETATM 1200 OB19 SIO A   1      12.573  20.239  21.198  1.00  0.00           O  
+HETATM 1201 OB20 SIO A   1      13.674  18.145  21.148  1.00  0.00           O  
+HETATM 1202 OB21 SIO A   1      11.165  22.559  21.198  1.00  0.00           O  
+HETATM 1203 OB22 SIO A   1      14.024  22.560  21.157  1.00  0.00           O  
+HETATM 1204 OB23 SIO A   1      10.075  24.596  21.175  1.00  0.00           O  
+HETATM 1205 OB24 SIO A   1      11.525  26.887  21.141  1.00  0.00           O  
+HETATM 1206 OB25 SIO A   1      12.617  28.978  21.197  1.00  0.00           O  
+HETATM 1207 OB26 SIO A   1      13.684  26.905  21.149  1.00  0.00           O  
+HETATM 1208 OB27 SIO A   1      11.162  31.276  21.171  1.00  0.00           O  
+HETATM 1209 OB28 SIO A   1      14.039  31.286  21.185  1.00  0.00           O  
+HETATM 1210 OB29 SIO A   1      10.073  33.341  21.152  1.00  0.00           O  
+HETATM 1211 OB30 SIO A   1      11.523  35.630  21.148  1.00  0.00           O  
+HETATM 1212 OB31 SIO A   1      12.616  37.704  21.205  1.00  0.00           O  
+HETATM 1213 OB32 SIO A   1      13.690  35.644  21.156  1.00  0.00           O  
+HETATM 1214 OB33 SIO A   1      11.165  40.023  21.197  1.00  0.00           O  
+HETATM 1215 OB34 SIO A   1      14.039  40.020  21.210  1.00  0.00           O  
+HETATM 1216 OB35 SIO A   1      10.073  42.054  21.113  1.00  0.00           O  
+HETATM 1217 OB36 SIO A   1      11.509   0.749  21.187  1.00  0.00           O  
+HETATM 1218 OB37 SIO A   1      12.601   2.777  21.185  1.00  0.00           O  
+HETATM 1219 OB38 SIO A   1      13.700   0.743  21.177  1.00  0.00           O  
+HETATM 1220 OB39 SIO A   1      13.693   5.074  20.289  1.00  0.00           O  
+HETATM 1221 OB40 SIO A   1      15.118   7.439  20.297  1.00  0.00           O  
+HETATM 1222 OB41 SIO A   1      16.554   5.070  20.296  1.00  0.00           O  
+HETATM 1223 OB42 SIO A   1      16.558   9.443  21.163  1.00  0.00           O  
+HETATM 1224 OB43 SIO A   1      17.642  11.496  21.197  1.00  0.00           O  
+HETATM 1225 OB44 SIO A   1      18.727   9.437  21.160  1.00  0.00           O  
+HETATM 1226 OB45 SIO A   1      16.215  13.830  21.187  1.00  0.00           O  
+HETATM 1227 OB46 SIO A   1      19.070  13.824  21.177  1.00  0.00           O  
+HETATM 1228 OB47 SIO A   1      15.118  15.869  21.165  1.00  0.00           O  
+HETATM 1229 OB48 SIO A   1      16.568  18.146  21.139  1.00  0.00           O  
+HETATM 1230 OB49 SIO A   1      17.670  20.244  21.194  1.00  0.00           O  
+HETATM 1231 OB50 SIO A   1      18.728  18.172  21.145  1.00  0.00           O  
+HETATM 1232 OB51 SIO A   1      16.219  22.552  21.160  1.00  0.00           O  
+HETATM 1233 OB52 SIO A   1      19.079  22.555  21.185  1.00  0.00           O  
+HETATM 1234 OB53 SIO A   1      15.119  24.616  21.137  1.00  0.00           O  
+HETATM 1235 OB54 SIO A   1      16.564  26.894  21.142  1.00  0.00           O  
+HETATM 1236 OB55 SIO A   1      17.658  28.979  21.193  1.00  0.00           O  
+HETATM 1237 OB56 SIO A   1      18.734  26.909  21.150  1.00  0.00           O  
+HETATM 1238 OB57 SIO A   1      16.204  31.277  21.172  1.00  0.00           O  
+HETATM 1239 OB58 SIO A   1      19.083  31.286  21.188  1.00  0.00           O  
+HETATM 1240 OB59 SIO A   1      15.114  33.335  21.154  1.00  0.00           O  
+HETATM 1241 OB60 SIO A   1      16.552  35.649  21.143  1.00  0.00           O  
+HETATM 1242 OB61 SIO A   1      17.646  37.704  21.219  1.00  0.00           O  
+HETATM 1243 OB62 SIO A   1      18.744  35.648  21.141  1.00  0.00           O  
+HETATM 1244 OB63 SIO A   1      16.205  40.019  21.198  1.00  0.00           O  
+HETATM 1245 OB64 SIO A   1      19.082  40.021  21.193  1.00  0.00           O  
+HETATM 1246 OB65 SIO A   1      15.113  42.054  21.115  1.00  0.00           O  
+HETATM 1247 OB66 SIO A   1      16.552   0.750  21.187  1.00  0.00           O  
+HETATM 1248 OB67 SIO A   1      17.640   2.775  21.187  1.00  0.00           O  
+HETATM 1249 OB68 SIO A   1      18.733   0.742  21.176  1.00  0.00           O  
+HETATM 1250 OB69 SIO A   1      18.732   5.072  20.297  1.00  0.00           O  
+HETATM 1251 OB70 SIO A   1      20.163   7.439  20.305  1.00  0.00           O  
+HETATM 1252 OB71 SIO A   1      21.591   5.075  20.302  1.00  0.00           O  
+HETATM 1253 OB72 SIO A   1      21.603   9.438  21.160  1.00  0.00           O  
+HETATM 1254 OB73 SIO A   1      22.691  11.497  21.196  1.00  0.00           O  
+HETATM 1255 OB74 SIO A   1      23.780   9.439  21.159  1.00  0.00           O  
+HETATM 1256 OB75 SIO A   1      21.260  13.821  21.176  1.00  0.00           O  
+HETATM 1257 OB76 SIO A   1      24.120  13.827  21.190  1.00  0.00           O  
+HETATM 1258 OB77 SIO A   1      20.166  15.876  21.149  1.00  0.00           O  
+HETATM 1259 OB78 SIO A   1      21.608  18.158  21.146  1.00  0.00           O  
+HETATM 1260 OB79 SIO A   1      22.702  20.244  21.194  1.00  0.00           O  
+HETATM 1261 OB80 SIO A   1      23.775  18.176  21.153  1.00  0.00           O  
+HETATM 1262 OB81 SIO A   1      21.248  22.549  21.172  1.00  0.00           O  
+HETATM 1263 OB82 SIO A   1      24.122  22.551  21.183  1.00  0.00           O  
+HETATM 1264 OB83 SIO A   1      20.159  24.603  21.152  1.00  0.00           O  
+HETATM 1265 OB84 SIO A   1      21.593  26.914  21.140  1.00  0.00           O  
+HETATM 1266 OB85 SIO A   1      22.689  28.974  21.210  1.00  0.00           O  
+HETATM 1267 OB86 SIO A   1      23.785  26.913  21.137  1.00  0.00           O  
+HETATM 1268 OB87 SIO A   1      21.247  31.286  21.176  1.00  0.00           O  
+HETATM 1269 OB88 SIO A   1      24.129  31.271  21.174  1.00  0.00           O  
+HETATM 1270 OB89 SIO A   1      20.165  33.329  21.164  1.00  0.00           O  
+HETATM 1271 OB90 SIO A   1      21.601  35.648  21.156  1.00  0.00           O  
+HETATM 1272 OB91 SIO A   1      22.679  37.703  21.217  1.00  0.00           O  
+HETATM 1273 OB92 SIO A   1      23.770  35.635  21.149  1.00  0.00           O  
+HETATM 1274 OB93 SIO A   1      21.250  40.020  21.199  1.00  0.00           O  
+HETATM 1275 OB94 SIO A   1      24.128  40.020  21.198  1.00  0.00           O  
+HETATM 1276 OB95 SIO A   1      20.163  42.056  21.136  1.00  0.00           O  
+HETATM 1277 OB96 SIO A   1      21.587   0.740  21.152  1.00  0.00           O  
+HETATM 1278 OB97 SIO A   1      22.675   2.802  21.154  1.00  0.00           O  
+HETATM 1279 OB98 SIO A   1      23.781   0.727  21.154  1.00  0.00           O  
+HETATM 1280 OB99 SIO A   1      23.767   5.077  20.296  1.00  0.00           O  
+HETATM 1281 OB00 SIO A   1      25.198   7.432  20.296  1.00  0.00           O  
+HETATM 1282 OB01 SIO A   1      26.642   5.073  20.289  1.00  0.00           O  
+HETATM 1283 OB02 SIO A   1      26.640   9.447  21.158  1.00  0.00           O  
+HETATM 1284 OB03 SIO A   1      27.731  11.497  21.195  1.00  0.00           O  
+HETATM 1285 OB04 SIO A   1      28.823   9.444  21.165  1.00  0.00           O  
+HETATM 1286 OB05 SIO A   1      26.295  13.825  21.195  1.00  0.00           O  
+HETATM 1287 OB06 SIO A   1      29.165  13.816  21.183  1.00  0.00           O  
+HETATM 1288 OB07 SIO A   1      25.204  15.864  21.160  1.00  0.00           O  
+HETATM 1289 OB08 SIO A   1      26.636  18.184  21.146  1.00  0.00           O  
+HETATM 1290 OB09 SIO A   1      27.729  20.237  21.211  1.00  0.00           O  
+HETATM 1291 OB10 SIO A   1      28.828  18.182  21.146  1.00  0.00           O  
+HETATM 1292 OB11 SIO A   1      26.290  22.547  21.174  1.00  0.00           O  
+HETATM 1293 OB12 SIO A   1      29.171  22.539  21.173  1.00  0.00           O  
+HETATM 1294 OB13 SIO A   1      25.202  24.602  21.154  1.00  0.00           O  
+HETATM 1295 OB14 SIO A   1      26.647  26.909  21.158  1.00  0.00           O  
+HETATM 1296 OB15 SIO A   1      27.734  28.973  21.200  1.00  0.00           O  
+HETATM 1297 OB16 SIO A   1      28.816  26.906  21.152  1.00  0.00           O  
+HETATM 1298 OB17 SIO A   1      26.293  31.287  21.186  1.00  0.00           O  
+HETATM 1299 OB18 SIO A   1      29.171  31.291  21.182  1.00  0.00           O  
+HETATM 1300 OB19 SIO A   1      25.218  33.340  21.155  1.00  0.00           O  
+HETATM 1301 OB20 SIO A   1      26.651  35.643  21.157  1.00  0.00           O  
+HETATM 1302 OB21 SIO A   1      27.699  37.701  21.211  1.00  0.00           O  
+HETATM 1303 OB22 SIO A   1      28.801  35.610  21.153  1.00  0.00           O  
+HETATM 1304 OB23 SIO A   1      26.290  40.019  21.212  1.00  0.00           O  
+HETATM 1305 OB24 SIO A   1      29.153  40.039  21.191  1.00  0.00           O  
+HETATM 1306 OB25 SIO A   1      25.210  42.052  21.140  1.00  0.00           O  
+HETATM 1307 OB26 SIO A   1      26.635   0.741  21.167  1.00  0.00           O  
+HETATM 1308 OB27 SIO A   1      27.732   2.784  21.179  1.00  0.00           O  
+HETATM 1309 OB28 SIO A   1      28.826   0.750  21.161  1.00  0.00           O  
+HETATM 1310 OB29 SIO A   1      28.814   5.071  20.292  1.00  0.00           O  
+HETATM 1311 OB30 SIO A   1      30.244   7.438  20.296  1.00  0.00           O  
+HETATM 1312 OB31 SIO A   1      31.675   5.071  20.290  1.00  0.00           O  
+HETATM 1313 OB32 SIO A   1      31.688   9.449  21.157  1.00  0.00           O  
+HETATM 1314 OB33 SIO A   1      32.772  11.485  21.210  1.00  0.00           O  
+HETATM 1315 OB34 SIO A   1      33.851   9.447  21.191  1.00  0.00           O  
+HETATM 1316 OB35 SIO A   1      31.340  13.828  21.204  1.00  0.00           O  
+HETATM 1317 OB36 SIO A   1      34.195  13.824  21.186  1.00  0.00           O  
+HETATM 1318 OB37 SIO A   1      30.258  15.867  21.156  1.00  0.00           O  
+HETATM 1319 OB38 SIO A   1      31.698  18.187  21.169  1.00  0.00           O  
+HETATM 1320 OB39 SIO A   1      32.771  20.224  21.215  1.00  0.00           O  
+HETATM 1321 OB40 SIO A   1      33.843  18.178  21.196  1.00  0.00           O  
+HETATM 1322 OB41 SIO A   1      31.335  22.554  21.194  1.00  0.00           O  
+HETATM 1323 OB42 SIO A   1      34.204  22.549  21.184  1.00  0.00           O  
+HETATM 1324 OB43 SIO A   1      30.261  24.608  21.153  1.00  0.00           O  
+HETATM 1325 OB44 SIO A   1      31.696  26.919  21.158  1.00  0.00           O  
+HETATM 1326 OB45 SIO A   1      32.763  28.962  21.215  1.00  0.00           O  
+HETATM 1327 OB46 SIO A   1      33.845  26.906  21.193  1.00  0.00           O  
+HETATM 1328 OB47 SIO A   1      31.329  31.292  21.205  1.00  0.00           O  
+HETATM 1329 OB48 SIO A   1      34.200  31.280  21.175  1.00  0.00           O  
+HETATM 1330 OB49 SIO A   1      30.246  33.332  21.181  1.00  0.00           O  
+HETATM 1331 OB50 SIO A   1      31.703  35.621  21.145  1.00  0.00           O  
+HETATM 1332 OB51 SIO A   1      32.797  37.694  21.217  1.00  0.00           O  
+HETATM 1333 OB52 SIO A   1      33.849  35.641  21.180  1.00  0.00           O  
+HETATM 1334 OB53 SIO A   1      31.346  40.043  21.197  1.00  0.00           O  
+HETATM 1335 OB54 SIO A   1      34.195  40.024  21.227  1.00  0.00           O  
+HETATM 1336 OB55 SIO A   1      30.251  42.058  21.130  1.00  0.00           O  
+HETATM 1337 OB56 SIO A   1      31.683   0.743  21.181  1.00  0.00           O  
+HETATM 1338 OB57 SIO A   1      32.778   2.775  21.191  1.00  0.00           O  
+HETATM 1339 OB58 SIO A   1      33.859   0.753  21.196  1.00  0.00           O  
+HETATM 1340 OB59 SIO A   1      33.859   5.066  20.295  1.00  0.00           O  
+HETATM 1341 OB60 SIO A   1      35.283   7.437  20.305  1.00  0.00           O  
+HETATM 1342 OB61 SIO A   1      36.710   5.070  20.283  1.00  0.00           O  
+HETATM 1343 OB62 SIO A   1      36.733   9.437  21.179  1.00  0.00           O  
+HETATM 1344 OB63 SIO A   1      37.836  11.498  21.202  1.00  0.00           O  
+HETATM 1345 OB64 SIO A   1      36.729  13.847  20.313  1.00  0.00           O  
+HETATM 1346 OB65 SIO A   1      35.289  15.871  21.168  1.00  0.00           O  
+HETATM 1347 OB66 SIO A   1      36.727  18.182  21.181  1.00  0.00           O  
+HETATM 1348 OB67 SIO A   1      37.835  20.230  21.195  1.00  0.00           O  
+HETATM 1349 OB68 SIO A   1      36.725  22.578  20.309  1.00  0.00           O  
+HETATM 1350 OB69 SIO A   1      35.290  24.603  21.171  1.00  0.00           O  
+HETATM 1351 OB70 SIO A   1      36.726  26.917  21.177  1.00  0.00           O  
+HETATM 1352 OB71 SIO A   1      37.827  28.964  21.203  1.00  0.00           O  
+HETATM 1353 OB72 SIO A   1      36.730  31.304  20.297  1.00  0.00           O  
+HETATM 1354 OB73 SIO A   1      35.282  33.340  21.165  1.00  0.00           O  
+HETATM 1355 OB74 SIO A   1      36.729  35.652  21.181  1.00  0.00           O  
+HETATM 1356 OB75 SIO A   1      37.830  37.683  21.219  1.00  0.00           O  
+HETATM 1357 OB76 SIO A   1      36.735  40.045  20.320  1.00  0.00           O  
+HETATM 1358 OB77 SIO A   1      35.282  42.052  21.123  1.00  0.00           O  
+HETATM 1359 OB78 SIO A   1      36.701   0.754  21.187  1.00  0.00           O  
+HETATM 1360 OB79 SIO A   1      37.826   2.775  21.178  1.00  0.00           O  
+HETATM 1361 OH00 SIO A   1       0.009   0.050  10.343  1.00  0.00           O  
+HETATM 1362 HO00 SIO A   1      -0.149   0.914   9.988  1.00  0.00           H  
+HETATM 1363 OH01 SIO A   1       2.516   4.368  10.398  1.00  0.00           O  
+HETATM 1364 HO01 SIO A   1       1.665   4.185  10.032  1.00  0.00           H  
+HETATM 1365 OH02 SIO A   1       0.041   8.717  10.369  1.00  0.00           O  
+HETATM 1366 HO02 SIO A   1       0.869   8.418  10.026  1.00  0.00           H  
+HETATM 1367 OH03 SIO A   1       2.525  13.120  10.395  1.00  0.00           O  
+HETATM 1368 HO03 SIO A   1       2.353  13.977  10.037  1.00  0.00           H  
+HETATM 1369 OH04 SIO A   1       0.005  17.444  10.347  1.00  0.00           O  
+HETATM 1370 HO04 SIO A   1      39.522  17.173   9.950  1.00  0.00           H  
+HETATM 1371 OH05 SIO A   1       2.546  21.861  10.385  1.00  0.00           O  
+HETATM 1372 HO05 SIO A   1       2.336  22.714  10.032  1.00  0.00           H  
+HETATM 1373 OH06 SIO A   1       0.004  26.172  10.328  1.00  0.00           O  
+HETATM 1374 HO06 SIO A   1      40.660  26.936   9.869  1.00  0.00           H  
+HETATM 1375 OH07 SIO A   1       2.543  30.576  10.394  1.00  0.00           O  
+HETATM 1376 HO07 SIO A   1       2.270  31.402  10.025  1.00  0.00           H  
+HETATM 1377 OH08 SIO A   1       0.052  34.905  10.362  1.00  0.00           O  
+HETATM 1378 HO08 SIO A   1       0.935  34.879  10.024  1.00  0.00           H  
+HETATM 1379 OH09 SIO A   1       2.528  39.303  10.400  1.00  0.00           O  
+HETATM 1380 HO09 SIO A   1       1.664  39.228  10.024  1.00  0.00           H  
+HETATM 1381 OH10 SIO A   1       5.076   0.011  10.319  1.00  0.00           O  
+HETATM 1382 HO10 SIO A   1       4.271  43.456   9.867  1.00  0.00           H  
+HETATM 1383 OH11 SIO A   1       7.597   4.389  10.367  1.00  0.00           O  
+HETATM 1384 HO11 SIO A   1       7.378   5.228   9.992  1.00  0.00           H  
+HETATM 1385 OH12 SIO A   1       5.029   8.703  10.392  1.00  0.00           O  
+HETATM 1386 HO12 SIO A   1       4.291   8.231  10.039  1.00  0.00           H  
+HETATM 1387 OH13 SIO A   1       7.597  13.127  10.363  1.00  0.00           O  
+HETATM 1388 HO13 SIO A   1       7.550  14.005  10.011  1.00  0.00           H  
+HETATM 1389 OH14 SIO A   1       5.022  17.449  10.386  1.00  0.00           O  
+HETATM 1390 HO14 SIO A   1       4.207  17.123  10.034  1.00  0.00           H  
+HETATM 1391 OH15 SIO A   1       7.618  21.844  10.350  1.00  0.00           O  
+HETATM 1392 HO15 SIO A   1       7.009  21.278   9.899  1.00  0.00           H  
+HETATM 1393 OH16 SIO A   1       5.084  26.176  10.384  1.00  0.00           O  
+HETATM 1394 HO16 SIO A   1       5.816  25.672  10.062  1.00  0.00           H  
+HETATM 1395 OH17 SIO A   1       7.601  30.584  10.355  1.00  0.00           O  
+HETATM 1396 HO17 SIO A   1       6.783  30.413   9.912  1.00  0.00           H  
+HETATM 1397 OH18 SIO A   1       5.061  34.901  10.389  1.00  0.00           O  
+HETATM 1398 HO18 SIO A   1       5.841  34.492  10.050  1.00  0.00           H  
+HETATM 1399 OH19 SIO A   1       7.594  39.311  10.367  1.00  0.00           O  
+HETATM 1400 HO19 SIO A   1       7.137  40.042   9.980  1.00  0.00           H  
+HETATM 1401 OH20 SIO A   1      10.110   0.008  10.315  1.00  0.00           O  
+HETATM 1402 HO20 SIO A   1       9.333  43.967   9.858  1.00  0.00           H  
+HETATM 1403 OH21 SIO A   1      12.643   4.391  10.370  1.00  0.00           O  
+HETATM 1404 HO21 SIO A   1      12.626   5.267  10.012  1.00  0.00           H  
+HETATM 1405 OH22 SIO A   1      10.060   8.716  10.391  1.00  0.00           O  
+HETATM 1406 HO22 SIO A   1       9.252   8.370  10.044  1.00  0.00           H  
+HETATM 1407 OH23 SIO A   1      12.636  13.112  10.350  1.00  0.00           O  
+HETATM 1408 HO23 SIO A   1      12.504  12.279   9.924  1.00  0.00           H  
+HETATM 1409 OH24 SIO A   1      10.117  17.449  10.380  1.00  0.00           O  
+HETATM 1410 HO24 SIO A   1      10.841  16.937  10.048  1.00  0.00           H  
+HETATM 1411 OH25 SIO A   1      12.638  21.856  10.357  1.00  0.00           O  
+HETATM 1412 HO25 SIO A   1      11.810  22.004   9.926  1.00  0.00           H  
+HETATM 1413 OH26 SIO A   1      10.105  26.181  10.381  1.00  0.00           O  
+HETATM 1414 HO26 SIO A   1      10.822  25.679  10.031  1.00  0.00           H  
+HETATM 1415 OH27 SIO A   1      12.634  30.582  10.365  1.00  0.00           O  
+HETATM 1416 HO27 SIO A   1      12.531  31.448   9.999  1.00  0.00           H  
+HETATM 1417 OH28 SIO A   1      10.075  34.897  10.386  1.00  0.00           O  
+HETATM 1418 HO28 SIO A   1       9.329  34.436  10.036  1.00  0.00           H  
+HETATM 1419 OH29 SIO A   1      12.631  39.299  10.362  1.00  0.00           O  
+HETATM 1420 HO29 SIO A   1      12.455  40.146   9.982  1.00  0.00           H  
+HETATM 1421 OH30 SIO A   1      15.146   0.050  10.330  1.00  0.00           O  
+HETATM 1422 HO30 SIO A   1      14.762   0.828   9.951  1.00  0.00           H  
+HETATM 1423 OH31 SIO A   1      17.676   4.395  10.375  1.00  0.00           O  
+HETATM 1424 HO31 SIO A   1      17.807   5.262  10.022  1.00  0.00           H  
+HETATM 1425 OH32 SIO A   1      15.141   8.721  10.387  1.00  0.00           O  
+HETATM 1426 HO32 SIO A   1      15.919   8.323  10.031  1.00  0.00           H  
+HETATM 1427 OH33 SIO A   1      17.685  13.119  10.367  1.00  0.00           O  
+HETATM 1428 HO33 SIO A   1      17.500  13.970   9.999  1.00  0.00           H  
+HETATM 1429 OH34 SIO A   1      15.153  17.451  10.378  1.00  0.00           O  
+HETATM 1430 HO34 SIO A   1      15.994  17.198  10.030  1.00  0.00           H  
+HETATM 1431 OH35 SIO A   1      17.676  21.852  10.364  1.00  0.00           O  
+HETATM 1432 HO35 SIO A   1      17.563  22.716   9.997  1.00  0.00           H  
+HETATM 1433 OH36 SIO A   1      15.120  26.169  10.384  1.00  0.00           O  
+HETATM 1434 HO36 SIO A   1      14.396  25.678  10.028  1.00  0.00           H  
+HETATM 1435 OH37 SIO A   1      17.675  30.584  10.365  1.00  0.00           O  
+HETATM 1436 HO37 SIO A   1      17.588  31.452  10.000  1.00  0.00           H  
+HETATM 1437 OH38 SIO A   1      15.115  34.897  10.381  1.00  0.00           O  
+HETATM 1438 HO38 SIO A   1      14.242  34.873  10.019  1.00  0.00           H  
+HETATM 1439 OH39 SIO A   1      17.675  39.303  10.366  1.00  0.00           O  
+HETATM 1440 HO39 SIO A   1      18.546  39.232  10.008  1.00  0.00           H  
+HETATM 1441 OH40 SIO A   1      20.194   0.050  10.322  1.00  0.00           O  
+HETATM 1442 HO40 SIO A   1      19.354   0.087   9.888  1.00  0.00           H  
+HETATM 1443 OH41 SIO A   1      22.721   4.373  10.363  1.00  0.00           O  
+HETATM 1444 HO41 SIO A   1      22.510   3.546   9.959  1.00  0.00           H  
+HETATM 1445 OH42 SIO A   1      20.207   8.710  10.397  1.00  0.00           O  
+HETATM 1446 HO42 SIO A   1      20.963   8.240  10.075  1.00  0.00           H  
+HETATM 1447 OH43 SIO A   1      22.725  13.133  10.354  1.00  0.00           O  
+HETATM 1448 HO43 SIO A   1      22.150  12.532   9.906  1.00  0.00           H  
+HETATM 1449 OH44 SIO A   1      20.180  17.438  10.383  1.00  0.00           O  
+HETATM 1450 HO44 SIO A   1      20.910  16.950  10.036  1.00  0.00           H  
+HETATM 1451 OH45 SIO A   1      22.714  21.854  10.365  1.00  0.00           O  
+HETATM 1452 HO45 SIO A   1      22.630  22.723  10.003  1.00  0.00           H  
+HETATM 1453 OH46 SIO A   1      20.156  26.168  10.379  1.00  0.00           O  
+HETATM 1454 HO46 SIO A   1      19.289  26.060  10.018  1.00  0.00           H  
+HETATM 1455 OH47 SIO A   1      22.714  30.584  10.363  1.00  0.00           O  
+HETATM 1456 HO47 SIO A   1      22.744  31.461  10.009  1.00  0.00           H  
+HETATM 1457 OH48 SIO A   1      20.137  34.907  10.384  1.00  0.00           O  
+HETATM 1458 HO48 SIO A   1      19.313  34.597  10.043  1.00  0.00           H  
+HETATM 1459 OH49 SIO A   1      22.698  39.303  10.366  1.00  0.00           O  
+HETATM 1460 HO49 SIO A   1      23.489  38.956   9.985  1.00  0.00           H  
+HETATM 1461 OH50 SIO A   1      25.225   0.039  10.335  1.00  0.00           O  
+HETATM 1462 HO50 SIO A   1      25.354   0.897   9.958  1.00  0.00           H  
+HETATM 1463 OH51 SIO A   1      27.746   4.384  10.380  1.00  0.00           O  
+HETATM 1464 HO51 SIO A   1      27.664   5.244  10.001  1.00  0.00           H  
+HETATM 1465 OH52 SIO A   1      25.229   8.726  10.396  1.00  0.00           O  
+HETATM 1466 HO52 SIO A   1      25.986   8.293  10.038  1.00  0.00           H  
+HETATM 1467 OH53 SIO A   1      27.753  13.123  10.368  1.00  0.00           O  
+HETATM 1468 HO53 SIO A   1      27.620  13.986  10.006  1.00  0.00           H  
+HETATM 1469 OH54 SIO A   1      25.200  17.436  10.384  1.00  0.00           O  
+HETATM 1470 HO54 SIO A   1      24.496  16.912  10.032  1.00  0.00           H  
+HETATM 1471 OH55 SIO A   1      27.758  21.855  10.364  1.00  0.00           O  
+HETATM 1472 HO55 SIO A   1      27.756  22.733  10.010  1.00  0.00           H  
+HETATM 1473 OH56 SIO A   1      25.185  26.175  10.382  1.00  0.00           O  
+HETATM 1474 HO56 SIO A   1      24.333  25.961  10.033  1.00  0.00           H  
+HETATM 1475 OH57 SIO A   1      27.757  30.572  10.353  1.00  0.00           O  
+HETATM 1476 HO57 SIO A   1      27.992  29.749   9.951  1.00  0.00           H  
+HETATM 1477 OH58 SIO A   1      25.242  34.906  10.383  1.00  0.00           O  
+HETATM 1478 HO58 SIO A   1      26.022  34.482  10.057  1.00  0.00           H  
+HETATM 1479 OH59 SIO A   1      27.746  39.320  10.372  1.00  0.00           O  
+HETATM 1480 HO59 SIO A   1      27.779  40.197  10.020  1.00  0.00           H  
+HETATM 1481 OH60 SIO A   1      30.264   0.006  10.325  1.00  0.00           O  
+HETATM 1482 HO60 SIO A   1      31.083  43.903   9.911  1.00  0.00           H  
+HETATM 1483 OH61 SIO A   1      32.791   4.396  10.379  1.00  0.00           O  
+HETATM 1484 HO61 SIO A   1      32.894   5.264  10.022  1.00  0.00           H  
+HETATM 1485 OH62 SIO A   1      30.240   8.708  10.399  1.00  0.00           O  
+HETATM 1486 HO62 SIO A   1      29.547   8.177  10.042  1.00  0.00           H  
+HETATM 1487 OH63 SIO A   1      32.797  13.124  10.371  1.00  0.00           O  
+HETATM 1488 HO63 SIO A   1      32.644  13.983  10.008  1.00  0.00           H  
+HETATM 1489 OH64 SIO A   1      30.232  17.439  10.387  1.00  0.00           O  
+HETATM 1490 HO64 SIO A   1      29.369  17.280  10.038  1.00  0.00           H  
+HETATM 1491 OH65 SIO A   1      32.791  21.845  10.368  1.00  0.00           O  
+HETATM 1492 HO65 SIO A   1      33.540  21.413   9.989  1.00  0.00           H  
+HETATM 1493 OH66 SIO A   1      30.263  26.186  10.385  1.00  0.00           O  
+HETATM 1494 HO66 SIO A   1      30.759  25.466  10.028  1.00  0.00           H  
+HETATM 1495 OH67 SIO A   1      32.792  30.580  10.377  1.00  0.00           O  
+HETATM 1496 HO67 SIO A   1      32.723  31.445  10.006  1.00  0.00           H  
+HETATM 1497 OH68 SIO A   1      30.277  34.910  10.390  1.00  0.00           O  
+HETATM 1498 HO68 SIO A   1      31.035  34.474  10.040  1.00  0.00           H  
+HETATM 1499 OH69 SIO A   1      32.802  39.309  10.376  1.00  0.00           O  
+HETATM 1500 HO69 SIO A   1      32.856  40.179  10.012  1.00  0.00           H  
+HETATM 1501 OH70 SIO A   1      35.304   0.005  10.340  1.00  0.00           O  
+HETATM 1502 HO70 SIO A   1      36.149  43.490   9.947  1.00  0.00           H  
+HETATM 1503 OH71 SIO A   1      37.852   4.389  10.360  1.00  0.00           O  
+HETATM 1504 HO71 SIO A   1      37.934   5.261  10.005  1.00  0.00           H  
+HETATM 1505 OH72 SIO A   1      35.246   8.712  10.376  1.00  0.00           O  
+HETATM 1506 HO72 SIO A   1      34.372   8.587  10.035  1.00  0.00           H  
+HETATM 1507 OH73 SIO A   1      37.851  13.113  10.352  1.00  0.00           O  
+HETATM 1508 HO73 SIO A   1      38.669  12.776  10.019  1.00  0.00           H  
+HETATM 1509 OH74 SIO A   1      35.259  17.462  10.375  1.00  0.00           O  
+HETATM 1510 HO74 SIO A   1      34.515  16.994  10.025  1.00  0.00           H  
+HETATM 1511 OH75 SIO A   1      37.826  21.846  10.352  1.00  0.00           O  
+HETATM 1512 HO75 SIO A   1      38.448  22.473  10.013  1.00  0.00           H  
+HETATM 1513 OH76 SIO A   1      35.251  26.183  10.368  1.00  0.00           O  
+HETATM 1514 HO76 SIO A   1      34.435  25.845  10.030  1.00  0.00           H  
+HETATM 1515 OH77 SIO A   1      37.842  30.585  10.352  1.00  0.00           O  
+HETATM 1516 HO77 SIO A   1      38.129  31.418  10.009  1.00  0.00           H  
+HETATM 1517 OH78 SIO A   1      35.261  34.902  10.374  1.00  0.00           O  
+HETATM 1518 HO78 SIO A   1      34.396  34.780  10.019  1.00  0.00           H  
+HETATM 1519 OH79 SIO A   1      37.846  39.326  10.367  1.00  0.00           O  
+HETATM 1520 HO79 SIO A   1      38.160  40.153  10.035  1.00  0.00           H  
+HETATM 1521 OH80 SIO A   1       0.009   8.697  22.905  1.00  0.00           O  
+HETATM 1522 HO80 SIO A   1      40.013   9.469  23.350  1.00  0.00           H  
+HETATM 1523 OH81 SIO A   1       2.540  13.089  22.885  1.00  0.00           O  
+HETATM 1524 HO81 SIO A   1       3.146  13.719  23.248  1.00  0.00           H  
+HETATM 1525 OH82 SIO A   1       0.010  17.433  22.926  1.00  0.00           O  
+HETATM 1526 HO82 SIO A   1      39.993  18.183  23.390  1.00  0.00           H  
+HETATM 1527 OH83 SIO A   1       2.511  21.827  22.886  1.00  0.00           O  
+HETATM 1528 HO83 SIO A   1       3.346  21.608  23.266  1.00  0.00           H  
+HETATM 1529 OH84 SIO A   1       0.021  26.163  22.908  1.00  0.00           O  
+HETATM 1530 HO84 SIO A   1       0.197  25.305  23.266  1.00  0.00           H  
+HETATM 1531 OH85 SIO A   1       2.509  30.570  22.891  1.00  0.00           O  
+HETATM 1532 HO85 SIO A   1       1.951  29.915  23.276  1.00  0.00           H  
+HETATM 1533 OH86 SIO A   1       0.011  34.897  22.908  1.00  0.00           O  
+HETATM 1534 HO86 SIO A   1       0.045  34.024  23.270  1.00  0.00           H  
+HETATM 1535 OH87 SIO A   1       2.530  39.303  22.881  1.00  0.00           O  
+HETATM 1536 HO87 SIO A   1       3.400  39.207  23.241  1.00  0.00           H  
+HETATM 1537 OH88 SIO A   1       0.017   0.039  22.937  1.00  0.00           O  
+HETATM 1538 HO88 SIO A   1      40.558  42.890  23.388  1.00  0.00           H  
+HETATM 1539 OH89 SIO A   1       2.524   4.347  22.890  1.00  0.00           O  
+HETATM 1540 HO89 SIO A   1       2.565   3.473  23.253  1.00  0.00           H  
+HETATM 1541 OH90 SIO A   1       5.038   8.716  22.894  1.00  0.00           O  
+HETATM 1542 HO90 SIO A   1       5.185   9.567  23.280  1.00  0.00           H  
+HETATM 1543 OH91 SIO A   1       7.561  13.077  22.879  1.00  0.00           O  
+HETATM 1544 HO91 SIO A   1       7.972  12.309  23.241  1.00  0.00           H  
+HETATM 1545 OH92 SIO A   1       5.043  17.465  22.913  1.00  0.00           O  
+HETATM 1546 HO92 SIO A   1       5.910  17.457  23.292  1.00  0.00           H  
+HETATM 1547 OH93 SIO A   1       7.554  21.841  22.883  1.00  0.00           O  
+HETATM 1548 HO93 SIO A   1       6.820  22.305  23.254  1.00  0.00           H  
+HETATM 1549 OH94 SIO A   1       5.043  26.185  22.914  1.00  0.00           O  
+HETATM 1550 HO94 SIO A   1       5.565  26.872  23.304  1.00  0.00           H  
+HETATM 1551 OH95 SIO A   1       7.570  30.564  22.898  1.00  0.00           O  
+HETATM 1552 HO95 SIO A   1       8.417  30.766  23.269  1.00  0.00           H  
+HETATM 1553 OH96 SIO A   1       5.037  34.904  22.914  1.00  0.00           O  
+HETATM 1554 HO96 SIO A   1       5.050  34.029  23.274  1.00  0.00           H  
+HETATM 1555 OH97 SIO A   1       7.578  39.301  22.878  1.00  0.00           O  
+HETATM 1556 HO97 SIO A   1       8.449  39.393  23.235  1.00  0.00           H  
+HETATM 1557 OH98 SIO A   1       5.022   0.060  22.928  1.00  0.00           O  
+HETATM 1558 HO98 SIO A   1       5.799  -0.280  23.350  1.00  0.00           H  
+HETATM 1559 OH99 SIO A   1       7.564   4.335  22.886  1.00  0.00           O  
+HETATM 1560 HO99 SIO A   1       7.640   3.458  23.237  1.00  0.00           H  
+HETATM 1561 OH00 SIO A   1      10.100   8.730  22.891  1.00  0.00           O  
+HETATM 1562 HO00 SIO A   1      10.755   9.309  23.256  1.00  0.00           H  
+HETATM 1563 OH01 SIO A   1      12.580  13.098  22.881  1.00  0.00           O  
+HETATM 1564 HO01 SIO A   1      11.869  13.608  23.239  1.00  0.00           H  
+HETATM 1565 OH02 SIO A   1      10.096  17.452  22.913  1.00  0.00           O  
+HETATM 1566 HO02 SIO A   1      10.616  18.142  23.299  1.00  0.00           H  
+HETATM 1567 OH03 SIO A   1      12.573  21.818  22.899  1.00  0.00           O  
+HETATM 1568 HO03 SIO A   1      11.823  22.252  23.272  1.00  0.00           H  
+HETATM 1569 OH04 SIO A   1      10.082  26.170  22.913  1.00  0.00           O  
+HETATM 1570 HO04 SIO A   1       9.813  25.344  23.282  1.00  0.00           H  
+HETATM 1571 OH05 SIO A   1      12.618  30.559  22.898  1.00  0.00           O  
+HETATM 1572 HO05 SIO A   1      13.434  30.863  23.266  1.00  0.00           H  
+HETATM 1573 OH06 SIO A   1      10.075  34.922  22.913  1.00  0.00           O  
+HETATM 1574 HO06 SIO A   1       9.300  35.308  23.293  1.00  0.00           H  
+HETATM 1575 OH07 SIO A   1      12.615  39.302  22.877  1.00  0.00           O  
+HETATM 1576 HO07 SIO A   1      13.472  39.473  23.238  1.00  0.00           H  
+HETATM 1577 OH08 SIO A   1      10.084   0.054  22.921  1.00  0.00           O  
+HETATM 1578 HO08 SIO A   1      10.884  -0.259  23.319  1.00  0.00           H  
+HETATM 1579 OH09 SIO A   1      12.604   4.334  22.885  1.00  0.00           O  
+HETATM 1580 HO09 SIO A   1      12.665   3.455  23.235  1.00  0.00           H  
+HETATM 1581 OH10 SIO A   1      15.130   8.722  22.894  1.00  0.00           O  
+HETATM 1582 HO10 SIO A   1      15.470   9.523  23.270  1.00  0.00           H  
+HETATM 1583 OH11 SIO A   1      17.638  13.075  22.893  1.00  0.00           O  
+HETATM 1584 HO11 SIO A   1      17.539  13.928  23.287  1.00  0.00           H  
+HETATM 1585 OH12 SIO A   1      15.133  17.432  22.918  1.00  0.00           O  
+HETATM 1586 HO12 SIO A   1      14.579  16.766  23.292  1.00  0.00           H  
+HETATM 1587 OH13 SIO A   1      17.670  21.819  22.907  1.00  0.00           O  
+HETATM 1588 HO13 SIO A   1      18.325  22.385  23.285  1.00  0.00           H  
+HETATM 1589 OH14 SIO A   1      15.123  26.193  22.925  1.00  0.00           O  
+HETATM 1590 HO14 SIO A   1      14.360  26.595  23.313  1.00  0.00           H  
+HETATM 1591 OH15 SIO A   1      17.657  30.557  22.897  1.00  0.00           O  
+HETATM 1592 HO15 SIO A   1      18.323  31.110  23.276  1.00  0.00           H  
+HETATM 1593 OH16 SIO A   1      15.113  34.930  22.916  1.00  0.00           O  
+HETATM 1594 HO16 SIO A   1      14.272  35.147  23.291  1.00  0.00           H  
+HETATM 1595 OH17 SIO A   1      17.642  39.280  22.877  1.00  0.00           O  
+HETATM 1596 HO17 SIO A   1      17.685  38.403  23.228  1.00  0.00           H  
+HETATM 1597 OH18 SIO A   1      15.123   0.054  22.920  1.00  0.00           O  
+HETATM 1598 HO18 SIO A   1      15.947  -0.190  23.317  1.00  0.00           H  
+HETATM 1599 OH19 SIO A   1      17.657   4.351  22.889  1.00  0.00           O  
+HETATM 1600 HO19 SIO A   1      17.734   3.479  23.254  1.00  0.00           H  
+HETATM 1601 OH20 SIO A   1      20.171   8.720  22.889  1.00  0.00           O  
+HETATM 1602 HO20 SIO A   1      20.186   9.590  23.266  1.00  0.00           H  
+HETATM 1603 OH21 SIO A   1      22.700  13.077  22.892  1.00  0.00           O  
+HETATM 1604 HO21 SIO A   1      22.917  13.909  23.283  1.00  0.00           H  
+HETATM 1605 OH22 SIO A   1      20.162  17.450  22.920  1.00  0.00           O  
+HETATM 1606 HO22 SIO A   1      19.540  18.048  23.308  1.00  0.00           H  
+HETATM 1607 OH23 SIO A   1      22.702  21.821  22.899  1.00  0.00           O  
+HETATM 1608 HO23 SIO A   1      23.193  22.532  23.282  1.00  0.00           H  
+HETATM 1609 OH24 SIO A   1      20.151  26.195  22.920  1.00  0.00           O  
+HETATM 1610 HO24 SIO A   1      19.349  26.531  23.292  1.00  0.00           H  
+HETATM 1611 OH25 SIO A   1      22.687  30.544  22.891  1.00  0.00           O  
+HETATM 1612 HO25 SIO A   1      22.654  29.667  23.244  1.00  0.00           H  
+HETATM 1613 OH26 SIO A   1      20.176  34.928  22.913  1.00  0.00           O  
+HETATM 1614 HO26 SIO A   1      20.951  34.540  23.292  1.00  0.00           H  
+HETATM 1615 OH27 SIO A   1      22.692  39.297  22.877  1.00  0.00           O  
+HETATM 1616 HO27 SIO A   1      22.109  38.652  23.247  1.00  0.00           H  
+HETATM 1617 OH28 SIO A   1      20.146   0.012  22.930  1.00  0.00           O  
+HETATM 1618 HO28 SIO A   1      20.338  42.839  23.341  1.00  0.00           H  
+HETATM 1619 OH29 SIO A   1      22.725   4.370  22.909  1.00  0.00           O  
+HETATM 1620 HO29 SIO A   1      22.005   4.778  23.365  1.00  0.00           H  
+HETATM 1621 OH30 SIO A   1      25.196   8.729  22.890  1.00  0.00           O  
+HETATM 1622 HO30 SIO A   1      25.086   9.596  23.256  1.00  0.00           H  
+HETATM 1623 OH31 SIO A   1      27.728  13.087  22.886  1.00  0.00           O  
+HETATM 1624 HO31 SIO A   1      27.305  13.842  23.267  1.00  0.00           H  
+HETATM 1625 OH32 SIO A   1      25.193  17.456  22.912  1.00  0.00           O  
+HETATM 1626 HO32 SIO A   1      24.475  17.948  23.285  1.00  0.00           H  
+HETATM 1627 OH33 SIO A   1      27.733  21.809  22.891  1.00  0.00           O  
+HETATM 1628 HO33 SIO A   1      27.548  20.954  23.246  1.00  0.00           H  
+HETATM 1629 OH34 SIO A   1      25.214  26.193  22.918  1.00  0.00           O  
+HETATM 1630 HO34 SIO A   1      26.079  26.205  23.299  1.00  0.00           H  
+HETATM 1631 OH35 SIO A   1      27.725  30.568  22.884  1.00  0.00           O  
+HETATM 1632 HO35 SIO A   1      26.883  30.797  23.249  1.00  0.00           H  
+HETATM 1633 OH36 SIO A   1      25.219  34.924  22.908  1.00  0.00           O  
+HETATM 1634 HO36 SIO A   1      25.944  35.398  23.288  1.00  0.00           H  
+HETATM 1635 OH37 SIO A   1      27.698  39.302  22.879  1.00  0.00           O  
+HETATM 1636 HO37 SIO A   1      26.828  39.406  23.230  1.00  0.00           H  
+HETATM 1637 OH38 SIO A   1      25.215   0.010  22.933  1.00  0.00           O  
+HETATM 1638 HO38 SIO A   1      25.045  42.835  23.347  1.00  0.00           H  
+HETATM 1639 OH39 SIO A   1      27.729   4.347  22.891  1.00  0.00           O  
+HETATM 1640 HO39 SIO A   1      27.578   3.481  23.249  1.00  0.00           H  
+HETATM 1641 OH40 SIO A   1      30.244   8.723  22.891  1.00  0.00           O  
+HETATM 1642 HO40 SIO A   1      29.938   9.537  23.265  1.00  0.00           H  
+HETATM 1643 OH41 SIO A   1      32.758  13.105  22.874  1.00  0.00           O  
+HETATM 1644 HO41 SIO A   1      31.953  13.455  23.228  1.00  0.00           H  
+HETATM 1645 OH42 SIO A   1      30.264  17.456  22.905  1.00  0.00           O  
+HETATM 1646 HO42 SIO A   1      30.952  17.977  23.289  1.00  0.00           H  
+HETATM 1647 OH43 SIO A   1      32.762  21.828  22.873  1.00  0.00           O  
+HETATM 1648 HO43 SIO A   1      31.988  22.238  23.234  1.00  0.00           H  
+HETATM 1649 OH44 SIO A   1      30.261  26.187  22.909  1.00  0.00           O  
+HETATM 1650 HO44 SIO A   1      30.463  27.021  23.305  1.00  0.00           H  
+HETATM 1651 OH45 SIO A   1      32.757  30.553  22.871  1.00  0.00           O  
+HETATM 1652 HO45 SIO A   1      31.954  30.891  23.237  1.00  0.00           H  
+HETATM 1653 OH46 SIO A   1      30.252  34.892  22.904  1.00  0.00           O  
+HETATM 1654 HO46 SIO A   1      29.944  34.074  23.258  1.00  0.00           H  
+HETATM 1655 OH47 SIO A   1      32.795  39.306  22.873  1.00  0.00           O  
+HETATM 1656 HO47 SIO A   1      33.640  39.519  23.232  1.00  0.00           H  
+HETATM 1657 OH48 SIO A   1      30.263   0.007  22.924  1.00  0.00           O  
+HETATM 1658 HO48 SIO A   1      30.079  42.827  23.326  1.00  0.00           H  
+HETATM 1659 OH49 SIO A   1      32.776   4.333  22.885  1.00  0.00           O  
+HETATM 1660 HO49 SIO A   1      32.654   3.461  23.237  1.00  0.00           H  
+HETATM 1661 OH50 SIO A   1      35.282   8.725  22.877  1.00  0.00           O  
+HETATM 1662 HO50 SIO A   1      34.709   9.380  23.250  1.00  0.00           H  
+HETATM 1663 OH51 SIO A   1      37.829  13.061  22.914  1.00  0.00           O  
+HETATM 1664 HO51 SIO A   1      37.239  13.657  23.351  1.00  0.00           H  
+HETATM 1665 OH52 SIO A   1      35.299  17.450  22.883  1.00  0.00           O  
+HETATM 1666 HO52 SIO A   1      34.632  17.995  23.272  1.00  0.00           H  
+HETATM 1667 OH53 SIO A   1      37.832  21.813  22.911  1.00  0.00           O  
+HETATM 1668 HO53 SIO A   1      37.043  22.099  23.349  1.00  0.00           H  
+HETATM 1669 OH54 SIO A   1      35.283  26.192  22.884  1.00  0.00           O  
+HETATM 1670 HO54 SIO A   1      34.474  26.512  23.254  1.00  0.00           H  
+HETATM 1671 OH55 SIO A   1      37.841  30.543  22.906  1.00  0.00           O  
+HETATM 1672 HO55 SIO A   1      37.233  29.948  23.319  1.00  0.00           H  
+HETATM 1673 OH56 SIO A   1      35.285  34.931  22.886  1.00  0.00           O  
+HETATM 1674 HO56 SIO A   1      34.468  35.235  23.254  1.00  0.00           H  
+HETATM 1675 OH57 SIO A   1      37.817  39.274  22.904  1.00  0.00           O  
+HETATM 1676 HO57 SIO A   1      38.000  38.421  23.270  1.00  0.00           H  
+HETATM 1677 OH58 SIO A   1      35.276   0.050  22.905  1.00  0.00           O  
+HETATM 1678 HO58 SIO A   1      34.409   0.007  23.279  1.00  0.00           H  
+HETATM 1679 OH59 SIO A   1      37.827   4.344  22.898  1.00  0.00           O  
+HETATM 1680 HO59 SIO A   1      37.726   3.479  23.272  1.00  0.00           H  
+TER    1681      SIO A   1
+CONECT    1  481  482  483 1361
+CONECT    2  481  484  485  486
+CONECT    3  484  487  488 1363
+CONECT    4  487  489  490  491
+CONECT    5  489  492  493 1365
+CONECT    6  492  494  495  496
+CONECT    7  494  497  498 1367
+CONECT    8  497  499  500  501
+CONECT    9  499  502  503 1369
+CONECT   10  502  504  505  506
+CONECT   11  504  507  508 1371
+CONECT   12  507  509  510  511
+CONECT   13  509  512  513 1373
+CONECT   14  512  514  515  516
+CONECT   15  514  517  518 1375
+CONECT   16  517  519  520  521
+CONECT   17  519  522  523 1377
+CONECT   18  522  524  525  526
+CONECT   19  524  527  528 1379
+CONECT   20  482  527  529  530
+CONECT   21  529  531  532 1381
+CONECT   22  488  531  533  534
+CONECT   23  533  535  536 1383
+CONECT   24  535  537  538  539
+CONECT   25  490  537  540 1385
+CONECT   26  498  540  541  542
+CONECT   27  541  543  544 1387
+CONECT   28  543  545  546  547
+CONECT   29  500  545  548 1389
+CONECT   30  508  548  549  550
+CONECT   31  549  551  552 1391
+CONECT   32  551  553  554  555
+CONECT   33  510  553  556 1393
+CONECT   34  518  556  557  558
+CONECT   35  557  559  560 1395
+CONECT   36  559  561  562  563
+CONECT   37  520  561  564 1397
+CONECT   38  528  564  565  566
+CONECT   39  565  567  568 1399
+CONECT   40  532  567  569  570
+CONECT   41  569  571  572 1401
+CONECT   42  536  571  573  574
+CONECT   43  573  575  576 1403
+CONECT   44  575  577  578  579
+CONECT   45  538  577  580 1405
+CONECT   46  544  580  581  582
+CONECT   47  581  583  584 1407
+CONECT   48  583  585  586  587
+CONECT   49  546  585  588 1409
+CONECT   50  552  588  589  590
+CONECT   51  589  591  592 1411
+CONECT   52  591  593  594  595
+CONECT   53  554  593  596 1413
+CONECT   54  560  596  597  598
+CONECT   55  597  599  600 1415
+CONECT   56  599  601  602  603
+CONECT   57  562  601  604 1417
+CONECT   58  568  604  605  606
+CONECT   59  605  607  608 1419
+CONECT   60  572  607  609  610
+CONECT   61  609  611  612 1421
+CONECT   62  576  611  613  614
+CONECT   63  613  615  616 1423
+CONECT   64  615  617  618  619
+CONECT   65  578  617  620 1425
+CONECT   66  584  620  621  622
+CONECT   67  621  623  624 1427
+CONECT   68  623  625  626  627
+CONECT   69  586  625  628 1429
+CONECT   70  592  628  629  630
+CONECT   71  629  631  632 1431
+CONECT   72  631  633  634  635
+CONECT   73  594  633  636 1433
+CONECT   74  600  636  637  638
+CONECT   75  637  639  640 1435
+CONECT   76  639  641  642  643
+CONECT   77  602  641  644 1437
+CONECT   78  608  644  645  646
+CONECT   79  645  647  648 1439
+CONECT   80  612  647  649  650
+CONECT   81  649  651  652 1441
+CONECT   82  616  651  653  654
+CONECT   83  653  655  656 1443
+CONECT   84  655  657  658  659
+CONECT   85  618  657  660 1445
+CONECT   86  624  660  661  662
+CONECT   87  661  663  664 1447
+CONECT   88  663  665  666  667
+CONECT   89  626  665  668 1449
+CONECT   90  632  668  669  670
+CONECT   91  669  671  672 1451
+CONECT   92  671  673  674  675
+CONECT   93  634  673  676 1453
+CONECT   94  640  676  677  678
+CONECT   95  677  679  680 1455
+CONECT   96  679  681  682  683
+CONECT   97  642  681  684 1457
+CONECT   98  648  684  685  686
+CONECT   99  685  687  688 1459
+CONECT  100  652  687  689  690
+CONECT  101  689  691  692 1461
+CONECT  102  656  691  693  694
+CONECT  103  693  695  696 1463
+CONECT  104  695  697  698  699
+CONECT  105  658  697  700 1465
+CONECT  106  664  700  701  702
+CONECT  107  701  703  704 1467
+CONECT  108  703  705  706  707
+CONECT  109  666  705  708 1469
+CONECT  110  672  708  709  710
+CONECT  111  709  711  712 1471
+CONECT  112  711  713  714  715
+CONECT  113  674  713  716 1473
+CONECT  114  680  716  717  718
+CONECT  115  717  719  720 1475
+CONECT  116  719  721  722  723
+CONECT  117  682  721  724 1477
+CONECT  118  688  724  725  726
+CONECT  119  725  727  728 1479
+CONECT  120  692  727  729  730
+CONECT  121  729  731  732 1481
+CONECT  122  696  731  733  734
+CONECT  123  733  735  736 1483
+CONECT  124  735  737  738  739
+CONECT  125  698  737  740 1485
+CONECT  126  704  740  741  742
+CONECT  127  741  743  744 1487
+CONECT  128  743  745  746  747
+CONECT  129  706  745  748 1489
+CONECT  130  712  748  749  750
+CONECT  131  749  751  752 1491
+CONECT  132  751  753  754  755
+CONECT  133  714  753  756 1493
+CONECT  134  720  756  757  758
+CONECT  135  757  759  760 1495
+CONECT  136  759  761  762  763
+CONECT  137  722  761  764 1497
+CONECT  138  728  764  765  766
+CONECT  139  765  767  768 1499
+CONECT  140  732  767  769  770
+CONECT  141  769  771  772 1501
+CONECT  142  736  771  773  774
+CONECT  143  485  773  775 1503
+CONECT  144  493  775  776  777
+CONECT  145  738  776  778 1505
+CONECT  146  744  778  779  780
+CONECT  147  495  779  781 1507
+CONECT  148  503  781  782  783
+CONECT  149  746  782  784 1509
+CONECT  150  752  784  785  786
+CONECT  151  505  785  787 1511
+CONECT  152  513  787  788  789
+CONECT  153  754  788  790 1513
+CONECT  154  760  790  791  792
+CONECT  155  515  791  793 1515
+CONECT  156  523  793  794  795
+CONECT  157  762  794  796 1517
+CONECT  158  768  796  797  798
+CONECT  159  525  797  799 1519
+CONECT  160  483  772  799  800
+CONECT  161  486  801  802  803
+CONECT  162  801  804  805  806
+CONECT  163  491  804  807  808
+CONECT  164  807  809  810  811
+CONECT  165  496  809  812  813
+CONECT  166  812  814  815  816
+CONECT  167  501  814  817  818
+CONECT  168  817  819  820  821
+CONECT  169  506  819  822  823
+CONECT  170  822  824  825  826
+CONECT  171  511  824  827  828
+CONECT  172  827  829  830  831
+CONECT  173  516  829  832  833
+CONECT  174  832  834  835  836
+CONECT  175  521  834  837  838
+CONECT  176  837  839  840  841
+CONECT  177  526  839  842  843
+CONECT  178  842  844  845  846
+CONECT  179  530  844  847  848
+CONECT  180  802  847  849  850
+CONECT  181  534  849  851  852
+CONECT  182  808  851  853  854
+CONECT  183  539  853  855  856
+CONECT  184  855  857  858  859
+CONECT  185  542  810  857  860
+CONECT  186  818  860  861  862
+CONECT  187  547  861  863  864
+CONECT  188  863  865  866  867
+CONECT  189  550  820  865  868
+CONECT  190  828  868  869  870
+CONECT  191  555  869  871  872
+CONECT  192  871  873  874  875
+CONECT  193  558  830  873  876
+CONECT  194  838  876  877  878
+CONECT  195  563  877  879  880
+CONECT  196  879  881  882  883
+CONECT  197  566  840  881  884
+CONECT  198  848  884  885  886
+CONECT  199  570  885  887  888
+CONECT  200  852  887  889  890
+CONECT  201  574  889  891  892
+CONECT  202  856  891  893  894
+CONECT  203  579  893  895  896
+CONECT  204  895  897  898  899
+CONECT  205  582  858  897  900
+CONECT  206  864  900  901  902
+CONECT  207  587  901  903  904
+CONECT  208  903  905  906  907
+CONECT  209  590  866  905  908
+CONECT  210  872  908  909  910
+CONECT  211  595  909  911  912
+CONECT  212  911  913  914  915
+CONECT  213  598  874  913  916
+CONECT  214  880  916  917  918
+CONECT  215  603  917  919  920
+CONECT  216  919  921  922  923
+CONECT  217  606  882  921  924
+CONECT  218  888  924  925  926
+CONECT  219  610  925  927  928
+CONECT  220  892  927  929  930
+CONECT  221  614  929  931  932
+CONECT  222  896  931  933  934
+CONECT  223  619  933  935  936
+CONECT  224  935  937  938  939
+CONECT  225  622  898  937  940
+CONECT  226  904  940  941  942
+CONECT  227  627  941  943  944
+CONECT  228  943  945  946  947
+CONECT  229  630  906  945  948
+CONECT  230  912  948  949  950
+CONECT  231  635  949  951  952
+CONECT  232  951  953  954  955
+CONECT  233  638  914  953  956
+CONECT  234  920  956  957  958
+CONECT  235  643  957  959  960
+CONECT  236  959  961  962  963
+CONECT  237  646  922  961  964
+CONECT  238  928  964  965  966
+CONECT  239  650  965  967  968
+CONECT  240  932  967  969  970
+CONECT  241  654  969  971  972
+CONECT  242  936  971  973  974
+CONECT  243  659  973  975  976
+CONECT  244  975  977  978  979
+CONECT  245  662  938  977  980
+CONECT  246  944  980  981  982
+CONECT  247  667  981  983  984
+CONECT  248  983  985  986  987
+CONECT  249  670  946  985  988
+CONECT  250  952  988  989  990
+CONECT  251  675  989  991  992
+CONECT  252  991  993  994  995
+CONECT  253  678  954  993  996
+CONECT  254  960  996  997  998
+CONECT  255  683  997  999 1000
+CONECT  256  999 1001 1002 1003
+CONECT  257  686  962 1001 1004
+CONECT  258  968 1004 1005 1006
+CONECT  259  690 1005 1007 1008
+CONECT  260  972 1007 1009 1010
+CONECT  261  694 1009 1011 1012
+CONECT  262  976 1011 1013 1014
+CONECT  263  699 1013 1015 1016
+CONECT  264 1015 1017 1018 1019
+CONECT  265  702  978 1017 1020
+CONECT  266  984 1020 1021 1022
+CONECT  267  707 1021 1023 1024
+CONECT  268 1023 1025 1026 1027
+CONECT  269  710  986 1025 1028
+CONECT  270  992 1028 1029 1030
+CONECT  271  715 1029 1031 1032
+CONECT  272 1031 1033 1034 1035
+CONECT  273  718  994 1033 1036
+CONECT  274 1000 1036 1037 1038
+CONECT  275  723 1037 1039 1040
+CONECT  276 1039 1041 1042 1043
+CONECT  277  726 1002 1041 1044
+CONECT  278 1008 1044 1045 1046
+CONECT  279  730 1045 1047 1048
+CONECT  280 1012 1047 1049 1050
+CONECT  281  734 1049 1051 1052
+CONECT  282 1016 1051 1053 1054
+CONECT  283  739 1053 1055 1056
+CONECT  284 1055 1057 1058 1059
+CONECT  285  742 1018 1057 1060
+CONECT  286 1024 1060 1061 1062
+CONECT  287  747 1061 1063 1064
+CONECT  288 1063 1065 1066 1067
+CONECT  289  750 1026 1065 1068
+CONECT  290 1032 1068 1069 1070
+CONECT  291  755 1069 1071 1072
+CONECT  292 1071 1073 1074 1075
+CONECT  293  758 1034 1073 1076
+CONECT  294 1040 1076 1077 1078
+CONECT  295  763 1077 1079 1080
+CONECT  296 1079 1081 1082 1083
+CONECT  297  766 1042 1081 1084
+CONECT  298 1048 1084 1085 1086
+CONECT  299  770 1085 1087 1088
+CONECT  300 1052 1087 1089 1090
+CONECT  301  774 1089 1091 1092
+CONECT  302 1056 1091 1093 1094
+CONECT  303  777  805 1093 1095
+CONECT  304  813 1095 1096 1097
+CONECT  305  780 1058 1096 1098
+CONECT  306 1064 1098 1099 1100
+CONECT  307  783  815 1099 1101
+CONECT  308  823 1101 1102 1103
+CONECT  309  786 1066 1102 1104
+CONECT  310 1072 1104 1105 1106
+CONECT  311  789  825 1105 1107
+CONECT  312  833 1107 1108 1109
+CONECT  313  792 1074 1108 1110
+CONECT  314 1080 1110 1111 1112
+CONECT  315  795  835 1111 1113
+CONECT  316  843 1113 1114 1115
+CONECT  317  798 1082 1114 1116
+CONECT  318 1088 1116 1117 1118
+CONECT  319  800  845 1117 1119
+CONECT  320  803 1092 1119 1120
+CONECT  321  806 1121 1122 1123
+CONECT  322 1121 1124 1125 1521
+CONECT  323  811 1124 1126 1127
+CONECT  324 1126 1128 1129 1523
+CONECT  325  816 1128 1130 1131
+CONECT  326 1130 1132 1133 1525
+CONECT  327  821 1132 1134 1135
+CONECT  328 1134 1136 1137 1527
+CONECT  329  826 1136 1138 1139
+CONECT  330 1138 1140 1141 1529
+CONECT  331  831 1140 1142 1143
+CONECT  332 1142 1144 1145 1531
+CONECT  333  836 1144 1146 1147
+CONECT  334 1146 1148 1149 1533
+CONECT  335  841 1148 1150 1151
+CONECT  336 1150 1152 1153 1535
+CONECT  337  846 1152 1154 1155
+CONECT  338 1154 1156 1157 1537
+CONECT  339  850 1156 1158 1159
+CONECT  340 1122 1158 1160 1539
+CONECT  341  854 1160 1161 1162
+CONECT  342 1127 1161 1163 1541
+CONECT  343  859 1163 1164 1165
+CONECT  344 1164 1166 1167 1543
+CONECT  345  862 1129 1166 1168
+CONECT  346 1135 1168 1169 1545
+CONECT  347  867 1169 1170 1171
+CONECT  348 1170 1172 1173 1547
+CONECT  349  870 1137 1172 1174
+CONECT  350 1143 1174 1175 1549
+CONECT  351  875 1175 1176 1177
+CONECT  352 1176 1178 1179 1551
+CONECT  353  878 1145 1178 1180
+CONECT  354 1151 1180 1181 1553
+CONECT  355  883 1181 1182 1183
+CONECT  356 1182 1184 1185 1555
+CONECT  357  886 1153 1184 1186
+CONECT  358 1159 1186 1187 1557
+CONECT  359  890 1187 1188 1189
+CONECT  360 1162 1188 1190 1559
+CONECT  361  894 1190 1191 1192
+CONECT  362 1165 1191 1193 1561
+CONECT  363  899 1193 1194 1195
+CONECT  364 1194 1196 1197 1563
+CONECT  365  902 1167 1196 1198
+CONECT  366 1171 1198 1199 1565
+CONECT  367  907 1199 1200 1201
+CONECT  368 1200 1202 1203 1567
+CONECT  369  910 1173 1202 1204
+CONECT  370 1177 1204 1205 1569
+CONECT  371  915 1205 1206 1207
+CONECT  372 1206 1208 1209 1571
+CONECT  373  918 1179 1208 1210
+CONECT  374 1183 1210 1211 1573
+CONECT  375  923 1211 1212 1213
+CONECT  376 1212 1214 1215 1575
+CONECT  377  926 1185 1214 1216
+CONECT  378 1189 1216 1217 1577
+CONECT  379  930 1217 1218 1219
+CONECT  380 1192 1218 1220 1579
+CONECT  381  934 1220 1221 1222
+CONECT  382 1195 1221 1223 1581
+CONECT  383  939 1223 1224 1225
+CONECT  384 1224 1226 1227 1583
+CONECT  385  942 1197 1226 1228
+CONECT  386 1201 1228 1229 1585
+CONECT  387  947 1229 1230 1231
+CONECT  388 1230 1232 1233 1587
+CONECT  389  950 1203 1232 1234
+CONECT  390 1207 1234 1235 1589
+CONECT  391  955 1235 1236 1237
+CONECT  392 1236 1238 1239 1591
+CONECT  393  958 1209 1238 1240
+CONECT  394 1213 1240 1241 1593
+CONECT  395  963 1241 1242 1243
+CONECT  396 1242 1244 1245 1595
+CONECT  397  966 1215 1244 1246
+CONECT  398 1219 1246 1247 1597
+CONECT  399  970 1247 1248 1249
+CONECT  400 1222 1248 1250 1599
+CONECT  401  974 1250 1251 1252
+CONECT  402 1225 1251 1253 1601
+CONECT  403  979 1253 1254 1255
+CONECT  404 1254 1256 1257 1603
+CONECT  405  982 1227 1256 1258
+CONECT  406 1231 1258 1259 1605
+CONECT  407  987 1259 1260 1261
+CONECT  408 1260 1262 1263 1607
+CONECT  409  990 1233 1262 1264
+CONECT  410 1237 1264 1265 1609
+CONECT  411  995 1265 1266 1267
+CONECT  412 1266 1268 1269 1611
+CONECT  413  998 1239 1268 1270
+CONECT  414 1243 1270 1271 1613
+CONECT  415 1003 1271 1272 1273
+CONECT  416 1272 1274 1275 1615
+CONECT  417 1006 1245 1274 1276
+CONECT  418 1249 1276 1277 1617
+CONECT  419 1010 1277 1278 1279
+CONECT  420 1252 1278 1280 1619
+CONECT  421 1014 1280 1281 1282
+CONECT  422 1255 1281 1283 1621
+CONECT  423 1019 1283 1284 1285
+CONECT  424 1284 1286 1287 1623
+CONECT  425 1022 1257 1286 1288
+CONECT  426 1261 1288 1289 1625
+CONECT  427 1027 1289 1290 1291
+CONECT  428 1290 1292 1293 1627
+CONECT  429 1030 1263 1292 1294
+CONECT  430 1267 1294 1295 1629
+CONECT  431 1035 1295 1296 1297
+CONECT  432 1296 1298 1299 1631
+CONECT  433 1038 1269 1298 1300
+CONECT  434 1273 1300 1301 1633
+CONECT  435 1043 1301 1302 1303
+CONECT  436 1302 1304 1305 1635
+CONECT  437 1046 1275 1304 1306
+CONECT  438 1279 1306 1307 1637
+CONECT  439 1050 1307 1308 1309
+CONECT  440 1282 1308 1310 1639
+CONECT  441 1054 1310 1311 1312
+CONECT  442 1285 1311 1313 1641
+CONECT  443 1059 1313 1314 1315
+CONECT  444 1314 1316 1317 1643
+CONECT  445 1062 1287 1316 1318
+CONECT  446 1291 1318 1319 1645
+CONECT  447 1067 1319 1320 1321
+CONECT  448 1320 1322 1323 1647
+CONECT  449 1070 1293 1322 1324
+CONECT  450 1297 1324 1325 1649
+CONECT  451 1075 1325 1326 1327
+CONECT  452 1326 1328 1329 1651
+CONECT  453 1078 1299 1328 1330
+CONECT  454 1303 1330 1331 1653
+CONECT  455 1083 1331 1332 1333
+CONECT  456 1332 1334 1335 1655
+CONECT  457 1086 1305 1334 1336
+CONECT  458 1309 1336 1337 1657
+CONECT  459 1090 1337 1338 1339
+CONECT  460 1312 1338 1340 1659
+CONECT  461 1094 1340 1341 1342
+CONECT  462 1315 1341 1343 1661
+CONECT  463 1097 1125 1343 1344
+CONECT  464 1131 1344 1345 1663
+CONECT  465 1100 1317 1345 1346
+CONECT  466 1321 1346 1347 1665
+CONECT  467 1103 1133 1347 1348
+CONECT  468 1139 1348 1349 1667
+CONECT  469 1106 1323 1349 1350
+CONECT  470 1327 1350 1351 1669
+CONECT  471 1109 1141 1351 1352
+CONECT  472 1147 1352 1353 1671
+CONECT  473 1112 1329 1353 1354
+CONECT  474 1333 1354 1355 1673
+CONECT  475 1115 1149 1355 1356
+CONECT  476 1155 1356 1357 1675
+CONECT  477 1118 1335 1357 1358
+CONECT  478 1339 1358 1359 1677
+CONECT  479 1120 1157 1359 1360
+CONECT  480 1123 1342 1360 1679
+CONECT  481    1    2
+CONECT  482    1   20
+CONECT  483    1  160
+CONECT  484    2    3
+CONECT  485    2  143
+CONECT  486    2  161
+CONECT  487    3    4
+CONECT  488    3   22
+CONECT  489    4    5
+CONECT  490    4   25
+CONECT  491    4  163
+CONECT  492    5    6
+CONECT  493    5  144
+CONECT  494    6    7
+CONECT  495    6  147
+CONECT  496    6  165
+CONECT  497    7    8
+CONECT  498    7   26
+CONECT  499    8    9
+CONECT  500    8   29
+CONECT  501    8  167
+CONECT  502    9   10
+CONECT  503    9  148
+CONECT  504   10   11
+CONECT  505   10  151
+CONECT  506   10  169
+CONECT  507   11   12
+CONECT  508   11   30
+CONECT  509   12   13
+CONECT  510   12   33
+CONECT  511   12  171
+CONECT  512   13   14
+CONECT  513   13  152
+CONECT  514   14   15
+CONECT  515   14  155
+CONECT  516   14  173
+CONECT  517   15   16
+CONECT  518   15   34
+CONECT  519   16   17
+CONECT  520   16   37
+CONECT  521   16  175
+CONECT  522   17   18
+CONECT  523   17  156
+CONECT  524   18   19
+CONECT  525   18  159
+CONECT  526   18  177
+CONECT  527   19   20
+CONECT  528   19   38
+CONECT  529   20   21
+CONECT  530   20  179
+CONECT  531   21   22
+CONECT  532   21   40
+CONECT  533   22   23
+CONECT  534   22  181
+CONECT  535   23   24
+CONECT  536   23   42
+CONECT  537   24   25
+CONECT  538   24   45
+CONECT  539   24  183
+CONECT  540   25   26
+CONECT  541   26   27
+CONECT  542   26  185
+CONECT  543   27   28
+CONECT  544   27   46
+CONECT  545   28   29
+CONECT  546   28   49
+CONECT  547   28  187
+CONECT  548   29   30
+CONECT  549   30   31
+CONECT  550   30  189
+CONECT  551   31   32
+CONECT  552   31   50
+CONECT  553   32   33
+CONECT  554   32   53
+CONECT  555   32  191
+CONECT  556   33   34
+CONECT  557   34   35
+CONECT  558   34  193
+CONECT  559   35   36
+CONECT  560   35   54
+CONECT  561   36   37
+CONECT  562   36   57
+CONECT  563   36  195
+CONECT  564   37   38
+CONECT  565   38   39
+CONECT  566   38  197
+CONECT  567   39   40
+CONECT  568   39   58
+CONECT  569   40   41
+CONECT  570   40  199
+CONECT  571   41   42
+CONECT  572   41   60
+CONECT  573   42   43
+CONECT  574   42  201
+CONECT  575   43   44
+CONECT  576   43   62
+CONECT  577   44   45
+CONECT  578   44   65
+CONECT  579   44  203
+CONECT  580   45   46
+CONECT  581   46   47
+CONECT  582   46  205
+CONECT  583   47   48
+CONECT  584   47   66
+CONECT  585   48   49
+CONECT  586   48   69
+CONECT  587   48  207
+CONECT  588   49   50
+CONECT  589   50   51
+CONECT  590   50  209
+CONECT  591   51   52
+CONECT  592   51   70
+CONECT  593   52   53
+CONECT  594   52   73
+CONECT  595   52  211
+CONECT  596   53   54
+CONECT  597   54   55
+CONECT  598   54  213
+CONECT  599   55   56
+CONECT  600   55   74
+CONECT  601   56   57
+CONECT  602   56   77
+CONECT  603   56  215
+CONECT  604   57   58
+CONECT  605   58   59
+CONECT  606   58  217
+CONECT  607   59   60
+CONECT  608   59   78
+CONECT  609   60   61
+CONECT  610   60  219
+CONECT  611   61   62
+CONECT  612   61   80
+CONECT  613   62   63
+CONECT  614   62  221
+CONECT  615   63   64
+CONECT  616   63   82
+CONECT  617   64   65
+CONECT  618   64   85
+CONECT  619   64  223
+CONECT  620   65   66
+CONECT  621   66   67
+CONECT  622   66  225
+CONECT  623   67   68
+CONECT  624   67   86
+CONECT  625   68   69
+CONECT  626   68   89
+CONECT  627   68  227
+CONECT  628   69   70
+CONECT  629   70   71
+CONECT  630   70  229
+CONECT  631   71   72
+CONECT  632   71   90
+CONECT  633   72   73
+CONECT  634   72   93
+CONECT  635   72  231
+CONECT  636   73   74
+CONECT  637   74   75
+CONECT  638   74  233
+CONECT  639   75   76
+CONECT  640   75   94
+CONECT  641   76   77
+CONECT  642   76   97
+CONECT  643   76  235
+CONECT  644   77   78
+CONECT  645   78   79
+CONECT  646   78  237
+CONECT  647   79   80
+CONECT  648   79   98
+CONECT  649   80   81
+CONECT  650   80  239
+CONECT  651   81   82
+CONECT  652   81  100
+CONECT  653   82   83
+CONECT  654   82  241
+CONECT  655   83   84
+CONECT  656   83  102
+CONECT  657   84   85
+CONECT  658   84  105
+CONECT  659   84  243
+CONECT  660   85   86
+CONECT  661   86   87
+CONECT  662   86  245
+CONECT  663   87   88
+CONECT  664   87  106
+CONECT  665   88   89
+CONECT  666   88  109
+CONECT  667   88  247
+CONECT  668   89   90
+CONECT  669   90   91
+CONECT  670   90  249
+CONECT  671   91   92
+CONECT  672   91  110
+CONECT  673   92   93
+CONECT  674   92  113
+CONECT  675   92  251
+CONECT  676   93   94
+CONECT  677   94   95
+CONECT  678   94  253
+CONECT  679   95   96
+CONECT  680   95  114
+CONECT  681   96   97
+CONECT  682   96  117
+CONECT  683   96  255
+CONECT  684   97   98
+CONECT  685   98   99
+CONECT  686   98  257
+CONECT  687   99  100
+CONECT  688   99  118
+CONECT  689  100  101
+CONECT  690  100  259
+CONECT  691  101  102
+CONECT  692  101  120
+CONECT  693  102  103
+CONECT  694  102  261
+CONECT  695  103  104
+CONECT  696  103  122
+CONECT  697  104  105
+CONECT  698  104  125
+CONECT  699  104  263
+CONECT  700  105  106
+CONECT  701  106  107
+CONECT  702  106  265
+CONECT  703  107  108
+CONECT  704  107  126
+CONECT  705  108  109
+CONECT  706  108  129
+CONECT  707  108  267
+CONECT  708  109  110
+CONECT  709  110  111
+CONECT  710  110  269
+CONECT  711  111  112
+CONECT  712  111  130
+CONECT  713  112  113
+CONECT  714  112  133
+CONECT  715  112  271
+CONECT  716  113  114
+CONECT  717  114  115
+CONECT  718  114  273
+CONECT  719  115  116
+CONECT  720  115  134
+CONECT  721  116  117
+CONECT  722  116  137
+CONECT  723  116  275
+CONECT  724  117  118
+CONECT  725  118  119
+CONECT  726  118  277
+CONECT  727  119  120
+CONECT  728  119  138
+CONECT  729  120  121
+CONECT  730  120  279
+CONECT  731  121  122
+CONECT  732  121  140
+CONECT  733  122  123
+CONECT  734  122  281
+CONECT  735  123  124
+CONECT  736  123  142
+CONECT  737  124  125
+CONECT  738  124  145
+CONECT  739  124  283
+CONECT  740  125  126
+CONECT  741  126  127
+CONECT  742  126  285
+CONECT  743  127  128
+CONECT  744  127  146
+CONECT  745  128  129
+CONECT  746  128  149
+CONECT  747  128  287
+CONECT  748  129  130
+CONECT  749  130  131
+CONECT  750  130  289
+CONECT  751  131  132
+CONECT  752  131  150
+CONECT  753  132  133
+CONECT  754  132  153
+CONECT  755  132  291
+CONECT  756  133  134
+CONECT  757  134  135
+CONECT  758  134  293
+CONECT  759  135  136
+CONECT  760  135  154
+CONECT  761  136  137
+CONECT  762  136  157
+CONECT  763  136  295
+CONECT  764  137  138
+CONECT  765  138  139
+CONECT  766  138  297
+CONECT  767  139  140
+CONECT  768  139  158
+CONECT  769  140  141
+CONECT  770  140  299
+CONECT  771  141  142
+CONECT  772  141  160
+CONECT  773  142  143
+CONECT  774  142  301
+CONECT  775  143  144
+CONECT  776  144  145
+CONECT  777  144  303
+CONECT  778  145  146
+CONECT  779  146  147
+CONECT  780  146  305
+CONECT  781  147  148
+CONECT  782  148  149
+CONECT  783  148  307
+CONECT  784  149  150
+CONECT  785  150  151
+CONECT  786  150  309
+CONECT  787  151  152
+CONECT  788  152  153
+CONECT  789  152  311
+CONECT  790  153  154
+CONECT  791  154  155
+CONECT  792  154  313
+CONECT  793  155  156
+CONECT  794  156  157
+CONECT  795  156  315
+CONECT  796  157  158
+CONECT  797  158  159
+CONECT  798  158  317
+CONECT  799  159  160
+CONECT  800  160  319
+CONECT  801  161  162
+CONECT  802  161  180
+CONECT  803  161  320
+CONECT  804  162  163
+CONECT  805  162  303
+CONECT  806  162  321
+CONECT  807  163  164
+CONECT  808  163  182
+CONECT  809  164  165
+CONECT  810  164  185
+CONECT  811  164  323
+CONECT  812  165  166
+CONECT  813  165  304
+CONECT  814  166  167
+CONECT  815  166  307
+CONECT  816  166  325
+CONECT  817  167  168
+CONECT  818  167  186
+CONECT  819  168  169
+CONECT  820  168  189
+CONECT  821  168  327
+CONECT  822  169  170
+CONECT  823  169  308
+CONECT  824  170  171
+CONECT  825  170  311
+CONECT  826  170  329
+CONECT  827  171  172
+CONECT  828  171  190
+CONECT  829  172  173
+CONECT  830  172  193
+CONECT  831  172  331
+CONECT  832  173  174
+CONECT  833  173  312
+CONECT  834  174  175
+CONECT  835  174  315
+CONECT  836  174  333
+CONECT  837  175  176
+CONECT  838  175  194
+CONECT  839  176  177
+CONECT  840  176  197
+CONECT  841  176  335
+CONECT  842  177  178
+CONECT  843  177  316
+CONECT  844  178  179
+CONECT  845  178  319
+CONECT  846  178  337
+CONECT  847  179  180
+CONECT  848  179  198
+CONECT  849  180  181
+CONECT  850  180  339
+CONECT  851  181  182
+CONECT  852  181  200
+CONECT  853  182  183
+CONECT  854  182  341
+CONECT  855  183  184
+CONECT  856  183  202
+CONECT  857  184  185
+CONECT  858  184  205
+CONECT  859  184  343
+CONECT  860  185  186
+CONECT  861  186  187
+CONECT  862  186  345
+CONECT  863  187  188
+CONECT  864  187  206
+CONECT  865  188  189
+CONECT  866  188  209
+CONECT  867  188  347
+CONECT  868  189  190
+CONECT  869  190  191
+CONECT  870  190  349
+CONECT  871  191  192
+CONECT  872  191  210
+CONECT  873  192  193
+CONECT  874  192  213
+CONECT  875  192  351
+CONECT  876  193  194
+CONECT  877  194  195
+CONECT  878  194  353
+CONECT  879  195  196
+CONECT  880  195  214
+CONECT  881  196  197
+CONECT  882  196  217
+CONECT  883  196  355
+CONECT  884  197  198
+CONECT  885  198  199
+CONECT  886  198  357
+CONECT  887  199  200
+CONECT  888  199  218
+CONECT  889  200  201
+CONECT  890  200  359
+CONECT  891  201  202
+CONECT  892  201  220
+CONECT  893  202  203
+CONECT  894  202  361
+CONECT  895  203  204
+CONECT  896  203  222
+CONECT  897  204  205
+CONECT  898  204  225
+CONECT  899  204  363
+CONECT  900  205  206
+CONECT  901  206  207
+CONECT  902  206  365
+CONECT  903  207  208
+CONECT  904  207  226
+CONECT  905  208  209
+CONECT  906  208  229
+CONECT  907  208  367
+CONECT  908  209  210
+CONECT  909  210  211
+CONECT  910  210  369
+CONECT  911  211  212
+CONECT  912  211  230
+CONECT  913  212  213
+CONECT  914  212  233
+CONECT  915  212  371
+CONECT  916  213  214
+CONECT  917  214  215
+CONECT  918  214  373
+CONECT  919  215  216
+CONECT  920  215  234
+CONECT  921  216  217
+CONECT  922  216  237
+CONECT  923  216  375
+CONECT  924  217  218
+CONECT  925  218  219
+CONECT  926  218  377
+CONECT  927  219  220
+CONECT  928  219  238
+CONECT  929  220  221
+CONECT  930  220  379
+CONECT  931  221  222
+CONECT  932  221  240
+CONECT  933  222  223
+CONECT  934  222  381
+CONECT  935  223  224
+CONECT  936  223  242
+CONECT  937  224  225
+CONECT  938  224  245
+CONECT  939  224  383
+CONECT  940  225  226
+CONECT  941  226  227
+CONECT  942  226  385
+CONECT  943  227  228
+CONECT  944  227  246
+CONECT  945  228  229
+CONECT  946  228  249
+CONECT  947  228  387
+CONECT  948  229  230
+CONECT  949  230  231
+CONECT  950  230  389
+CONECT  951  231  232
+CONECT  952  231  250
+CONECT  953  232  233
+CONECT  954  232  253
+CONECT  955  232  391
+CONECT  956  233  234
+CONECT  957  234  235
+CONECT  958  234  393
+CONECT  959  235  236
+CONECT  960  235  254
+CONECT  961  236  237
+CONECT  962  236  257
+CONECT  963  236  395
+CONECT  964  237  238
+CONECT  965  238  239
+CONECT  966  238  397
+CONECT  967  239  240
+CONECT  968  239  258
+CONECT  969  240  241
+CONECT  970  240  399
+CONECT  971  241  242
+CONECT  972  241  260
+CONECT  973  242  243
+CONECT  974  242  401
+CONECT  975  243  244
+CONECT  976  243  262
+CONECT  977  244  245
+CONECT  978  244  265
+CONECT  979  244  403
+CONECT  980  245  246
+CONECT  981  246  247
+CONECT  982  246  405
+CONECT  983  247  248
+CONECT  984  247  266
+CONECT  985  248  249
+CONECT  986  248  269
+CONECT  987  248  407
+CONECT  988  249  250
+CONECT  989  250  251
+CONECT  990  250  409
+CONECT  991  251  252
+CONECT  992  251  270
+CONECT  993  252  253
+CONECT  994  252  273
+CONECT  995  252  411
+CONECT  996  253  254
+CONECT  997  254  255
+CONECT  998  254  413
+CONECT  999  255  256
+CONECT 1000  255  274
+CONECT 1001  256  257
+CONECT 1002  256  277
+CONECT 1003  256  415
+CONECT 1004  257  258
+CONECT 1005  258  259
+CONECT 1006  258  417
+CONECT 1007  259  260
+CONECT 1008  259  278
+CONECT 1009  260  261
+CONECT 1010  260  419
+CONECT 1011  261  262
+CONECT 1012  261  280
+CONECT 1013  262  263
+CONECT 1014  262  421
+CONECT 1015  263  264
+CONECT 1016  263  282
+CONECT 1017  264  265
+CONECT 1018  264  285
+CONECT 1019  264  423
+CONECT 1020  265  266
+CONECT 1021  266  267
+CONECT 1022  266  425
+CONECT 1023  267  268
+CONECT 1024  267  286
+CONECT 1025  268  269
+CONECT 1026  268  289
+CONECT 1027  268  427
+CONECT 1028  269  270
+CONECT 1029  270  271
+CONECT 1030  270  429
+CONECT 1031  271  272
+CONECT 1032  271  290
+CONECT 1033  272  273
+CONECT 1034  272  293
+CONECT 1035  272  431
+CONECT 1036  273  274
+CONECT 1037  274  275
+CONECT 1038  274  433
+CONECT 1039  275  276
+CONECT 1040  275  294
+CONECT 1041  276  277
+CONECT 1042  276  297
+CONECT 1043  276  435
+CONECT 1044  277  278
+CONECT 1045  278  279
+CONECT 1046  278  437
+CONECT 1047  279  280
+CONECT 1048  279  298
+CONECT 1049  280  281
+CONECT 1050  280  439
+CONECT 1051  281  282
+CONECT 1052  281  300
+CONECT 1053  282  283
+CONECT 1054  282  441
+CONECT 1055  283  284
+CONECT 1056  283  302
+CONECT 1057  284  285
+CONECT 1058  284  305
+CONECT 1059  284  443
+CONECT 1060  285  286
+CONECT 1061  286  287
+CONECT 1062  286  445
+CONECT 1063  287  288
+CONECT 1064  287  306
+CONECT 1065  288  289
+CONECT 1066  288  309
+CONECT 1067  288  447
+CONECT 1068  289  290
+CONECT 1069  290  291
+CONECT 1070  290  449
+CONECT 1071  291  292
+CONECT 1072  291  310
+CONECT 1073  292  293
+CONECT 1074  292  313
+CONECT 1075  292  451
+CONECT 1076  293  294
+CONECT 1077  294  295
+CONECT 1078  294  453
+CONECT 1079  295  296
+CONECT 1080  295  314
+CONECT 1081  296  297
+CONECT 1082  296  317
+CONECT 1083  296  455
+CONECT 1084  297  298
+CONECT 1085  298  299
+CONECT 1086  298  457
+CONECT 1087  299  300
+CONECT 1088  299  318
+CONECT 1089  300  301
+CONECT 1090  300  459
+CONECT 1091  301  302
+CONECT 1092  301  320
+CONECT 1093  302  303
+CONECT 1094  302  461
+CONECT 1095  303  304
+CONECT 1096  304  305
+CONECT 1097  304  463
+CONECT 1098  305  306
+CONECT 1099  306  307
+CONECT 1100  306  465
+CONECT 1101  307  308
+CONECT 1102  308  309
+CONECT 1103  308  467
+CONECT 1104  309  310
+CONECT 1105  310  311
+CONECT 1106  310  469
+CONECT 1107  311  312
+CONECT 1108  312  313
+CONECT 1109  312  471
+CONECT 1110  313  314
+CONECT 1111  314  315
+CONECT 1112  314  473
+CONECT 1113  315  316
+CONECT 1114  316  317
+CONECT 1115  316  475
+CONECT 1116  317  318
+CONECT 1117  318  319
+CONECT 1118  318  477
+CONECT 1119  319  320
+CONECT 1120  320  479
+CONECT 1121  321  322
+CONECT 1122  321  340
+CONECT 1123  321  480
+CONECT 1124  322  323
+CONECT 1125  322  463
+CONECT 1126  323  324
+CONECT 1127  323  342
+CONECT 1128  324  325
+CONECT 1129  324  345
+CONECT 1130  325  326
+CONECT 1131  325  464
+CONECT 1132  326  327
+CONECT 1133  326  467
+CONECT 1134  327  328
+CONECT 1135  327  346
+CONECT 1136  328  329
+CONECT 1137  328  349
+CONECT 1138  329  330
+CONECT 1139  329  468
+CONECT 1140  330  331
+CONECT 1141  330  471
+CONECT 1142  331  332
+CONECT 1143  331  350
+CONECT 1144  332  333
+CONECT 1145  332  353
+CONECT 1146  333  334
+CONECT 1147  333  472
+CONECT 1148  334  335
+CONECT 1149  334  475
+CONECT 1150  335  336
+CONECT 1151  335  354
+CONECT 1152  336  337
+CONECT 1153  336  357
+CONECT 1154  337  338
+CONECT 1155  337  476
+CONECT 1156  338  339
+CONECT 1157  338  479
+CONECT 1158  339  340
+CONECT 1159  339  358
+CONECT 1160  340  341
+CONECT 1161  341  342
+CONECT 1162  341  360
+CONECT 1163  342  343
+CONECT 1164  343  344
+CONECT 1165  343  362
+CONECT 1166  344  345
+CONECT 1167  344  365
+CONECT 1168  345  346
+CONECT 1169  346  347
+CONECT 1170  347  348
+CONECT 1171  347  366
+CONECT 1172  348  349
+CONECT 1173  348  369
+CONECT 1174  349  350
+CONECT 1175  350  351
+CONECT 1176  351  352
+CONECT 1177  351  370
+CONECT 1178  352  353
+CONECT 1179  352  373
+CONECT 1180  353  354
+CONECT 1181  354  355
+CONECT 1182  355  356
+CONECT 1183  355  374
+CONECT 1184  356  357
+CONECT 1185  356  377
+CONECT 1186  357  358
+CONECT 1187  358  359
+CONECT 1188  359  360
+CONECT 1189  359  378
+CONECT 1190  360  361
+CONECT 1191  361  362
+CONECT 1192  361  380
+CONECT 1193  362  363
+CONECT 1194  363  364
+CONECT 1195  363  382
+CONECT 1196  364  365
+CONECT 1197  364  385
+CONECT 1198  365  366
+CONECT 1199  366  367
+CONECT 1200  367  368
+CONECT 1201  367  386
+CONECT 1202  368  369
+CONECT 1203  368  389
+CONECT 1204  369  370
+CONECT 1205  370  371
+CONECT 1206  371  372
+CONECT 1207  371  390
+CONECT 1208  372  373
+CONECT 1209  372  393
+CONECT 1210  373  374
+CONECT 1211  374  375
+CONECT 1212  375  376
+CONECT 1213  375  394
+CONECT 1214  376  377
+CONECT 1215  376  397
+CONECT 1216  377  378
+CONECT 1217  378  379
+CONECT 1218  379  380
+CONECT 1219  379  398
+CONECT 1220  380  381
+CONECT 1221  381  382
+CONECT 1222  381  400
+CONECT 1223  382  383
+CONECT 1224  383  384
+CONECT 1225  383  402
+CONECT 1226  384  385
+CONECT 1227  384  405
+CONECT 1228  385  386
+CONECT 1229  386  387
+CONECT 1230  387  388
+CONECT 1231  387  406
+CONECT 1232  388  389
+CONECT 1233  388  409
+CONECT 1234  389  390
+CONECT 1235  390  391
+CONECT 1236  391  392
+CONECT 1237  391  410
+CONECT 1238  392  393
+CONECT 1239  392  413
+CONECT 1240  393  394
+CONECT 1241  394  395
+CONECT 1242  395  396
+CONECT 1243  395  414
+CONECT 1244  396  397
+CONECT 1245  396  417
+CONECT 1246  397  398
+CONECT 1247  398  399
+CONECT 1248  399  400
+CONECT 1249  399  418
+CONECT 1250  400  401
+CONECT 1251  401  402
+CONECT 1252  401  420
+CONECT 1253  402  403
+CONECT 1254  403  404
+CONECT 1255  403  422
+CONECT 1256  404  405
+CONECT 1257  404  425
+CONECT 1258  405  406
+CONECT 1259  406  407
+CONECT 1260  407  408
+CONECT 1261  407  426
+CONECT 1262  408  409
+CONECT 1263  408  429
+CONECT 1264  409  410
+CONECT 1265  410  411
+CONECT 1266  411  412
+CONECT 1267  411  430
+CONECT 1268  412  413
+CONECT 1269  412  433
+CONECT 1270  413  414
+CONECT 1271  414  415
+CONECT 1272  415  416
+CONECT 1273  415  434
+CONECT 1274  416  417
+CONECT 1275  416  437
+CONECT 1276  417  418
+CONECT 1277  418  419
+CONECT 1278  419  420
+CONECT 1279  419  438
+CONECT 1280  420  421
+CONECT 1281  421  422
+CONECT 1282  421  440
+CONECT 1283  422  423
+CONECT 1284  423  424
+CONECT 1285  423  442
+CONECT 1286  424  425
+CONECT 1287  424  445
+CONECT 1288  425  426
+CONECT 1289  426  427
+CONECT 1290  427  428
+CONECT 1291  427  446
+CONECT 1292  428  429
+CONECT 1293  428  449
+CONECT 1294  429  430
+CONECT 1295  430  431
+CONECT 1296  431  432
+CONECT 1297  431  450
+CONECT 1298  432  433
+CONECT 1299  432  453
+CONECT 1300  433  434
+CONECT 1301  434  435
+CONECT 1302  435  436
+CONECT 1303  435  454
+CONECT 1304  436  437
+CONECT 1305  436  457
+CONECT 1306  437  438
+CONECT 1307  438  439
+CONECT 1308  439  440
+CONECT 1309  439  458
+CONECT 1310  440  441
+CONECT 1311  441  442
+CONECT 1312  441  460
+CONECT 1313  442  443
+CONECT 1314  443  444
+CONECT 1315  443  462
+CONECT 1316  444  445
+CONECT 1317  444  465
+CONECT 1318  445  446
+CONECT 1319  446  447
+CONECT 1320  447  448
+CONECT 1321  447  466
+CONECT 1322  448  449
+CONECT 1323  448  469
+CONECT 1324  449  450
+CONECT 1325  450  451
+CONECT 1326  451  452
+CONECT 1327  451  470
+CONECT 1328  452  453
+CONECT 1329  452  473
+CONECT 1330  453  454
+CONECT 1331  454  455
+CONECT 1332  455  456
+CONECT 1333  455  474
+CONECT 1334  456  457
+CONECT 1335  456  477
+CONECT 1336  457  458
+CONECT 1337  458  459
+CONECT 1338  459  460
+CONECT 1339  459  478
+CONECT 1340  460  461
+CONECT 1341  461  462
+CONECT 1342  461  480
+CONECT 1343  462  463
+CONECT 1344  463  464
+CONECT 1345  464  465
+CONECT 1346  465  466
+CONECT 1347  466  467
+CONECT 1348  467  468
+CONECT 1349  468  469
+CONECT 1350  469  470
+CONECT 1351  470  471
+CONECT 1352  471  472
+CONECT 1353  472  473
+CONECT 1354  473  474
+CONECT 1355  474  475
+CONECT 1356  475  476
+CONECT 1357  476  477
+CONECT 1358  477  478
+CONECT 1359  478  479
+CONECT 1360  479  480
+CONECT 1361    1 1362
+CONECT 1362 1361
+CONECT 1363    3 1364
+CONECT 1364 1363
+CONECT 1365    5 1366
+CONECT 1366 1365
+CONECT 1367    7 1368
+CONECT 1368 1367
+CONECT 1369    9 1370
+CONECT 1370 1369
+CONECT 1371   11 1372
+CONECT 1372 1371
+CONECT 1373   13 1374
+CONECT 1374 1373
+CONECT 1375   15 1376
+CONECT 1376 1375
+CONECT 1377   17 1378
+CONECT 1378 1377
+CONECT 1379   19 1380
+CONECT 1380 1379
+CONECT 1381   21 1382
+CONECT 1382 1381
+CONECT 1383   23 1384
+CONECT 1384 1383
+CONECT 1385   25 1386
+CONECT 1386 1385
+CONECT 1387   27 1388
+CONECT 1388 1387
+CONECT 1389   29 1390
+CONECT 1390 1389
+CONECT 1391   31 1392
+CONECT 1392 1391
+CONECT 1393   33 1394
+CONECT 1394 1393
+CONECT 1395   35 1396
+CONECT 1396 1395
+CONECT 1397   37 1398
+CONECT 1398 1397
+CONECT 1399   39 1400
+CONECT 1400 1399
+CONECT 1401   41 1402
+CONECT 1402 1401
+CONECT 1403   43 1404
+CONECT 1404 1403
+CONECT 1405   45 1406
+CONECT 1406 1405
+CONECT 1407   47 1408
+CONECT 1408 1407
+CONECT 1409   49 1410
+CONECT 1410 1409
+CONECT 1411   51 1412
+CONECT 1412 1411
+CONECT 1413   53 1414
+CONECT 1414 1413
+CONECT 1415   55 1416
+CONECT 1416 1415
+CONECT 1417   57 1418
+CONECT 1418 1417
+CONECT 1419   59 1420
+CONECT 1420 1419
+CONECT 1421   61 1422
+CONECT 1422 1421
+CONECT 1423   63 1424
+CONECT 1424 1423
+CONECT 1425   65 1426
+CONECT 1426 1425
+CONECT 1427   67 1428
+CONECT 1428 1427
+CONECT 1429   69 1430
+CONECT 1430 1429
+CONECT 1431   71 1432
+CONECT 1432 1431
+CONECT 1433   73 1434
+CONECT 1434 1433
+CONECT 1435   75 1436
+CONECT 1436 1435
+CONECT 1437   77 1438
+CONECT 1438 1437
+CONECT 1439   79 1440
+CONECT 1440 1439
+CONECT 1441   81 1442
+CONECT 1442 1441
+CONECT 1443   83 1444
+CONECT 1444 1443
+CONECT 1445   85 1446
+CONECT 1446 1445
+CONECT 1447   87 1448
+CONECT 1448 1447
+CONECT 1449   89 1450
+CONECT 1450 1449
+CONECT 1451   91 1452
+CONECT 1452 1451
+CONECT 1453   93 1454
+CONECT 1454 1453
+CONECT 1455   95 1456
+CONECT 1456 1455
+CONECT 1457   97 1458
+CONECT 1458 1457
+CONECT 1459   99 1460
+CONECT 1460 1459
+CONECT 1461  101 1462
+CONECT 1462 1461
+CONECT 1463  103 1464
+CONECT 1464 1463
+CONECT 1465  105 1466
+CONECT 1466 1465
+CONECT 1467  107 1468
+CONECT 1468 1467
+CONECT 1469  109 1470
+CONECT 1470 1469
+CONECT 1471  111 1472
+CONECT 1472 1471
+CONECT 1473  113 1474
+CONECT 1474 1473
+CONECT 1475  115 1476
+CONECT 1476 1475
+CONECT 1477  117 1478
+CONECT 1478 1477
+CONECT 1479  119 1480
+CONECT 1480 1479
+CONECT 1481  121 1482
+CONECT 1482 1481
+CONECT 1483  123 1484
+CONECT 1484 1483
+CONECT 1485  125 1486
+CONECT 1486 1485
+CONECT 1487  127 1488
+CONECT 1488 1487
+CONECT 1489  129 1490
+CONECT 1490 1489
+CONECT 1491  131 1492
+CONECT 1492 1491
+CONECT 1493  133 1494
+CONECT 1494 1493
+CONECT 1495  135 1496
+CONECT 1496 1495
+CONECT 1497  137 1498
+CONECT 1498 1497
+CONECT 1499  139 1500
+CONECT 1500 1499
+CONECT 1501  141 1502
+CONECT 1502 1501
+CONECT 1503  143 1504
+CONECT 1504 1503
+CONECT 1505  145 1506
+CONECT 1506 1505
+CONECT 1507  147 1508
+CONECT 1508 1507
+CONECT 1509  149 1510
+CONECT 1510 1509
+CONECT 1511  151 1512
+CONECT 1512 1511
+CONECT 1513  153 1514
+CONECT 1514 1513
+CONECT 1515  155 1516
+CONECT 1516 1515
+CONECT 1517  157 1518
+CONECT 1518 1517
+CONECT 1519  159 1520
+CONECT 1520 1519
+CONECT 1521  322 1522
+CONECT 1522 1521
+CONECT 1523  324 1524
+CONECT 1524 1523
+CONECT 1525  326 1526
+CONECT 1526 1525
+CONECT 1527  328 1528
+CONECT 1528 1527
+CONECT 1529  330 1530
+CONECT 1530 1529
+CONECT 1531  332 1532
+CONECT 1532 1531
+CONECT 1533  334 1534
+CONECT 1534 1533
+CONECT 1535  336 1536
+CONECT 1536 1535
+CONECT 1537  338 1538
+CONECT 1538 1537
+CONECT 1539  340 1540
+CONECT 1540 1539
+CONECT 1541  342 1542
+CONECT 1542 1541
+CONECT 1543  344 1544
+CONECT 1544 1543
+CONECT 1545  346 1546
+CONECT 1546 1545
+CONECT 1547  348 1548
+CONECT 1548 1547
+CONECT 1549  350 1550
+CONECT 1550 1549
+CONECT 1551  352 1552
+CONECT 1552 1551
+CONECT 1553  354 1554
+CONECT 1554 1553
+CONECT 1555  356 1556
+CONECT 1556 1555
+CONECT 1557  358 1558
+CONECT 1558 1557
+CONECT 1559  360 1560
+CONECT 1560 1559
+CONECT 1561  362 1562
+CONECT 1562 1561
+CONECT 1563  364 1564
+CONECT 1564 1563
+CONECT 1565  366 1566
+CONECT 1566 1565
+CONECT 1567  368 1568
+CONECT 1568 1567
+CONECT 1569  370 1570
+CONECT 1570 1569
+CONECT 1571  372 1572
+CONECT 1572 1571
+CONECT 1573  374 1574
+CONECT 1574 1573
+CONECT 1575  376 1576
+CONECT 1576 1575
+CONECT 1577  378 1578
+CONECT 1578 1577
+CONECT 1579  380 1580
+CONECT 1580 1579
+CONECT 1581  382 1582
+CONECT 1582 1581
+CONECT 1583  384 1584
+CONECT 1584 1583
+CONECT 1585  386 1586
+CONECT 1586 1585
+CONECT 1587  388 1588
+CONECT 1588 1587
+CONECT 1589  390 1590
+CONECT 1590 1589
+CONECT 1591  392 1592
+CONECT 1592 1591
+CONECT 1593  394 1594
+CONECT 1594 1593
+CONECT 1595  396 1596
+CONECT 1596 1595
+CONECT 1597  398 1598
+CONECT 1598 1597
+CONECT 1599  400 1600
+CONECT 1600 1599
+CONECT 1601  402 1602
+CONECT 1602 1601
+CONECT 1603  404 1604
+CONECT 1604 1603
+CONECT 1605  406 1606
+CONECT 1606 1605
+CONECT 1607  408 1608
+CONECT 1608 1607
+CONECT 1609  410 1610
+CONECT 1610 1609
+CONECT 1611  412 1612
+CONECT 1612 1611
+CONECT 1613  414 1614
+CONECT 1614 1613
+CONECT 1615  416 1616
+CONECT 1616 1615
+CONECT 1617  418 1618
+CONECT 1618 1617
+CONECT 1619  420 1620
+CONECT 1620 1619
+CONECT 1621  422 1622
+CONECT 1622 1621
+CONECT 1623  424 1624
+CONECT 1624 1623
+CONECT 1625  426 1626
+CONECT 1626 1625
+CONECT 1627  428 1628
+CONECT 1628 1627
+CONECT 1629  430 1630
+CONECT 1630 1629
+CONECT 1631  432 1632
+CONECT 1632 1631
+CONECT 1633  434 1634
+CONECT 1634 1633
+CONECT 1635  436 1636
+CONECT 1636 1635
+CONECT 1637  438 1638
+CONECT 1638 1637
+CONECT 1639  440 1640
+CONECT 1640 1639
+CONECT 1641  442 1642
+CONECT 1642 1641
+CONECT 1643  444 1644
+CONECT 1644 1643
+CONECT 1645  446 1646
+CONECT 1646 1645
+CONECT 1647  448 1648
+CONECT 1648 1647
+CONECT 1649  450 1650
+CONECT 1650 1649
+CONECT 1651  452 1652
+CONECT 1652 1651
+CONECT 1653  454 1654
+CONECT 1654 1653
+CONECT 1655  456 1656
+CONECT 1656 1655
+CONECT 1657  458 1658
+CONECT 1658 1657
+CONECT 1659  460 1660
+CONECT 1660 1659
+CONECT 1661  462 1662
+CONECT 1662 1661
+CONECT 1663  464 1664
+CONECT 1664 1663
+CONECT 1665  466 1666
+CONECT 1666 1665
+CONECT 1667  468 1668
+CONECT 1668 1667
+CONECT 1669  470 1670
+CONECT 1670 1669
+CONECT 1671  472 1672
+CONECT 1672 1671
+CONECT 1673  474 1674
+CONECT 1674 1673
+CONECT 1675  476 1676
+CONECT 1676 1675
+CONECT 1677  478 1678
+CONECT 1678 1677
+CONECT 1679  480 1680
+CONECT 1680 1679
+END

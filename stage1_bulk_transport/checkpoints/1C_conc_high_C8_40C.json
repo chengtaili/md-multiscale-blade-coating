@@ -1,0 +1,28 @@
+{
+  "mix_tag": "high_C8",
+  "mean_box_L_nm": 4.4153,
+  "density_g_cm3": 1.0848,
+  "weight_fractions": {
+    "C8_BTBT": 0.0992,
+    "CB": 0.9008
+  },
+  "concentrations_mg_mL": {
+    "C8_BTBT": 107.6,
+    "CB": 977.2
+  },
+  "D_PBC_um2_s_mean": {
+    "C8_BTBT": 310.87,
+    "CB": 1400.97
+  },
+  "D_PBC_um2_s_replicates": {
+    "C8_BTBT": [
+      306.34,
+      315.4
+    ],
+    "CB": [
+      1439.23,
+      1362.71
+    ]
+  },
+  "walltime_s": 418.9
+}

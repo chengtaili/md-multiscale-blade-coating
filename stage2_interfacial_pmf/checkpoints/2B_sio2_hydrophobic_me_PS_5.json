@@ -1,0 +1,19 @@
+{
+  "track": "2B_sio2_hydrophobic_me_PS_5",
+  "surface_mode": "hydrophobic_me",
+  "solute": "PS_5",
+  "n_replicas": 3,
+  "n_windows": 16,
+  "adsorption_min_xi_nm": 0.88,
+  "W_ads_min_kT": -1.1851,
+  "W_close_aliphatic_shell_kT": -0.31,
+  "atomistic_decay_length_nm": 0.2,
+  "min_adjacent_overlap": 0.1327,
+  "mean_adjacent_overlap": 0.2077,
+  "median_pmf_sd_kT": 0.2619,
+  "median_pmf_sd_kJ_mol": 0.682,
+  "mbar_vs_ui_rmsd_kT": 0.2603,
+  "bulk_gauge_median_pmf_sd_kT": 0.4461,
+  "max_well_pmf_sd_kT": 0.4668,
+  "walltime_s": 818.7
+}

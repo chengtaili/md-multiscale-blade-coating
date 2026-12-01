@@ -1,0 +1,37 @@
+{
+  "channel_box_nm": [
+    4.8,
+    4.8,
+    8.4
+  ],
+  "gap_H_nm": 4.6,
+  "n_c8": 12,
+  "n_cb": 420,
+  "shear_sweep": [
+    {
+      "imposed_gamma_dot_ps_inv": 0.0,
+      "measured_interior_gamma_dot_ps_inv": 0.00071,
+      "Sx_mean": -0.2189,
+      "Sx_sem": 0.0586
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.003,
+      "measured_interior_gamma_dot_ps_inv": 0.00067,
+      "Sx_mean": 0.0524,
+      "Sx_sem": 0.0841
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.009,
+      "measured_interior_gamma_dot_ps_inv": 0.00323,
+      "Sx_mean": -0.0386,
+      "Sx_sem": 0.0709
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.02,
+      "measured_interior_gamma_dot_ps_inv": 0.00638,
+      "Sx_mean": 0.1837,
+      "Sx_sem": 0.0845
+    }
+  ],
+  "walltime_s": 387.8
+}

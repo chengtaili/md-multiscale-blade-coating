@@ -1,0 +1,23 @@
+name: md-multiscale-coating
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - openmm=8.2
+  - openff-toolkit=0.18.0
+  - openff-interchange
+  - openff-nagl=0.5.5
+  - openff-nagl-models
+  - ambertools
+  - rdkit
+  - packmol
+  - pymbar=4.2.0
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - jupyter
+  - nbconvert
+  - pip
+  - pip:
+      - pymupdf

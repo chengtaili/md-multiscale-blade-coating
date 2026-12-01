@@ -1,0 +1,196 @@
+{
+  "stage": "Stage 0 \u2014 All-Atom Topologies, AM1-BCC Charges & Interface-FF SiO2 Surfaces",
+  "force_field_organic": "openff-2.1.0.offxml (Sage)",
+  "force_field_silica": "Interface Force Field (Emami & Heinz, Chem. Mater. 2014, 26, 2647)",
+  "openmm_version": "8.2",
+  "cuda_benchmark": {
+    "platform": "CUDA",
+    "device_name": "NVIDIA GeForce RTX 4090",
+    "precision": "mixed",
+    "benchmark_atoms": 3072,
+    "timestep_fs": 2.0,
+    "throughput_ns_per_day": 2138.1
+  },
+  "molecules": {
+    "CB": {
+      "name": "CB",
+      "formula": "C6H5Cl",
+      "molecular_weight_g_mol": 112.008,
+      "n_atoms": 12,
+      "net_charge_e": 2.7755575615628914e-17,
+      "max_abs_charge_e": 0.14683,
+      "min_charge_e": -0.12917,
+      "max_charge_e": 0.14683,
+      "gas_dipole_moment_D": 1.97,
+      "vacuum_energy_init_kJ_mol": 23.102,
+      "vacuum_energy_min_kJ_mol": 21.893,
+      "sdf_file": "stage0_topologies/molecules/CB.sdf",
+      "pdb_file": "stage0_topologies/molecules/CB.pdb",
+      "xml_file": "stage0_topologies/molecules/CB_system.xml",
+      "charge_method": "AM1-BCC (AmberTools sqm)"
+    },
+    "C8_BTBT": {
+      "name": "C8_BTBT",
+      "formula": "C30H40S2",
+      "molecular_weight_g_mol": 464.2571,
+      "n_atoms": 72,
+      "net_charge_e": -2.7755575615628914e-16,
+      "max_abs_charge_e": 0.13801,
+      "min_charge_e": -0.12699,
+      "max_charge_e": 0.13801,
+      "gas_dipole_moment_D": 0.0076,
+      "vacuum_energy_init_kJ_mol": 182.238,
+      "vacuum_energy_min_kJ_mol": 151.352,
+      "sdf_file": "stage0_topologies/molecules/C8_BTBT.sdf",
+      "pdb_file": "stage0_topologies/molecules/C8_BTBT.pdb",
+      "xml_file": "stage0_topologies/molecules/C8_BTBT_system.xml",
+      "charge_method": "AM1-BCC (AmberTools sqm)",
+      "landmarks": {
+        "formula": "C30H40S2",
+        "inchi": "InChI=1S/C30H40S2/c1-3-5-7-9-11-13-15-23-17-19-25-27(21-23)31-30-26-20-18-24(22-28(26)32-29(25)30)16-14-12-10-8-6-4-2/h17-22H,3-16H2,1-2H3",
+        "inchikey": "YWIGIVGUASXDPK-UHFFFAOYSA-N",
+        "n_atoms": 72,
+        "core_heavy_indices": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "sulfur_indices": [
+          30,
+          31
+        ],
+        "anchor_2_7_indices": [
+          22,
+          23
+        ],
+        "terminal_methyl_indices": [
+          0,
+          1
+        ],
+        "extended_methyl_span_A": 26.799
+      }
+    },
+    "PS_5": {
+      "name": "PS_5",
+      "formula": "C40H42",
+      "molecular_weight_g_mol": 522.3287,
+      "n_atoms": 82,
+      "net_charge_e": -2.7755575615628914e-16,
+      "max_abs_charge_e": 0.13404,
+      "min_charge_e": -0.13404,
+      "max_charge_e": 0.13296,
+      "gas_dipole_moment_D": 0.2343,
+      "vacuum_energy_init_kJ_mol": 214.312,
+      "vacuum_energy_min_kJ_mol": 196.131,
+      "sdf_file": "stage0_topologies/molecules/PS_5.sdf",
+      "pdb_file": "stage0_topologies/molecules/PS_5.pdb",
+      "xml_file": "stage0_topologies/molecules/PS_5_system.xml",
+      "n_monomers": 5,
+      "charge_method": "Full quantum AM1-BCC (AmberTools sqm)"
+    },
+    "PS_10": {
+      "name": "PS_10",
+      "formula": "C80H82",
+      "molecular_weight_g_mol": 1042.6417,
+      "n_atoms": 162,
+      "net_charge_e": 0.0,
+      "max_abs_charge_e": 0.13338,
+      "min_charge_e": -0.13338,
+      "max_charge_e": 0.13295,
+      "gas_dipole_moment_D": 0.3907,
+      "vacuum_energy_init_kJ_mol": 443.913,
+      "vacuum_energy_min_kJ_mol": 411.659,
+      "sdf_file": "stage0_topologies/molecules/PS_10.sdf",
+      "pdb_file": "stage0_topologies/molecules/PS_10.pdb",
+      "xml_file": "stage0_topologies/molecules/PS_10_system.xml",
+      "n_monomers": 10,
+      "charge_method": "OpenFF NAGL openff-gnn-am1bcc-1.0.0.pt (AM1-BCC ELF10)",
+      "nagl_walltime_s": 0.608,
+      "ps5_sqm_vs_nagl_rmsd_e": 0.003235,
+      "ps5_sqm_monomer_to_ps10_nagl_rmsd_e": 0.003336
+    },
+    "PS_20": {
+      "name": "PS_20",
+      "formula": "C160H162",
+      "molecular_weight_g_mol": 2083.2677,
+      "n_atoms": 322,
+      "net_charge_e": 3.552713678800501e-15,
+      "max_abs_charge_e": 0.13334,
+      "min_charge_e": -0.13334,
+      "max_charge_e": 0.133,
+      "gas_dipole_moment_D": 0.6206,
+      "vacuum_energy_init_kJ_mol": 720.065,
+      "vacuum_energy_min_kJ_mol": 653.801,
+      "sdf_file": "stage0_topologies/molecules/PS_20.sdf",
+      "pdb_file": "stage0_topologies/molecules/PS_20.pdb",
+      "xml_file": "stage0_topologies/molecules/PS_20_system.xml",
+      "n_monomers": 20,
+      "charge_method": "OpenFF NAGL openff-gnn-am1bcc-1.0.0.pt (AM1-BCC ELF10)",
+      "validated_sqm_vs_nagl_rmsd_e": 0.003235
+    }
+  },
+  "silica_surfaces": {
+    "hydrophilic_oh": {
+      "mode": "hydrophilic_oh",
+      "crystal_model": "beta-cristobalite (111) orthorhombic Q3 slab (Emami & Heinz, Chem. Mater. 2014)",
+      "box_nm": [
+        4.03334,
+        4.36622,
+        11.0
+      ],
+      "area_nm2": 17.6104,
+      "n_atoms": 1680,
+      "n_si": 480,
+      "n_top_surface_groups": 80,
+      "surface_group_density_per_nm2": 4.543,
+      "net_charge_e": 0.0,
+      "top_si_plane_z_nm": 2.1279,
+      "top_surface_oxygen_plane_z_nm": 2.2899,
+      "minimized_energy_kJ_mol": 56787.01,
+      "pdb_file": "stage0_topologies/surfaces/sio2_hydrophilic_oh.pdb",
+      "xml_file": "stage0_topologies/surfaces/sio2_hydrophilic_oh_system.xml"
+    },
+    "hydrophobic_me": {
+      "mode": "hydrophobic_me",
+      "crystal_model": "beta-cristobalite (111) orthorhombic Q3 slab (Emami & Heinz, Chem. Mater. 2014)",
+      "box_nm": [
+        4.03334,
+        4.36622,
+        11.0
+      ],
+      "area_nm2": 17.6104,
+      "n_atoms": 2160,
+      "n_si": 480,
+      "n_top_surface_groups": 80,
+      "surface_group_density_per_nm2": 4.543,
+      "net_charge_e": 0.0,
+      "top_si_plane_z_nm": 2.1286,
+      "top_surface_oxygen_plane_z_nm": 2.2916,
+      "minimized_energy_kJ_mol": 49224.81,
+      "pdb_file": "stage0_topologies/surfaces/sio2_hydrophobic_me.pdb",
+      "xml_file": "stage0_topologies/surfaces/sio2_hydrophobic_me_system.xml"
+    }
+  },
+  "gate_checks": {
+    "cuda_platform_verified": true,
+    "all_charge_neutral_lt_1e6": true,
+    "c8_btbt_inchikey_exact": true,
+    "ps_monomer_charge_transfer_rmsd_lt_0p01e": true,
+    "all_minimizations_finite": true
+  },
+  "walltime_seconds": 3.71,
+  "all_gates_passed": true
+}

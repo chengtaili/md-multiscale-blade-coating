@@ -1,0 +1,20 @@
+{
+  "track": "2A_lv_PS_5",
+  "solute": "PS_5",
+  "interface": "Chlorobenzene-Vacuum Free Surface (40 C)",
+  "n_replicas": 3,
+  "n_windows": 16,
+  "xi_GDS_nm": 2.525,
+  "interfacial_min_xi_nm": 1.925,
+  "interfacial_min_rel_GDS_nm": -0.6,
+  "W_min_interfacial_kT": -0.2394,
+  "W_at_GDS_kT": 4.4207,
+  "min_adjacent_overlap": 0.1479,
+  "mean_adjacent_overlap": 0.1865,
+  "median_pmf_sd_kT": 0.2316,
+  "median_pmf_sd_kJ_mol": 0.603,
+  "mbar_vs_ui_rmsd_kT": 0.1897,
+  "bulk_gauge_median_pmf_sd_kT": 0.3711,
+  "max_well_pmf_sd_kT": 0.3768,
+  "walltime_s": 2341.6
+}

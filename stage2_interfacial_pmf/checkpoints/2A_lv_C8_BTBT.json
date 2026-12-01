@@ -1,0 +1,23 @@
+{
+  "track": "2A_lv_C8_BTBT",
+  "solute": "C8_BTBT",
+  "interface": "Chlorobenzene-Vacuum Free Surface (40 C)",
+  "n_replicas": 3,
+  "n_windows": 16,
+  "xi_GDS_nm": 2.475,
+  "interfacial_min_xi_nm": 1.8688,
+  "interfacial_min_rel_GDS_nm": -0.6063,
+  "W_min_interfacial_kT": 0.5734,
+  "W_at_GDS_kT": 4.4402,
+  "min_adjacent_overlap": 0.147,
+  "mean_adjacent_overlap": 0.1835,
+  "median_pmf_sd_kT": 0.2927,
+  "median_pmf_sd_kJ_mol": 0.762,
+  "mbar_vs_ui_rmsd_kT": 0.1314,
+  "bulk_gauge_median_pmf_sd_kT": 0.399,
+  "max_well_pmf_sd_kT": 0.4425,
+  "walltime_s": 2315.9,
+  "interfacial_max_abs_cos_z": 0.7116,
+  "interfacial_max_P2_z": 0.3308,
+  "bulk_abs_cos_z": 0.5299
+}

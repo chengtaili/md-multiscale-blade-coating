@@ -1,0 +1,27 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Conda / virtual environments & runtime logs
+env/
+*.log
+*.pid
+
+# macOS metadata
+.DS_Store
+._*
+
+# Large uncompressed print rasters & transient QA overlays
+# (.svg, .pdf, and 600-dpi lossless .png figures are tracked in full;
+#  50 MB uncompressed .tiff files are regenerated deterministically by plot_stage*_figures.py)
+*.tiff
+*.collision-audit.pdf
+*.collision-audit.json
+*.alignment.svg
+*.alignment.json
+
+# Large binary Exodus meshes (all input.i decks, result.csv time series,
+# stage4_summary.json, and extracted spatial .npz maps are tracked in full)
+stage4_upscaling/runs/*/result.e
