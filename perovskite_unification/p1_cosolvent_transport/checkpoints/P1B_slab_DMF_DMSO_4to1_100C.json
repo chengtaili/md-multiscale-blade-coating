@@ -1,0 +1,10 @@
+{
+  "solvent": "DMF_DMSO_4to1",
+  "temperature_C": 100.0,
+  "gamma_LV_LJPME_mN_m_mean": 27.646,
+  "gamma_LV_LJPME_mN_m_sem": 1.764,
+  "gamma_exp_mN_m": 28.4,
+  "surface_DMF_mole_fraction": 0.8082,
+  "bulk_DMF_mole_fraction": 0.8,
+  "walltime_s": 290.6
+}

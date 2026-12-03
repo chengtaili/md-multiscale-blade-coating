@@ -1,0 +1,20 @@
+{
+  "name": "MA_ECC",
+  "smiles": "C[NH3+]",
+  "formula": "CH6N+",
+  "n_atoms": 8,
+  "charge_scale": 0.75,
+  "net_charge_e": 0.7499999999999999,
+  "dipole_D": null,
+  "partial_charges_e": [
+    0.054075,
+    -0.6237,
+    0.089775,
+    0.089775,
+    0.089775,
+    0.3501,
+    0.3501,
+    0.3501
+  ],
+  "landmarks": {}
+}

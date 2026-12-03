@@ -1,0 +1,17 @@
+{
+  "solvent": "GBL",
+  "temperature_C": 55.0,
+  "mean_box_L_nm": 4.0516,
+  "D_Pb_PBC_um2_s_mean": 108.32,
+  "D_Pb_YH_corr_um2_s": 157.57,
+  "D_Pb_inf_MD_um2_s_mean": 265.9,
+  "D_Pb_visc_calibrated_um2_s_mean": 246.98,
+  "D_Pb_visc_calibrated_um2_s_sd": 26.5,
+  "Rh_solvated_complex_nm": 0.846,
+  "ensemble_msd_r2": 0.99573,
+  "first_shell_CN": {
+    "I": 0.0,
+    "GBL": 7.333
+  },
+  "walltime_s": 695.8
+}

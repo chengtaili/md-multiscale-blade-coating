@@ -15,13 +15,16 @@ env/
 
 # Large uncompressed print rasters & transient QA overlays
 # (.svg, .pdf, and 600-dpi lossless .png figures are tracked in full;
-#  50 MB uncompressed .tiff files are regenerated deterministically by plot_stage*_figures.py)
+#  uncompressed .tiff files are regenerated deterministically by plot_*_figures.py)
 *.tiff
 *.collision-audit.pdf
 *.collision-audit.json
 *.alignment.svg
 *.alignment.json
 
-# Large binary Exodus meshes (all input.i decks, result.csv time series,
-# stage4_summary.json, and extracted spatial .npz maps are tracked in full)
+# Large binary Exodus meshes & raw per-replica umbrella sample arrays
+# (all input.i decks, result.csv time series, *_summary.json, checkpoints/*.json,
+#  and extracted profiles/*.npz maps are tracked in full)
 stage4_upscaling/runs/*/result.e
+perovskite_unification/p4_perovskite_closure/runs/*/result.e
+perovskite_unification/p2_adduct_interfacial_pmf/checkpoints/*.npz

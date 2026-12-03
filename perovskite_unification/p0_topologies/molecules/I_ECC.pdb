@@ -1,0 +1,4 @@
+REMARK   1 CREATED WITH OPENMM 8.2, 2026-12-02
+HETATM    1  I   I_E A   1       0.000   0.000   0.000  1.00  0.00           I  
+TER       2      I_E A   1
+END

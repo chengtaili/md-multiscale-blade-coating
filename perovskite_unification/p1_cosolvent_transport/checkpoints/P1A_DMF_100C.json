@@ -1,0 +1,19 @@
+{
+  "solvent": "DMF",
+  "temperature_C": 100.0,
+  "mean_box_L_nm": 4.1926,
+  "density_g_cm3_mean": 0.8433,
+  "density_g_cm3_sem": 0.00048,
+  "density_exp_g_cm3": 0.871,
+  "density_rel_error_pct": -3.178,
+  "dH_vap_kJ_mol": 45.516,
+  "dH_vap_over_R_K": 5474.3,
+  "dH_vap_exp_kJ_mol": 43.1,
+  "viscosity_eta0_mPas_mean": 0.4237,
+  "viscosity_eta0_mPas_sd": 0.0268,
+  "viscosity_exp_mPas": 0.405,
+  "D_self_inf_MD_um2_s": {
+    "DMF": 3320.97
+  },
+  "walltime_s": 208.7
+}

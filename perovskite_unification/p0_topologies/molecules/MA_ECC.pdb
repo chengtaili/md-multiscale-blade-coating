@@ -1,0 +1,19 @@
+REMARK   1 CREATED WITH OPENMM 8.2, 2026-12-02
+HETATM    1  C00 MA_ A   1      -0.750   0.044  -0.054  1.00  0.00           C  
+HETATM    2  N00 MA_ A   1       0.719  -0.042   0.052  1.00  0.00           N  
+HETATM    3  H00 MA_ A   1      -1.017   1.098  -0.143  1.00  0.00           H  
+HETATM    4  H01 MA_ A   1      -1.054  -0.515  -0.942  1.00  0.00           H  
+HETATM    5  H02 MA_ A   1      -1.176  -0.395   0.850  1.00  0.00           H  
+HETATM    6  H03 MA_ A   1       1.033  -1.018   0.139  1.00  0.00           H  
+HETATM    7  H04 MA_ A   1       1.179   0.358  -0.777  1.00  0.00           H  
+HETATM    8  H05 MA_ A   1       1.066   0.469   0.875  1.00  0.00           H  
+TER       9      MA_ A   1
+CONECT    1    2    3    4    5
+CONECT    2    1    6    7    8
+CONECT    3    1
+CONECT    4    1
+CONECT    5    1
+CONECT    6    2
+CONECT    7    2
+CONECT    8    2
+END

@@ -1,0 +1,25 @@
+{
+  "name": "DMSO",
+  "smiles": "CS(=O)C",
+  "formula": "C2H6OS",
+  "n_atoms": 10,
+  "charge_scale": 1.0,
+  "net_charge_e": 5.551115123125783e-17,
+  "dipole_D": 4.852,
+  "partial_charges_e": [
+    -0.1309,
+    0.2685,
+    -0.5063,
+    -0.1309,
+    0.083267,
+    0.083267,
+    0.083267,
+    0.083267,
+    0.083267,
+    0.083267
+  ],
+  "landmarks": {
+    "coord_oxygen_idx": 2,
+    "coord_oxygen_q_e": -0.5063
+  }
+}

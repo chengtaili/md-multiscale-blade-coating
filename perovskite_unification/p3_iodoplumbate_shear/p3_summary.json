@@ -1,0 +1,146 @@
+{
+  "stage": "Stage P3 \u2014 Concentrated MAPbI3 Iodoplumbate Clustering & Couette Shear MD",
+  "temperature_C": 55.0,
+  "self_assembly_replicates": [
+    {
+      "replica": 0,
+      "mean_box_L_nm": 4.1155,
+      "mapbi3_molarity_M": 0.381,
+      "mapbi3_concentration_mg_mL": 236.3,
+      "mean_CN_total": 6.543,
+      "mean_CN_iodide": 0.074,
+      "bridged_oligomer_fraction_s_ge_2": 0.0,
+      "mass_fraction_by_size": {
+        "1": 1.0
+      },
+      "rp_ensemble_pb_weighted": 1.1479,
+      "rp_mononuclear_octahedron": 1.1479,
+      "rp_bridged_oligomer": 1.55,
+      "g_pbi_peak": 2.55,
+      "g_pbpb_bridge_peak": 0.01,
+      "tau2_complex_ps": 18.0,
+      "Dr_complex_s_inv": 9259259259.26,
+      "walltime_s": 337.1
+    },
+    {
+      "replica": 1,
+      "mean_box_L_nm": 4.115,
+      "mapbi3_molarity_M": 0.381,
+      "mapbi3_concentration_mg_mL": 236.4,
+      "mean_CN_total": 6.548,
+      "mean_CN_iodide": 0.053,
+      "bridged_oligomer_fraction_s_ge_2": 0.0,
+      "mass_fraction_by_size": {
+        "1": 1.0
+      },
+      "rp_ensemble_pb_weighted": 1.1517,
+      "rp_mononuclear_octahedron": 1.1517,
+      "rp_bridged_oligomer": 1.55,
+      "g_pbi_peak": 2.54,
+      "g_pbpb_bridge_peak": 0.04,
+      "tau2_complex_ps": 18.0,
+      "Dr_complex_s_inv": 9259259259.26,
+      "walltime_s": 336.3
+    },
+    {
+      "replica": 2,
+      "mean_box_L_nm": 4.1141,
+      "mapbi3_molarity_M": 0.382,
+      "mapbi3_concentration_mg_mL": 236.5,
+      "mean_CN_total": 6.57,
+      "mean_CN_iodide": 0.043,
+      "bridged_oligomer_fraction_s_ge_2": 0.0,
+      "mass_fraction_by_size": {
+        "1": 1.0
+      },
+      "rp_ensemble_pb_weighted": 1.1465,
+      "rp_mononuclear_octahedron": 1.1465,
+      "rp_bridged_oligomer": 1.55,
+      "g_pbi_peak": 2.59,
+      "g_pbpb_bridge_peak": 0.01,
+      "tau2_complex_ps": 18.0,
+      "Dr_complex_s_inv": 9259259259.26,
+      "walltime_s": 335.7
+    }
+  ],
+  "couette_shear_nemd": {
+    "channel_box_nm": [
+      4.8,
+      4.8,
+      7.6
+    ],
+    "gap_H_nm": 3.32,
+    "n_mapbi3": 12,
+    "n_dmf": 336,
+    "n_dmso": 84,
+    "shear_sweep": [
+      {
+        "imposed_gamma_dot_ps_inv": 0.0,
+        "measured_interior_gamma_dot_ps_inv": -0.00143,
+        "velocity_profile_r2": 1.0,
+        "S2x_mean": -0.0035,
+        "S2x_sem": 0.0327,
+        "S4x_mean": -0.021,
+        "S4x_sem": 0.0089
+      },
+      {
+        "imposed_gamma_dot_ps_inv": 0.003,
+        "measured_interior_gamma_dot_ps_inv": 0.00194,
+        "velocity_profile_r2": 0.219,
+        "S2x_mean": 0.0253,
+        "S2x_sem": 0.0132,
+        "S4x_mean": -0.0119,
+        "S4x_sem": 0.0199
+      },
+      {
+        "imposed_gamma_dot_ps_inv": 0.009,
+        "measured_interior_gamma_dot_ps_inv": 0.00776,
+        "velocity_profile_r2": 0.8832,
+        "S2x_mean": -0.0068,
+        "S2x_sem": 0.027,
+        "S4x_mean": 0.0007,
+        "S4x_sem": 0.0127
+      },
+      {
+        "imposed_gamma_dot_ps_inv": 0.02,
+        "measured_interior_gamma_dot_ps_inv": 0.01648,
+        "velocity_profile_r2": 0.9549,
+        "S2x_mean": -0.0134,
+        "S2x_sem": 0.0198,
+        "S4x_mean": 0.0041,
+        "S4x_sem": 0.0203
+      }
+    ],
+    "walltime_s": 496.6
+  },
+  "upscaled_cluster_and_alignment_parameters": {
+    "bridged_oligomer_fraction_mean": 0.0,
+    "bridged_oligomer_fraction_sd": 0.0,
+    "rp_mononuclear_octahedron_MD_mean": 1.1487,
+    "rp_iodoplumbate_ensemble_MD_mean": 1.1487,
+    "rp_iodoplumbate_ensemble_MD_sd": 0.0027,
+    "beta_Jeffery_MD": 0.1377,
+    "Dr_complex_MD_s_inv_mean": 9259259259.26,
+    "perrin_critical_colloid_radius_Pe1_nm": 98.77,
+    "mesoscopic_colloid_R75nm_Dr_s_inv": 342.58,
+    "couette_delta_S2x_perovskite": -0.0099,
+    "organic_C8_BTBT_comparison": {
+      "rp_C8_BTBT": 2.2907,
+      "beta_Jeffery_C8_BTBT": 0.6799,
+      "delta_S2x_C8_BTBT": 0.4026
+    },
+    "continuum_prior_v19": {
+      "r_p": 1.04,
+      "beta_Jeffery": 0.039,
+      "D_r_s_inv": 35.0
+    }
+  },
+  "gate_checks": {
+    "solvation_halo_PbI_peak_gt_2p0": true,
+    "octahedral_CN_between_5p5_and_7p0": true,
+    "couette_linear_velocity_r2_gt_0p95": true,
+    "iodoplumbate_less_anisotropic_than_organic": true
+  },
+  "total_walltime_seconds": 1505.7,
+  "all_gates_passed": true
+}

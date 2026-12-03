@@ -1,0 +1,27 @@
+{
+  "name": "DMF",
+  "smiles": "CN(C)C=O",
+  "formula": "C3H7NO",
+  "n_atoms": 12,
+  "charge_scale": 1.0,
+  "net_charge_e": -6.938893903907228e-18,
+  "dipole_D": 4.363,
+  "partial_charges_e": [
+    0.079383,
+    -0.494717,
+    0.079383,
+    0.660983,
+    -0.604017,
+    0.041783,
+    0.041783,
+    0.041783,
+    0.041783,
+    0.041783,
+    0.041783,
+    0.028283
+  ],
+  "landmarks": {
+    "coord_oxygen_idx": 4,
+    "coord_oxygen_q_e": -0.60402
+  }
+}

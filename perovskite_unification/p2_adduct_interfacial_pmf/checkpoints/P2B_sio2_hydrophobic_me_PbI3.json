@@ -1,0 +1,14 @@
+{
+  "track": "P2B_sio2_hydrophobic_me_PbI3",
+  "surface_mode": "hydrophobic_me",
+  "n_replicas": 3,
+  "n_windows": 15,
+  "adsorption_min_xi_nm": 1.2093,
+  "W_ads_min_kT": 1.3272,
+  "min_adjacent_overlap": 0.1229,
+  "mean_adjacent_overlap": 0.2135,
+  "median_pmf_sd_kT": 0.2451,
+  "median_pmf_sd_kJ_mol": 0.6688,
+  "mbar_vs_ui_rmsd_kT": 0.2015,
+  "walltime_s": 940.9
+}

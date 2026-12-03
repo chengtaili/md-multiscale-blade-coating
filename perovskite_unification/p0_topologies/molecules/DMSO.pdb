@@ -1,0 +1,23 @@
+REMARK   1 CREATED WITH OPENMM 8.2, 2026-12-02
+HETATM    1  C00 DMS A   1      -1.296   0.131   0.386  1.00  0.00           C  
+HETATM    2  S00 DMS A   1      -0.025   0.744  -0.746  1.00  0.00           S  
+HETATM    3  O00 DMS A   1       0.497   2.032  -0.182  1.00  0.00           O  
+HETATM    4  C01 DMS A   1       1.188  -0.545  -0.372  1.00  0.00           C  
+HETATM    5  H00 DMS A   1      -0.904   0.097   1.405  1.00  0.00           H  
+HETATM    6  H01 DMS A   1      -1.613  -0.867   0.073  1.00  0.00           H  
+HETATM    7  H02 DMS A   1      -2.152   0.809   0.349  1.00  0.00           H  
+HETATM    8  H03 DMS A   1       1.425  -0.536   0.694  1.00  0.00           H  
+HETATM    9  H04 DMS A   1       2.095  -0.346  -0.947  1.00  0.00           H  
+HETATM   10  H05 DMS A   1       0.785  -1.519  -0.659  1.00  0.00           H  
+TER      11      DMS A   1
+CONECT    1    2    5    6    7
+CONECT    2    1    3    4
+CONECT    3    2
+CONECT    4    2    8    9   10
+CONECT    5    1
+CONECT    6    1
+CONECT    7    1
+CONECT    8    4
+CONECT    9    4
+CONECT   10    4
+END

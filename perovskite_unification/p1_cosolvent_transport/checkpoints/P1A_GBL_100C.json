@@ -1,0 +1,19 @@
+{
+  "solvent": "GBL",
+  "temperature_C": 100.0,
+  "mean_box_L_nm": 4.1329,
+  "density_g_cm3_mean": 1.0369,
+  "density_g_cm3_sem": 0.00047,
+  "density_exp_g_cm3": 1.052,
+  "density_rel_error_pct": -1.438,
+  "dH_vap_kJ_mol": 56.892,
+  "dH_vap_over_R_K": 6842.6,
+  "dH_vap_exp_kJ_mol": 48.5,
+  "viscosity_eta0_mPas_mean": 0.8089,
+  "viscosity_eta0_mPas_sd": 0.0046,
+  "viscosity_exp_mPas": 0.69,
+  "D_self_inf_MD_um2_s": {
+    "GBL": 1342.3
+  },
+  "walltime_s": 203.8
+}

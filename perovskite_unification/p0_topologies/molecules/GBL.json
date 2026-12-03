@@ -1,0 +1,27 @@
+{
+  "name": "GBL",
+  "smiles": "O=C1CCCO1",
+  "formula": "C4H6O2",
+  "n_atoms": 12,
+  "charge_scale": 1.0,
+  "net_charge_e": 5.551115123125783e-17,
+  "dipole_D": 5.228,
+  "partial_charges_e": [
+    -0.5645,
+    0.7136,
+    -0.1724,
+    -0.1154,
+    0.1194,
+    -0.4129,
+    0.0887,
+    0.0887,
+    0.0637,
+    0.0637,
+    0.0637,
+    0.0637
+  ],
+  "landmarks": {
+    "coord_oxygen_idx": 0,
+    "coord_oxygen_q_e": -0.5645
+  }
+}

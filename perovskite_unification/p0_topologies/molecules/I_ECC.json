@@ -1,0 +1,11 @@
+{
+  "name": "I_ECC",
+  "symbol": "I",
+  "atomic_number": 53,
+  "n_atoms": 1,
+  "mass_da": 126.90447,
+  "net_charge_e": -0.75,
+  "sigma_nm": 0.481,
+  "epsilon_kj_mol": 1.79,
+  "parameter_source": "Joung-Cheatham JPCB 2008 / Li-Merz I- 12-6 LJ + ECC (s=0.75)"
+}

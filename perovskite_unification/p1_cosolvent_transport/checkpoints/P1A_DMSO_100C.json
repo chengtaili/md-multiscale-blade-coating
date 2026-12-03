@@ -1,0 +1,19 @@
+{
+  "solvent": "DMSO",
+  "temperature_C": 100.0,
+  "mean_box_L_nm": 4.1156,
+  "density_g_cm3_mean": 0.953,
+  "density_g_cm3_sem": 0.00084,
+  "density_exp_g_cm3": 1.02,
+  "density_rel_error_pct": -6.572,
+  "dH_vap_kJ_mol": 44.666,
+  "dH_vap_over_R_K": 5372.1,
+  "dH_vap_exp_kJ_mol": 48.8,
+  "viscosity_eta0_mPas_mean": 0.4666,
+  "viscosity_eta0_mPas_sd": 0.0271,
+  "viscosity_exp_mPas": 0.68,
+  "D_self_inf_MD_um2_s": {
+    "DMSO": 3363.87
+  },
+  "walltime_s": 190.6
+}

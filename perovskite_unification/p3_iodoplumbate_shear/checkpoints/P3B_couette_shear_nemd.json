@@ -1,0 +1,50 @@
+{
+  "channel_box_nm": [
+    4.8,
+    4.8,
+    7.6
+  ],
+  "gap_H_nm": 3.32,
+  "n_mapbi3": 12,
+  "n_dmf": 336,
+  "n_dmso": 84,
+  "shear_sweep": [
+    {
+      "imposed_gamma_dot_ps_inv": 0.0,
+      "measured_interior_gamma_dot_ps_inv": -0.00143,
+      "velocity_profile_r2": 1.0,
+      "S2x_mean": -0.0035,
+      "S2x_sem": 0.0327,
+      "S4x_mean": -0.021,
+      "S4x_sem": 0.0089
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.003,
+      "measured_interior_gamma_dot_ps_inv": 0.00194,
+      "velocity_profile_r2": 0.219,
+      "S2x_mean": 0.0253,
+      "S2x_sem": 0.0132,
+      "S4x_mean": -0.0119,
+      "S4x_sem": 0.0199
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.009,
+      "measured_interior_gamma_dot_ps_inv": 0.00776,
+      "velocity_profile_r2": 0.8832,
+      "S2x_mean": -0.0068,
+      "S2x_sem": 0.027,
+      "S4x_mean": 0.0007,
+      "S4x_sem": 0.0127
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.02,
+      "measured_interior_gamma_dot_ps_inv": 0.01648,
+      "velocity_profile_r2": 0.9549,
+      "S2x_mean": -0.0134,
+      "S2x_sem": 0.0198,
+      "S4x_mean": 0.0041,
+      "S4x_sem": 0.0203
+    }
+  ],
+  "walltime_s": 496.6
+}

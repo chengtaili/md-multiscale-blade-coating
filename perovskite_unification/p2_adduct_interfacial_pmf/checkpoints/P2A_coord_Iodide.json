@@ -1,0 +1,20 @@
+{
+  "track": "P2A_coord_Iodide",
+  "ligand": "I_ECC",
+  "n_replicas": 3,
+  "n_windows": 17,
+  "r_min_nm": 0.3228,
+  "W_min_kT": 1.4215,
+  "r_TS_nm": 0.4211,
+  "W_TS_kT": 4.1099,
+  "dG_desolv_barrier_kT": 2.6883,
+  "dG_desolv_barrier_kJ_mol": 7.335,
+  "E_adduct_over_R_K": 882.2,
+  "K_inner_shell_nm3": 0.0218,
+  "min_adjacent_overlap": 0.1324,
+  "mean_adjacent_overlap": 0.2441,
+  "median_pmf_sd_kT": 0.1232,
+  "median_pmf_sd_kJ_mol": 0.3361,
+  "mbar_vs_ui_rmsd_kT": 0.5453,
+  "walltime_s": 989.4
+}

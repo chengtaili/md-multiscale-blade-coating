@@ -1,0 +1,18 @@
+{
+  "solvent": "DMF_DMSO_4to1",
+  "temperature_C": 55.0,
+  "mean_box_L_nm": 4.0779,
+  "D_Pb_PBC_um2_s_mean": 575.54,
+  "D_Pb_YH_corr_um2_s": 292.42,
+  "D_Pb_inf_MD_um2_s_mean": 867.96,
+  "D_Pb_visc_calibrated_um2_s_mean": 694.24,
+  "D_Pb_visc_calibrated_um2_s_sd": 343.66,
+  "Rh_solvated_complex_nm": 0.484,
+  "ensemble_msd_r2": 0.99984,
+  "first_shell_CN": {
+    "I": 0.0,
+    "DMF": 5.225,
+    "DMSO": 1.404
+  },
+  "walltime_s": 713.5
+}

@@ -1,0 +1,20 @@
+{
+  "replica": 0,
+  "mean_box_L_nm": 4.1155,
+  "mapbi3_molarity_M": 0.381,
+  "mapbi3_concentration_mg_mL": 236.3,
+  "mean_CN_total": 6.543,
+  "mean_CN_iodide": 0.074,
+  "bridged_oligomer_fraction_s_ge_2": 0.0,
+  "mass_fraction_by_size": {
+    "1": 1.0
+  },
+  "rp_ensemble_pb_weighted": 1.1479,
+  "rp_mononuclear_octahedron": 1.1479,
+  "rp_bridged_oligomer": 1.55,
+  "g_pbi_peak": 2.55,
+  "g_pbpb_bridge_peak": 0.01,
+  "tau2_complex_ps": 18.0,
+  "Dr_complex_s_inv": 9259259259.26,
+  "walltime_s": 337.1
+}

@@ -1,0 +1,10 @@
+{
+  "solvent": "DMF",
+  "temperature_C": 55.0,
+  "gamma_LV_LJPME_mN_m_mean": 36.692,
+  "gamma_LV_LJPME_mN_m_sem": 3.35,
+  "gamma_exp_mN_m": 31.8,
+  "surface_DMF_mole_fraction": null,
+  "bulk_DMF_mole_fraction": null,
+  "walltime_s": 291.6
+}

@@ -1,0 +1,17 @@
+{
+  "solvent": "DMF",
+  "temperature_C": 55.0,
+  "mean_box_L_nm": 4.0922,
+  "D_Pb_PBC_um2_s_mean": 356.48,
+  "D_Pb_YH_corr_um2_s": 290.08,
+  "D_Pb_inf_MD_um2_s_mean": 646.56,
+  "D_Pb_visc_calibrated_um2_s_mean": 608.93,
+  "D_Pb_visc_calibrated_um2_s_sd": 114.71,
+  "Rh_solvated_complex_nm": 0.647,
+  "ensemble_msd_r2": 0.99904,
+  "first_shell_CN": {
+    "I": 0.0,
+    "DMF": 6.724
+  },
+  "walltime_s": 713.7
+}

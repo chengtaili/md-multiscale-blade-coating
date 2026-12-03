@@ -1,0 +1,10 @@
+{
+  "solvent": "DMSO",
+  "temperature_C": 55.0,
+  "gamma_LV_LJPME_mN_m_mean": 39.381,
+  "gamma_LV_LJPME_mN_m_sem": 2.181,
+  "gamma_exp_mN_m": 39.4,
+  "surface_DMF_mole_fraction": null,
+  "bulk_DMF_mole_fraction": null,
+  "walltime_s": 272.0
+}

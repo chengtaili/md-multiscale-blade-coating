@@ -1,0 +1,20 @@
+{
+  "track": "P2A_coord_GBL",
+  "ligand": "GBL",
+  "n_replicas": 3,
+  "n_windows": 15,
+  "r_min_nm": 0.2364,
+  "W_min_kT": -3.3915,
+  "r_TS_nm": 0.3838,
+  "W_TS_kT": 1.3346,
+  "dG_desolv_barrier_kT": 4.726,
+  "dG_desolv_barrier_kJ_mol": 12.894,
+  "E_adduct_over_R_K": 1550.8,
+  "K_inner_shell_nm3": 1.3969,
+  "min_adjacent_overlap": 0.1253,
+  "mean_adjacent_overlap": 0.2401,
+  "median_pmf_sd_kT": 0.1223,
+  "median_pmf_sd_kJ_mol": 0.3337,
+  "mbar_vs_ui_rmsd_kT": 0.3033,
+  "walltime_s": 769.6
+}
