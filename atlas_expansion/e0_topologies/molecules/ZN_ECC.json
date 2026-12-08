@@ -1,0 +1,13 @@
+{
+  "name": "ZN_ECC",
+  "element": "Zn",
+  "formula": "Zn",
+  "n_atoms": 1,
+  "mass_da": 65.38,
+  "net_charge_e": 1.5,
+  "sigma_nm": 0.196,
+  "epsilon_kJ_mol": 0.053,
+  "landmarks": {
+    "ion_idx": 0
+  }
+}

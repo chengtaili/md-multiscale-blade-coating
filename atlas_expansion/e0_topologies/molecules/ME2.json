@@ -1,0 +1,16 @@
+{
+  "name": "ME2",
+  "smiles": "COCCO",
+  "formula": "C3H8O2",
+  "n_atoms": 13,
+  "charge_scale_ECC": 1.0,
+  "net_charge_e": -0.0,
+  "dipole_D": 2.6,
+  "landmarks": {
+    "donor_oxygen_indices": [
+      1,
+      4
+    ],
+    "hydroxyl_oxygen_idx": 4
+  }
+}

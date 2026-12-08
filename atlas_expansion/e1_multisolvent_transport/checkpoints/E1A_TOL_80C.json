@@ -1,0 +1,13 @@
+{
+  "solvent": "TOL",
+  "temperature_C": 80.0,
+  "mean_box_L_nm": 4.6236,
+  "density_g_cm3_mean": 0.7925,
+  "density_exp_g_cm3": 0.81,
+  "density_rel_error_pct": -2.16,
+  "dH_vap_kJ_mol": 35.75,
+  "viscosity_eta0_mPas_mean": 0.3057,
+  "viscosity_eta0_mPas_sd": 0.0156,
+  "viscosity_exp_mPas": 0.312,
+  "walltime_s": 141.0
+}

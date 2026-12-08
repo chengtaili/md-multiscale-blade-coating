@@ -1,0 +1,20 @@
+{
+  "track": "E2C_chelate_Zn_MEA",
+  "center": "ZN_ECC",
+  "ligand": "MEA",
+  "n_replicas": 3,
+  "n_windows": 24,
+  "r_min_nm": 0.18,
+  "W_min_kT": -13.5239,
+  "r_TS_nm": 0.5077,
+  "W_TS_kT": 0.9318,
+  "dG_desolv_barrier_kT": 14.4557,
+  "dG_desolv_barrier_kJ_mol": 39.441,
+  "E_single_over_R_K": 4743.7,
+  "K_inner_shell_nm3": 17040.01,
+  "min_adjacent_overlap": 0.1158,
+  "mean_adjacent_overlap": 0.2153,
+  "median_pmf_sd_kJ_mol": 0.535,
+  "mbar_vs_ui_rmsd_kT": 4.8825,
+  "walltime_s": 1531.2
+}

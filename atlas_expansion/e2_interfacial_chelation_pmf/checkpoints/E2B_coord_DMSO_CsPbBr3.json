@@ -1,0 +1,20 @@
+{
+  "track": "E2B_coord_DMSO_CsPbBr3",
+  "center": "PB_ECC",
+  "ligand": "DMSO",
+  "n_replicas": 3,
+  "n_windows": 24,
+  "r_min_nm": 0.2364,
+  "W_min_kT": -1.5289,
+  "r_TS_nm": 0.3674,
+  "W_TS_kT": 5.6351,
+  "dG_desolv_barrier_kT": 7.164,
+  "dG_desolv_barrier_kJ_mol": 19.546,
+  "E_single_over_R_K": 2350.9,
+  "K_inner_shell_nm3": 0.1667,
+  "min_adjacent_overlap": 0.1115,
+  "mean_adjacent_overlap": 0.2148,
+  "median_pmf_sd_kJ_mol": 0.2949,
+  "mbar_vs_ui_rmsd_kT": 0.735,
+  "walltime_s": 1733.9
+}

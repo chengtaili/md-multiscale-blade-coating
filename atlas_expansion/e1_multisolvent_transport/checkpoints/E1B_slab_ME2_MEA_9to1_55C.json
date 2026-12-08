@@ -1,0 +1,8 @@
+{
+  "solvent": "ME2_MEA_9to1",
+  "temperature_C": 55.0,
+  "gamma_LV_LJPME_mN_m_mean": 37.27,
+  "gamma_LV_LJPME_mN_m_sem": 3.26,
+  "gamma_exp_mN_m": 30.2,
+  "walltime_s": 114.0
+}

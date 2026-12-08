@@ -1,0 +1,10 @@
+{
+  "replica": 1,
+  "mean_box_L_nm": 3.9587,
+  "mean_CN_total": 5.973,
+  "bridged_oligomer_fraction_s_ge_2": 0.0,
+  "rp_polyhedron_mean": 1.1296,
+  "g_ml_peak": 104.66,
+  "g_mm_bridge_peak": 0.63,
+  "walltime_s": 269.5
+}

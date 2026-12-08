@@ -1,0 +1,15 @@
+{
+  "name": "OAC_ECC",
+  "smiles": "CC(=O)[O-]",
+  "formula": "C2H3O2-",
+  "n_atoms": 7,
+  "charge_scale_ECC": 0.75,
+  "net_charge_e": -0.75,
+  "dipole_D": null,
+  "landmarks": {
+    "carboxylate_oxygen_indices": [
+      2,
+      3
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "stage": "Stage E1 \u2014 3-Family Expansion Solvents (Toluene, 2-ME, MEA), LJPME Tension & Precursor Transport",
+  "bulk_solvents": {
+    "TOL": {
+      "45C": {
+        "solvent": "TOL",
+        "temperature_C": 45.0,
+        "mean_box_L_nm": 4.5554,
+        "density_g_cm3_mean": 0.8287,
+        "density_exp_g_cm3": 0.843,
+        "density_rel_error_pct": -1.7,
+        "dH_vap_kJ_mol": 38.13,
+        "viscosity_eta0_mPas_mean": 0.3551,
+        "viscosity_eta0_mPas_sd": 0.0193,
+        "viscosity_exp_mPas": 0.442,
+        "walltime_s": 138.8
+      },
+      "80C": {
+        "solvent": "TOL",
+        "temperature_C": 80.0,
+        "mean_box_L_nm": 4.6236,
+        "density_g_cm3_mean": 0.7925,
+        "density_exp_g_cm3": 0.81,
+        "density_rel_error_pct": -2.16,
+        "dH_vap_kJ_mol": 35.75,
+        "viscosity_eta0_mPas_mean": 0.3057,
+        "viscosity_eta0_mPas_sd": 0.0156,
+        "viscosity_exp_mPas": 0.312,
+        "walltime_s": 141.0
+      }
+    },
+    "ME2": {
+      "55C": {
+        "solvent": "ME2",
+        "temperature_C": 55.0,
+        "mean_box_L_nm": 4.1122,
+        "density_g_cm3_mean": 0.9304,
+        "density_exp_g_cm3": 0.94,
+        "density_rel_error_pct": -1.02,
+        "dH_vap_kJ_mol": 45.65,
+        "viscosity_eta0_mPas_mean": 0.764,
+        "viscosity_eta0_mPas_sd": 0.0101,
+        "viscosity_exp_mPas": 1.03,
+        "walltime_s": 136.5
+      },
+      "95C": {
+        "solvent": "ME2",
+        "temperature_C": 95.0,
+        "mean_box_L_nm": 4.1852,
+        "density_g_cm3_mean": 0.8825,
+        "density_exp_g_cm3": 0.902,
+        "density_rel_error_pct": -2.16,
+        "dH_vap_kJ_mol": 41.97,
+        "viscosity_eta0_mPas_mean": 0.477,
+        "viscosity_eta0_mPas_sd": 0.0472,
+        "viscosity_exp_mPas": 0.61,
+        "walltime_s": 135.5
+      }
+    },
+    "ME2_MEA_9to1": {
+      "55C": {
+        "solvent": "ME2_MEA_9to1",
+        "temperature_C": 55.0,
+        "mean_box_L_nm": 4.0691,
+        "density_g_cm3_mean": 0.941,
+        "density_exp_g_cm3": 0.946,
+        "density_rel_error_pct": -0.53,
+        "dH_vap_kJ_mol": 47.93,
+        "viscosity_eta0_mPas_mean": 0.8253,
+        "viscosity_eta0_mPas_sd": 0.0131,
+        "viscosity_exp_mPas": 1.32,
+        "walltime_s": 141.3
+      },
+      "95C": {
+        "solvent": "ME2_MEA_9to1",
+        "temperature_C": 95.0,
+        "mean_box_L_nm": 4.1409,
+        "density_g_cm3_mean": 0.8929,
+        "density_exp_g_cm3": 0.908,
+        "density_rel_error_pct": -1.66,
+        "dH_vap_kJ_mol": 43.47,
+        "viscosity_eta0_mPas_mean": 0.5113,
+        "viscosity_eta0_mPas_sd": 0.02,
+        "viscosity_exp_mPas": 0.74,
+        "walltime_s": 142.4
+      }
+    },
+    "DMSO_hot": {
+      "125C": {
+        "solvent": "DMSO",
+        "temperature_C": 125.0,
+        "mean_box_L_nm": 4.158,
+        "density_g_cm3_mean": 0.9241,
+        "density_exp_g_cm3": 0.995,
+        "density_rel_error_pct": -7.13,
+        "dH_vap_kJ_mol": 44.12,
+        "viscosity_eta0_mPas_mean": 0.3758,
+        "viscosity_eta0_mPas_sd": 0.0248,
+        "viscosity_exp_mPas": 0.53,
+        "walltime_s": 118.8
+      }
+    }
+  },
+  "liquid_vapor_slabs": {
+    "TOL_45C": {
+      "solvent": "TOL",
+      "temperature_C": 45.0,
+      "gamma_LV_LJPME_mN_m_mean": 27.26,
+      "gamma_LV_LJPME_mN_m_sem": 1.75,
+      "gamma_exp_mN_m": 25.6,
+      "walltime_s": 108.9
+    },
+    "TOL_80C": {
+      "solvent": "TOL",
+      "temperature_C": 80.0,
+      "gamma_LV_LJPME_mN_m_mean": 23.27,
+      "gamma_LV_LJPME_mN_m_sem": 2.66,
+      "gamma_exp_mN_m": 21.7,
+      "walltime_s": 101.1
+    },
+    "ME2_55C": {
+      "solvent": "ME2",
+      "temperature_C": 55.0,
+      "gamma_LV_LJPME_mN_m_mean": 35.11,
+      "gamma_LV_LJPME_mN_m_sem": 3.81,
+      "gamma_exp_mN_m": 28.5,
+      "walltime_s": 111.5
+    },
+    "ME2_95C": {
+      "solvent": "ME2",
+      "temperature_C": 95.0,
+      "gamma_LV_LJPME_mN_m_mean": 31.61,
+      "gamma_LV_LJPME_mN_m_sem": 4.77,
+      "gamma_exp_mN_m": 24.8,
+      "walltime_s": 112.3
+    },
+    "ME2_MEA_9to1_55C": {
+      "solvent": "ME2_MEA_9to1",
+      "temperature_C": 55.0,
+      "gamma_LV_LJPME_mN_m_mean": 37.27,
+      "gamma_LV_LJPME_mN_m_sem": 3.26,
+      "gamma_exp_mN_m": 30.2,
+      "walltime_s": 114.0
+    }
+  },
+  "solute_and_polymer_transport": {
+    "TIPS_PENT_TOL_45C": {
+      "state": "TIPS_PENT_TOL_45C",
+      "tracked_species": "TIPS_PENT",
+      "temperature_C": 45.0,
+      "mean_box_L_nm": 4.28,
+      "D_PBC_um2_s_mean": 408.41,
+      "D_YH_corr_um2_s": 435.03,
+      "D_visc_calibrated_um2_s_mean": 677.62,
+      "D_visc_calibrated_um2_s_sd": 128.95,
+      "Rh_nm": 0.778,
+      "Rg_nm_mean": null,
+      "ensemble_msd_r2": 0.99919,
+      "walltime_s": 659.1
+    },
+    "PS5_TOL_45C": {
+      "state": "PS5_TOL_45C",
+      "tracked_species": "PS_5",
+      "temperature_C": 45.0,
+      "mean_box_L_nm": 4.3415,
+      "D_PBC_um2_s_mean": 615.74,
+      "D_YH_corr_um2_s": 428.87,
+      "D_visc_calibrated_um2_s_mean": 839.24,
+      "D_visc_calibrated_um2_s_sd": 84.04,
+      "Rh_nm": 0.628,
+      "Rg_nm_mean": 0.4777,
+      "ensemble_msd_r2": 0.99707,
+      "walltime_s": 663.2
+    },
+    "PS10_TOL_45C": {
+      "state": "PS10_TOL_45C",
+      "tracked_species": "PS_10",
+      "temperature_C": 45.0,
+      "mean_box_L_nm": 4.6031,
+      "D_PBC_um2_s_mean": 272.13,
+      "D_YH_corr_um2_s": 404.5,
+      "D_visc_calibrated_um2_s_mean": 543.6,
+      "D_visc_calibrated_um2_s_sd": 81.8,
+      "Rh_nm": 0.97,
+      "Rg_nm_mean": 0.609,
+      "ensemble_msd_r2": 0.99105,
+      "walltime_s": 729.0
+    },
+    "PS20_TOL_45C": {
+      "state": "PS20_TOL_45C",
+      "tracked_species": "PS_20",
+      "temperature_C": 45.0,
+      "mean_box_L_nm": 5.0482,
+      "D_PBC_um2_s_mean": 136.02,
+      "D_YH_corr_um2_s": 368.84,
+      "D_visc_calibrated_um2_s_mean": 405.6,
+      "D_visc_calibrated_um2_s_sd": 45.17,
+      "Rh_nm": 1.3,
+      "Rg_nm_mean": 0.8856,
+      "ensemble_msd_r2": 0.97194,
+      "walltime_s": 800.2
+    },
+    "CsPbBr3_DMSO_55C": {
+      "state": "CsPbBr3_DMSO_55C",
+      "tracked_species": "PB_ECC",
+      "temperature_C": 55.0,
+      "mean_box_L_nm": 4.0179,
+      "D_PBC_um2_s_mean": 602.71,
+      "D_YH_corr_um2_s": 263.27,
+      "D_visc_calibrated_um2_s_mean": 469.16,
+      "D_visc_calibrated_um2_s_sd": 43.54,
+      "Rh_nm": 0.431,
+      "Rg_nm_mean": null,
+      "ensemble_msd_r2": 0.99849,
+      "walltime_s": 605.0
+    },
+    "CsPbBr3_DMSO_125C": {
+      "state": "CsPbBr3_DMSO_125C",
+      "tracked_species": "PB_ECC",
+      "temperature_C": 125.0,
+      "mean_box_L_nm": 4.1309,
+      "D_PBC_um2_s_mean": 1055.0,
+      "D_YH_corr_um2_s": 533.0,
+      "D_visc_calibrated_um2_s_mean": 1125.98,
+      "D_visc_calibrated_um2_s_sd": 342.54,
+      "Rh_nm": 0.489,
+      "Rg_nm_mean": null,
+      "ensemble_msd_r2": 0.99457,
+      "walltime_s": 612.3
+    },
+    "ZnOAc2_MEA_2ME_55C": {
+      "state": "ZnOAc2_MEA_2ME_55C",
+      "tracked_species": "ZN_ECC",
+      "temperature_C": 55.0,
+      "mean_box_L_nm": 3.9831,
+      "D_PBC_um2_s_mean": 233.72,
+      "D_YH_corr_um2_s": 207.45,
+      "D_visc_calibrated_um2_s_mean": 275.83,
+      "D_visc_calibrated_um2_s_sd": 54.32,
+      "Rh_nm": 0.66,
+      "Rg_nm_mean": null,
+      "ensemble_msd_r2": 0.9984,
+      "walltime_s": 658.0
+    },
+    "ZnOAc2_MEA_2ME_95C": {
+      "state": "ZnOAc2_MEA_2ME_95C",
+      "tracked_species": "ZN_ECC",
+      "temperature_C": 95.0,
+      "mean_box_L_nm": 4.0486,
+      "D_PBC_um2_s_mean": 769.56,
+      "D_YH_corr_um2_s": 369.6,
+      "D_visc_calibrated_um2_s_mean": 787.1,
+      "D_visc_calibrated_um2_s_sd": 390.65,
+      "Rh_nm": 0.463,
+      "Rg_nm_mean": null,
+      "ensemble_msd_r2": 0.9991,
+      "walltime_s": 657.8
+    }
+  },
+  "ps_zimm_extrapolation_toluene_45C": {
+    "Rg_PS20_nm": 0.886,
+    "Rg_PS192k_nm": 12.66,
+    "D_PS192k_visc_calibrated_um2_s": 28.37,
+    "mesoscopic_wall_range_nm": 3.798
+  },
+  "gate_checks": {
+    "toluene_and_2me_density_err_lt_3p5pct": true,
+    "mea_stabilizer_increases_viscosity": true,
+    "positive_marangoni_toluene_and_2me": true,
+    "all_solute_msd_r2_gt_0p96": true
+  },
+  "cumulative_gpu_walltime_seconds": 6886.7,
+  "all_gates_passed": true
+}

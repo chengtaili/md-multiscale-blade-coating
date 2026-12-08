@@ -1,0 +1,43 @@
+{
+  "tag": "TIPS_Toluene_rep0",
+  "gap_H_nm": 4.38,
+  "shear_sweep": [
+    {
+      "imposed_gamma_dot_ps_inv": 0.0,
+      "measured_interior_gamma_dot_ps_inv": -0.00031,
+      "velocity_profile_r2": 1.0,
+      "S2x_mean": 0.0624,
+      "S2x_sem": 0.0558,
+      "Sm_x_mean": 0.0624,
+      "Sm_x_sem": 0.0558
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.003,
+      "measured_interior_gamma_dot_ps_inv": 0.00202,
+      "velocity_profile_r2": 0.5853,
+      "S2x_mean": 0.0667,
+      "S2x_sem": 0.0506,
+      "Sm_x_mean": 0.0667,
+      "Sm_x_sem": 0.0506
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.009,
+      "measured_interior_gamma_dot_ps_inv": 0.00728,
+      "velocity_profile_r2": 0.9143,
+      "S2x_mean": 0.1387,
+      "S2x_sem": 0.0736,
+      "Sm_x_mean": 0.1387,
+      "Sm_x_sem": 0.0736
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.02,
+      "measured_interior_gamma_dot_ps_inv": 0.01754,
+      "velocity_profile_r2": 0.979,
+      "S2x_mean": 0.0467,
+      "S2x_sem": 0.041,
+      "Sm_x_mean": 0.0467,
+      "Sm_x_sem": 0.041
+    }
+  ],
+  "walltime_s": 681.7
+}

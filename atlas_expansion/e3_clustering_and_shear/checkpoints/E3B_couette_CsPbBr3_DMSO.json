@@ -1,0 +1,43 @@
+{
+  "tag": "CsPbBr3_DMSO",
+  "gap_H_nm": 3.34,
+  "shear_sweep": [
+    {
+      "imposed_gamma_dot_ps_inv": 0.0,
+      "measured_interior_gamma_dot_ps_inv": 4e-05,
+      "velocity_profile_r2": 1.0,
+      "S2x_mean": 0.0182,
+      "S2x_sem": 0.0287,
+      "Sm_x_mean": 0.0366,
+      "Sm_x_sem": 0.0185
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.003,
+      "measured_interior_gamma_dot_ps_inv": 0.00321,
+      "velocity_profile_r2": 0.4542,
+      "S2x_mean": -0.0268,
+      "S2x_sem": 0.0152,
+      "Sm_x_mean": -0.0148,
+      "Sm_x_sem": 0.0286
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.009,
+      "measured_interior_gamma_dot_ps_inv": 0.00958,
+      "velocity_profile_r2": 0.8767,
+      "S2x_mean": -0.0008,
+      "S2x_sem": 0.0383,
+      "Sm_x_mean": -0.0383,
+      "Sm_x_sem": 0.015
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.02,
+      "measured_interior_gamma_dot_ps_inv": 0.01978,
+      "velocity_profile_r2": 0.9823,
+      "S2x_mean": -0.0532,
+      "S2x_sem": 0.029,
+      "Sm_x_mean": 0.0157,
+      "Sm_x_sem": 0.0217
+    }
+  ],
+  "walltime_s": 583.7
+}

@@ -1,0 +1,10 @@
+{
+  "name": "TOL",
+  "smiles": "Cc1ccccc1",
+  "formula": "C7H8",
+  "n_atoms": 15,
+  "charge_scale_ECC": 1.0,
+  "net_charge_e": 0.0,
+  "dipole_D": 0.1329,
+  "landmarks": {}
+}

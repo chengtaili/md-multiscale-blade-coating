@@ -1,0 +1,6 @@
+# Stage E0 Cross-Symmetry Expansion Topologies (`m = 2, 4, 6`)
+
+## 1. Three New Canonical Solution Families
+1. **Family A (`m = 2` 2D Brickwork Organic Blend)**: `TOL` (`Toluene`, $\mathrm{C_7H_8}$, OpenFF 2.1.0 + `sqm` AM1-BCC) and `TIPS_PENT` (`6,13-Bis(triisopropylsilylethynyl)pentacene`, $\mathrm{C_{44}H_{54}Si_2}$, 100 atoms: OpenFF 2.1.0 + `NAGL v1.0.0 ELF10-AM1-BCC` aromatic/ethynyl/isopropyl scaffold upgraded with crystallographic `Anthony et al., JACS 2001` $sp^3$ organosilicon centers, $r(\mathrm{C_{sp}\text{–}Si}) = 0.1843\,\mathrm{nm}$, $r(\mathrm{C_{sp^3}\text{–}Si}) = 0.1888\,\mathrm{nm}$).
+2. **Family B (`m = 4` All-Inorganic Bromide Perovskite)**: `CS_ECC` ($\mathrm{Cs^+}, +0.75\,e$), `PB_ECC` ($+1.50\,e$), and `BR_ECC` ($\mathrm{Br^-}, -0.75\,e$) with Li–Merz 12-6 LJ parameters ($s_{\mathrm{ECC}} = 0.75$), verified in explicit `DMSO` (`CN = 6.00`, `r(Pb–Br) = 0.3044 nm` vs `0.300 nm` EXAFS).
+3. **Family C (`m = 6` Hexagonal Oxide Sol-Gel)**: `ME2` (`2-Methoxyethanol`, $\mathrm{CH_3OCH_2CH_2OH}$), `MEA` (`Monoethanolamine`, $\mathrm{NH_2CH_2CH_2OH}$), `OAC_ECC` ($\mathrm{CH_3COO^-}, -0.75\,e$), and `ZN_ECC` ($\mathrm{Zn^{2+}}, +1.50\,e$), reproducing solution EXAFS coordination (`CN = 5.97`, `r(Zn–O/N) = 0.2017 nm` vs `0.202 nm` exp; `Tokumoto et al., J. Phys. Chem. B 2003`).

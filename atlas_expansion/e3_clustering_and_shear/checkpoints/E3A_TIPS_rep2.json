@@ -1,0 +1,10 @@
+{
+  "replica": 2,
+  "mean_box_L_nm": 4.5926,
+  "oligomer_fraction_s_ge_2": 0.044,
+  "rp_brickwork_mean": 2.654,
+  "g_core_peak": 4.55,
+  "tau2_ps": 306.47,
+  "Dr_mol_s_inv": 543823333.84,
+  "walltime_s": 297.4
+}

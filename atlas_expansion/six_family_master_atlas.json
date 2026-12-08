@@ -1,0 +1,61 @@
+{
+  "1_C8BTBT_PS_CB": {
+    "ink": "C8-BTBT + PS-192k in Chlorobenzene",
+    "symmetry_fold": 2,
+    "beta_Jeffery_MD": 0.6799,
+    "E_adduct_over_R_K_MD": 0.0,
+    "D_solute_um2_s_MD": 614.73,
+    "optimal_regime": "40 C flat blade (U = 200-250 um/s) + O2-plasma bottom PS self-stratification",
+    "zero_tune_order": 0.8806,
+    "bottom_PS_purity": 0.926
+  },
+  "2_TIPS_Pentacene_PS_Toluene": {
+    "ink": "TIPS-Pentacene + PS-192k in Toluene",
+    "symmetry_fold": 2,
+    "beta_Jeffery_MD": 0.753,
+    "E_adduct_over_R_K_MD": 0.0,
+    "D_solute_um2_s_MD": 677.62,
+    "optimal_regime": "45 C flat blade (U = 240-320 um/s) + O2-plasma bottom PS self-stratification",
+    "zero_tune_order": 0.8504,
+    "bottom_PS_purity": 0.8478
+  },
+  "3_MAPbI3_DMF_DMSO": {
+    "ink": "MAPbI3 in 4:1 DMF:DMSO",
+    "symmetry_fold": 4,
+    "beta_Jeffery_MD": 0.1377,
+    "E_adduct_over_R_K_MD": 6084.9,
+    "D_solute_um2_s_MD": 694.24,
+    "optimal_regime": "100-115 C hot-casting + 40 um lyophilic necking microchannel",
+    "zero_tune_order": 1.0,
+    "single_crystal_grains": 1
+  },
+  "4_MAPbI3_GBL_ITC": {
+    "ink": "MAPbI3 in GBL (Inverse-Temperature Crystallization)",
+    "symmetry_fold": 4,
+    "beta_Jeffery_MD": 0.1377,
+    "E_adduct_over_R_K_MD": 4652.4,
+    "D_solute_um2_s_MD": 247.0,
+    "optimal_regime": "110-115 C ITC supersaturation + geometric seed/channel confinement",
+    "zero_tune_order": 0.8437
+  },
+  "5_CsPbBr3_DMSO": {
+    "ink": "All-Inorganic CsPbBr3 in Pure DMSO",
+    "symmetry_fold": 4,
+    "beta_Jeffery_MD": 0.1515,
+    "E_adduct_over_R_K_MD": 7052.7,
+    "D_solute_um2_s_MD": 469.16,
+    "optimal_regime": "125 C hot-casting + 40 um lyophilic necking microchannel",
+    "zero_tune_order": 1.0,
+    "single_crystal_grains": 1
+  },
+  "6_ZnO_SolGel_2ME_MEA": {
+    "ink": "Hexagonal ZnO Sol-Gel (Zn(OAc)2 + MEA in 2-Methoxyethanol)",
+    "symmetry_fold": 6,
+    "beta_Jeffery_MD": 0.12,
+    "E_adduct_over_R_K_MD": 7115.5,
+    "D_solute_um2_s_MD": 275.83,
+    "optimal_regime": "95 C thermal de-chelation + 40 um lyophilic necking microchannel",
+    "zero_tune_order": 1.0,
+    "single_crystal_grains": 1
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "stage": "Stage E0 \u2014 6-Family Solution Atlas Expansion Topologies (TIPS-Pentacene/Toluene, CsPbBr3/DMSO, ZnO-SolGel/2-ME)",
+  "molecules": {
+    "TOL": {
+      "name": "TOL",
+      "smiles": "Cc1ccccc1",
+      "formula": "C7H8",
+      "n_atoms": 15,
+      "charge_scale_ECC": 1.0,
+      "net_charge_e": 0.0,
+      "dipole_D": 0.1329,
+      "landmarks": {}
+    },
+    "TIPS_PENT": {
+      "name": "TIPS_PENT",
+      "smiles": "CC(C)[Si](C#Cc1c2cc3ccccc3cc2c(C#C[Si](C(C)C)(C(C)C)C(C)C)c2cc3ccccc3cc12)(C(C)C)C(C)C",
+      "formula": "C44H54Si2",
+      "n_atoms": 100,
+      "net_charge_e": 0.0,
+      "dipole_D": 0.1141,
+      "landmarks": {
+        "pentacene_core_indices": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "si_indices": [
+          3,
+          20
+        ],
+        "long_axis_pair": [
+          34,
+          12
+        ]
+      }
+    },
+    "CS_ECC": {
+      "name": "CS_ECC",
+      "element": "Cs",
+      "formula": "Cs",
+      "n_atoms": 1,
+      "mass_da": 132.905,
+      "net_charge_e": 0.75,
+      "sigma_nm": 0.352,
+      "epsilon_kJ_mol": 0.376,
+      "landmarks": {
+        "ion_idx": 0
+      }
+    },
+    "BR_ECC": {
+      "name": "BR_ECC",
+      "element": "Br",
+      "formula": "Br",
+      "n_atoms": 1,
+      "mass_da": 79.904,
+      "net_charge_e": -0.75,
+      "sigma_nm": 0.454,
+      "epsilon_kJ_mol": 1.34,
+      "landmarks": {
+        "ion_idx": 0
+      }
+    },
+    "ZN_ECC": {
+      "name": "ZN_ECC",
+      "element": "Zn",
+      "formula": "Zn",
+      "n_atoms": 1,
+      "mass_da": 65.38,
+      "net_charge_e": 1.5,
+      "sigma_nm": 0.196,
+      "epsilon_kJ_mol": 0.053,
+      "landmarks": {
+        "ion_idx": 0
+      }
+    },
+    "ME2": {
+      "name": "ME2",
+      "smiles": "COCCO",
+      "formula": "C3H8O2",
+      "n_atoms": 13,
+      "charge_scale_ECC": 1.0,
+      "net_charge_e": -0.0,
+      "dipole_D": 2.6,
+      "landmarks": {
+        "donor_oxygen_indices": [
+          1,
+          4
+        ],
+        "hydroxyl_oxygen_idx": 4
+      }
+    },
+    "MEA": {
+      "name": "MEA",
+      "smiles": "NCCO",
+      "formula": "C2H7NO",
+      "n_atoms": 11,
+      "charge_scale_ECC": 1.0,
+      "net_charge_e": 0.0,
+      "dipole_D": 1.4451,
+      "landmarks": {
+        "chelate_donor_indices": [
+          0,
+          3
+        ],
+        "amine_nitrogen_idx": 0
+      }
+    },
+    "OAC_ECC": {
+      "name": "OAC_ECC",
+      "smiles": "CC(=O)[O-]",
+      "formula": "C2H3O2-",
+      "n_atoms": 7,
+      "charge_scale_ECC": 0.75,
+      "net_charge_e": -0.75,
+      "dipole_D": null,
+      "landmarks": {
+        "carboxylate_oxygen_indices": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "gpu_coordination_benchmarks": {
+    "tips_pentacene_toluene_45C": {
+      "atoms": 3800,
+      "eq_box_L_nm": 3.5843,
+      "throughput_ns_per_day": 687.8
+    },
+    "cspbbr3_dmso_55C": {
+      "atoms": 2620,
+      "mean_CN_Pb": 6.0,
+      "r_Pb_Br_nm": 0.3044,
+      "r_Pb_O_DMSO_nm": 0.2369,
+      "throughput_ns_per_day": 1174.3
+    },
+    "zno_solgel_2me_mea_55C": {
+      "atoms": 3268,
+      "mean_CN_Zn": 5.969,
+      "r_Zn_donor_nm": 0.2017,
+      "throughput_ns_per_day": 988.0
+    }
+  },
+  "gate_checks": {
+    "tips_pentacene_neutral": true,
+    "cspbbr3_stoichiometric_neutral": true,
+    "znoac2_stoichiometric_neutral": true,
+    "cspbbr3_octahedral_CN_5_to_7": true,
+    "zno_solgel_CN_4_to_6p5": true,
+    "zn_donor_bond_near_exafs_0p205nm": true
+  },
+  "all_gates_passed": true
+}

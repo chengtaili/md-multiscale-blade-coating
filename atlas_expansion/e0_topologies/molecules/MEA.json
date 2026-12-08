@@ -1,0 +1,16 @@
+{
+  "name": "MEA",
+  "smiles": "NCCO",
+  "formula": "C2H7NO",
+  "n_atoms": 11,
+  "charge_scale_ECC": 1.0,
+  "net_charge_e": 0.0,
+  "dipole_D": 1.4451,
+  "landmarks": {
+    "chelate_donor_indices": [
+      0,
+      3
+    ],
+    "amine_nitrogen_idx": 0
+  }
+}

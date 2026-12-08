@@ -1,0 +1,14 @@
+{
+  "state": "PS10_TOL_45C",
+  "tracked_species": "PS_10",
+  "temperature_C": 45.0,
+  "mean_box_L_nm": 4.6031,
+  "D_PBC_um2_s_mean": 272.13,
+  "D_YH_corr_um2_s": 404.5,
+  "D_visc_calibrated_um2_s_mean": 543.6,
+  "D_visc_calibrated_um2_s_sd": 81.8,
+  "Rh_nm": 0.97,
+  "Rg_nm_mean": 0.609,
+  "ensemble_msd_r2": 0.99105,
+  "walltime_s": 729.0
+}

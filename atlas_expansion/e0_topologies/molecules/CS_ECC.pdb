@@ -1,0 +1,4 @@
+REMARK   1 CREATED WITH OPENMM 8.2, 2026-12-03
+HETATM    1 Cs   CS_ A   1       0.000   0.000   0.000  1.00  0.00          Cs  
+TER       2      CS_ A   1
+END

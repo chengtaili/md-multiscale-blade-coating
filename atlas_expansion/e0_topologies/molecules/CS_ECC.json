@@ -1,0 +1,13 @@
+{
+  "name": "CS_ECC",
+  "element": "Cs",
+  "formula": "Cs",
+  "n_atoms": 1,
+  "mass_da": 132.905,
+  "net_charge_e": 0.75,
+  "sigma_nm": 0.352,
+  "epsilon_kJ_mol": 0.376,
+  "landmarks": {
+    "ion_idx": 0
+  }
+}

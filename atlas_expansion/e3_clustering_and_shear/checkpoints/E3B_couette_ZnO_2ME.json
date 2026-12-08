@@ -1,0 +1,43 @@
+{
+  "tag": "ZnO_2ME",
+  "gap_H_nm": 3.21,
+  "shear_sweep": [
+    {
+      "imposed_gamma_dot_ps_inv": 0.0,
+      "measured_interior_gamma_dot_ps_inv": -0.00028,
+      "velocity_profile_r2": 1.0,
+      "S2x_mean": 0.3423,
+      "S2x_sem": 0.0549,
+      "Sm_x_mean": 0.0014,
+      "Sm_x_sem": 0.0084
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.003,
+      "measured_interior_gamma_dot_ps_inv": 0.00427,
+      "velocity_profile_r2": 0.6788,
+      "S2x_mean": 0.3122,
+      "S2x_sem": 0.0423,
+      "Sm_x_mean": 0.0255,
+      "Sm_x_sem": 0.0096
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.009,
+      "measured_interior_gamma_dot_ps_inv": 0.008,
+      "velocity_profile_r2": 0.874,
+      "S2x_mean": 0.3476,
+      "S2x_sem": 0.0385,
+      "Sm_x_mean": -0.0061,
+      "Sm_x_sem": 0.0285
+    },
+    {
+      "imposed_gamma_dot_ps_inv": 0.02,
+      "measured_interior_gamma_dot_ps_inv": 0.01821,
+      "velocity_profile_r2": 0.9561,
+      "S2x_mean": 0.3318,
+      "S2x_sem": 0.0375,
+      "Sm_x_mean": 0.0088,
+      "Sm_x_sem": 0.0139
+    }
+  ],
+  "walltime_s": 611.0
+}

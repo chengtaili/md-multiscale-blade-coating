@@ -1,0 +1,14 @@
+{
+  "state": "PS5_TOL_45C",
+  "tracked_species": "PS_5",
+  "temperature_C": 45.0,
+  "mean_box_L_nm": 4.3415,
+  "D_PBC_um2_s_mean": 615.74,
+  "D_YH_corr_um2_s": 428.87,
+  "D_visc_calibrated_um2_s_mean": 839.24,
+  "D_visc_calibrated_um2_s_sd": 84.04,
+  "Rh_nm": 0.628,
+  "Rg_nm_mean": 0.4777,
+  "ensemble_msd_r2": 0.99707,
+  "walltime_s": 663.2
+}

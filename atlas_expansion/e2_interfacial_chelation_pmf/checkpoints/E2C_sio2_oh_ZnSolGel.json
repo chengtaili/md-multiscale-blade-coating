@@ -1,0 +1,12 @@
+{
+  "track": "E2C_sio2_oh_ZnSolGel",
+  "surface_mode": "hydrophilic_oh",
+  "n_replicas": 3,
+  "n_windows": 16,
+  "adsorption_min_xi_nm": 1.3337,
+  "W_ads_min_kT": 0.1553,
+  "min_adjacent_overlap": 0.1391,
+  "mean_adjacent_overlap": 0.2165,
+  "median_pmf_sd_kJ_mol": 0.5269,
+  "walltime_s": 988.8
+}

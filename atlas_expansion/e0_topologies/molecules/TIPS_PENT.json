@@ -1,0 +1,42 @@
+{
+  "name": "TIPS_PENT",
+  "smiles": "CC(C)[Si](C#Cc1c2cc3ccccc3cc2c(C#C[Si](C(C)C)(C(C)C)C(C)C)c2cc3ccccc3cc12)(C(C)C)C(C)C",
+  "formula": "C44H54Si2",
+  "n_atoms": 100,
+  "net_charge_e": 0.0,
+  "dipole_D": 0.1141,
+  "landmarks": {
+    "pentacene_core_indices": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "si_indices": [
+      3,
+      20
+    ],
+    "long_axis_pair": [
+      34,
+      12
+    ]
+  }
+}

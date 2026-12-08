@@ -28,3 +28,5 @@ env/
 stage4_upscaling/runs/*/result.e
 perovskite_unification/p4_perovskite_closure/runs/*/result.e
 perovskite_unification/p2_adduct_interfacial_pmf/checkpoints/*.npz
+atlas_expansion/e4_six_family_closure/runs/*/result.e
+atlas_expansion/e2_interfacial_chelation_pmf/checkpoints/*.npz

@@ -1,0 +1,14 @@
+{
+  "state": "ZnOAc2_MEA_2ME_95C",
+  "tracked_species": "ZN_ECC",
+  "temperature_C": 95.0,
+  "mean_box_L_nm": 4.0486,
+  "D_PBC_um2_s_mean": 769.56,
+  "D_YH_corr_um2_s": 369.6,
+  "D_visc_calibrated_um2_s_mean": 787.1,
+  "D_visc_calibrated_um2_s_sd": 390.65,
+  "Rh_nm": 0.463,
+  "Rg_nm_mean": null,
+  "ensemble_msd_r2": 0.9991,
+  "walltime_s": 657.8
+}

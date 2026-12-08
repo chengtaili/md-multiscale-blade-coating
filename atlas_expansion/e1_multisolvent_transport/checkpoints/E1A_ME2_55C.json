@@ -1,0 +1,13 @@
+{
+  "solvent": "ME2",
+  "temperature_C": 55.0,
+  "mean_box_L_nm": 4.1122,
+  "density_g_cm3_mean": 0.9304,
+  "density_exp_g_cm3": 0.94,
+  "density_rel_error_pct": -1.02,
+  "dH_vap_kJ_mol": 45.65,
+  "viscosity_eta0_mPas_mean": 0.764,
+  "viscosity_eta0_mPas_sd": 0.0101,
+  "viscosity_exp_mPas": 1.03,
+  "walltime_s": 136.5
+}

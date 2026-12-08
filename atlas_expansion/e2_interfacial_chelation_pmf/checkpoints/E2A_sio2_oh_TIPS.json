@@ -1,0 +1,12 @@
+{
+  "track": "E2A_sio2_oh_TIPS",
+  "surface_mode": "hydrophilic_oh",
+  "n_replicas": 3,
+  "n_windows": 15,
+  "adsorption_min_xi_nm": 1.3154,
+  "W_ads_min_kT": 0.8026,
+  "min_adjacent_overlap": 0.1716,
+  "mean_adjacent_overlap": 0.2108,
+  "median_pmf_sd_kJ_mol": 0.522,
+  "walltime_s": 873.0
+}

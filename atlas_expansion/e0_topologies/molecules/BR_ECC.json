@@ -1,0 +1,13 @@
+{
+  "name": "BR_ECC",
+  "element": "Br",
+  "formula": "Br",
+  "n_atoms": 1,
+  "mass_da": 79.904,
+  "net_charge_e": -0.75,
+  "sigma_nm": 0.454,
+  "epsilon_kJ_mol": 1.34,
+  "landmarks": {
+    "ion_idx": 0
+  }
+}

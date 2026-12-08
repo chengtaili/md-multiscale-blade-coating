@@ -1,0 +1,14 @@
+{
+  "state": "CsPbBr3_DMSO_55C",
+  "tracked_species": "PB_ECC",
+  "temperature_C": 55.0,
+  "mean_box_L_nm": 4.0179,
+  "D_PBC_um2_s_mean": 602.71,
+  "D_YH_corr_um2_s": 263.27,
+  "D_visc_calibrated_um2_s_mean": 469.16,
+  "D_visc_calibrated_um2_s_sd": 43.54,
+  "Rh_nm": 0.431,
+  "Rg_nm_mean": null,
+  "ensemble_msd_r2": 0.99849,
+  "walltime_s": 605.0
+}

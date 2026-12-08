@@ -1,0 +1,14 @@
+{
+  "state": "TIPS_PENT_TOL_45C",
+  "tracked_species": "TIPS_PENT",
+  "temperature_C": 45.0,
+  "mean_box_L_nm": 4.28,
+  "D_PBC_um2_s_mean": 408.41,
+  "D_YH_corr_um2_s": 435.03,
+  "D_visc_calibrated_um2_s_mean": 677.62,
+  "D_visc_calibrated_um2_s_sd": 128.95,
+  "Rh_nm": 0.778,
+  "Rg_nm_mean": null,
+  "ensemble_msd_r2": 0.99919,
+  "walltime_s": 659.1
+}

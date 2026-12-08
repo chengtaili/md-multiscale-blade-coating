@@ -1,0 +1,259 @@
+{
+  "stage": "Stage E3 \u2014 Cross-Symmetry Concentrated Self-Assembly & Profile-Unbiased Couette Shear (m = 2, 4, 6)",
+  "assembly_replicates": {
+    "TIPS_Pentacene": [
+      {
+        "replica": 0,
+        "mean_box_L_nm": 4.5929,
+        "oligomer_fraction_s_ge_2": 0.0132,
+        "rp_brickwork_mean": 2.6663,
+        "g_core_peak": 3.994,
+        "tau2_ps": 260.12,
+        "Dr_mol_s_inv": 640717654.12,
+        "walltime_s": 299.6
+      },
+      {
+        "replica": 1,
+        "mean_box_L_nm": 4.5941,
+        "oligomer_fraction_s_ge_2": 0.0183,
+        "rp_brickwork_mean": 2.6727,
+        "g_core_peak": 3.16,
+        "tau2_ps": 230.52,
+        "Dr_mol_s_inv": 722992403.68,
+        "walltime_s": 297.9
+      },
+      {
+        "replica": 2,
+        "mean_box_L_nm": 4.5926,
+        "oligomer_fraction_s_ge_2": 0.044,
+        "rp_brickwork_mean": 2.654,
+        "g_core_peak": 4.55,
+        "tau2_ps": 306.47,
+        "Dr_mol_s_inv": 543823333.84,
+        "walltime_s": 297.4
+      }
+    ],
+    "CsPbBr3": [
+      {
+        "replica": 0,
+        "mean_box_L_nm": 3.9348,
+        "mean_CN_total": 6.069,
+        "bridged_oligomer_fraction_s_ge_2": 0.0473,
+        "rp_polyhedron_mean": 1.1547,
+        "g_ml_peak": 33.77,
+        "g_mm_bridge_peak": 0.68,
+        "walltime_s": 244.6
+      },
+      {
+        "replica": 1,
+        "mean_box_L_nm": 3.9349,
+        "mean_CN_total": 6.052,
+        "bridged_oligomer_fraction_s_ge_2": 0.1222,
+        "rp_polyhedron_mean": 1.1794,
+        "g_ml_peak": 34.55,
+        "g_mm_bridge_peak": 1.53,
+        "walltime_s": 243.9
+      },
+      {
+        "replica": 2,
+        "mean_box_L_nm": 3.931,
+        "mean_CN_total": 6.039,
+        "bridged_oligomer_fraction_s_ge_2": 0.0,
+        "rp_polyhedron_mean": 1.1606,
+        "g_ml_peak": 41.27,
+        "g_mm_bridge_peak": 0.0,
+        "walltime_s": 243.8
+      }
+    ],
+    "ZnO_SolGel": [
+      {
+        "replica": 0,
+        "mean_box_L_nm": 3.9579,
+        "mean_CN_total": 5.972,
+        "bridged_oligomer_fraction_s_ge_2": 0.125,
+        "rp_polyhedron_mean": 1.1307,
+        "g_ml_peak": 115.89,
+        "g_mm_bridge_peak": 2.21,
+        "walltime_s": 271.0
+      },
+      {
+        "replica": 1,
+        "mean_box_L_nm": 3.9587,
+        "mean_CN_total": 5.973,
+        "bridged_oligomer_fraction_s_ge_2": 0.0,
+        "rp_polyhedron_mean": 1.1296,
+        "g_ml_peak": 104.66,
+        "g_mm_bridge_peak": 0.63,
+        "walltime_s": 269.5
+      },
+      {
+        "replica": 2,
+        "mean_box_L_nm": 3.957,
+        "mean_CN_total": 5.989,
+        "bridged_oligomer_fraction_s_ge_2": 0.0,
+        "rp_polyhedron_mean": 1.124,
+        "g_ml_peak": 102.3,
+        "g_mm_bridge_peak": 1.12,
+        "walltime_s": 269.5
+      }
+    ]
+  },
+  "couette_shear": {
+    "TIPS_Toluene": {
+      "tag": "TIPS_Toluene",
+      "gap_H_nm": 4.38,
+      "n_couette_replicas": 3,
+      "shear_sweep": [
+        {
+          "imposed_gamma_dot_ps_inv": 0.0,
+          "measured_interior_gamma_dot_ps_inv": 6e-05,
+          "velocity_profile_r2": 1.0,
+          "S2x_mean": 0.0756,
+          "S2x_sem": 0.0428,
+          "Sm_x_mean": 0.0756,
+          "Sm_x_sem": 0.0428
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.003,
+          "measured_interior_gamma_dot_ps_inv": 0.00251,
+          "velocity_profile_r2": 0.5287,
+          "S2x_mean": 0.0517,
+          "S2x_sem": 0.0286,
+          "Sm_x_mean": 0.0517,
+          "Sm_x_sem": 0.0286
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.009,
+          "measured_interior_gamma_dot_ps_inv": 0.00766,
+          "velocity_profile_r2": 0.9115,
+          "S2x_mean": 0.073,
+          "S2x_sem": 0.0493,
+          "Sm_x_mean": 0.073,
+          "Sm_x_sem": 0.0493
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.02,
+          "measured_interior_gamma_dot_ps_inv": 0.01796,
+          "velocity_profile_r2": 0.981,
+          "S2x_mean": 0.097,
+          "S2x_sem": 0.0628,
+          "Sm_x_mean": 0.097,
+          "Sm_x_sem": 0.0628
+        }
+      ],
+      "walltime_s": 2031.4
+    },
+    "ZnO_2ME": {
+      "tag": "ZnO_2ME",
+      "gap_H_nm": 3.21,
+      "shear_sweep": [
+        {
+          "imposed_gamma_dot_ps_inv": 0.0,
+          "measured_interior_gamma_dot_ps_inv": -0.00028,
+          "velocity_profile_r2": 1.0,
+          "S2x_mean": 0.3423,
+          "S2x_sem": 0.0549,
+          "Sm_x_mean": 0.0014,
+          "Sm_x_sem": 0.0084
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.003,
+          "measured_interior_gamma_dot_ps_inv": 0.00427,
+          "velocity_profile_r2": 0.6788,
+          "S2x_mean": 0.3122,
+          "S2x_sem": 0.0423,
+          "Sm_x_mean": 0.0255,
+          "Sm_x_sem": 0.0096
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.009,
+          "measured_interior_gamma_dot_ps_inv": 0.008,
+          "velocity_profile_r2": 0.874,
+          "S2x_mean": 0.3476,
+          "S2x_sem": 0.0385,
+          "Sm_x_mean": -0.0061,
+          "Sm_x_sem": 0.0285
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.02,
+          "measured_interior_gamma_dot_ps_inv": 0.01821,
+          "velocity_profile_r2": 0.9561,
+          "S2x_mean": 0.3318,
+          "S2x_sem": 0.0375,
+          "Sm_x_mean": 0.0088,
+          "Sm_x_sem": 0.0139
+        }
+      ],
+      "walltime_s": 611.0
+    },
+    "CsPbBr3_DMSO": {
+      "tag": "CsPbBr3_DMSO",
+      "gap_H_nm": 3.34,
+      "shear_sweep": [
+        {
+          "imposed_gamma_dot_ps_inv": 0.0,
+          "measured_interior_gamma_dot_ps_inv": 4e-05,
+          "velocity_profile_r2": 1.0,
+          "S2x_mean": 0.0182,
+          "S2x_sem": 0.0287,
+          "Sm_x_mean": 0.0366,
+          "Sm_x_sem": 0.0185
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.003,
+          "measured_interior_gamma_dot_ps_inv": 0.00321,
+          "velocity_profile_r2": 0.4542,
+          "S2x_mean": -0.0268,
+          "S2x_sem": 0.0152,
+          "Sm_x_mean": -0.0148,
+          "Sm_x_sem": 0.0286
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.009,
+          "measured_interior_gamma_dot_ps_inv": 0.00958,
+          "velocity_profile_r2": 0.8767,
+          "S2x_mean": -0.0008,
+          "S2x_sem": 0.0383,
+          "Sm_x_mean": -0.0383,
+          "Sm_x_sem": 0.015
+        },
+        {
+          "imposed_gamma_dot_ps_inv": 0.02,
+          "measured_interior_gamma_dot_ps_inv": 0.01978,
+          "velocity_profile_r2": 0.9823,
+          "S2x_mean": -0.0532,
+          "S2x_sem": 0.029,
+          "Sm_x_mean": 0.0157,
+          "Sm_x_sem": 0.0217
+        }
+      ],
+      "walltime_s": 583.7
+    }
+  },
+  "upscaled_anisotropy_parameters": {
+    "TIPS_Pentacene": {
+      "rp_MD": 2.6643,
+      "beta_Jeffery_MD": 0.753,
+      "Dr_75nm_s_inv": 91.9,
+      "couette_delta_S2x": 0.0214
+    },
+    "CsPbBr3": {
+      "rp_MD": 1.1649,
+      "beta_Jeffery_MD": 0.1515,
+      "couette_delta_S2x": -0.0714
+    },
+    "ZnO_SolGel": {
+      "rp_MD": 1.1281,
+      "beta_Jeffery_MD": 0.12,
+      "acetate_bridged_fraction": 0.0417,
+      "couette_delta_S2x": -0.0105
+    }
+  },
+  "gate_checks": {
+    "tips_anisotropic_gt_inorganic": true,
+    "tips_couette_alignment_gt_inorganic": true,
+    "all_couette_velocity_r2_gt_0p93": true
+  },
+  "total_walltime_seconds": 5663.3,
+  "all_gates_passed": true
+}

@@ -1,0 +1,8 @@
+{
+  "solvent": "TOL",
+  "temperature_C": 80.0,
+  "gamma_LV_LJPME_mN_m_mean": 23.27,
+  "gamma_LV_LJPME_mN_m_sem": 2.66,
+  "gamma_exp_mN_m": 21.7,
+  "walltime_s": 101.1
+}

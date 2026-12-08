@@ -1,0 +1,11 @@
+{
+  "track": "E2A_meniscus_TIPS",
+  "n_replicas": 3,
+  "n_windows": 15,
+  "meniscus_min_xi_nm": 1.4733,
+  "W_meniscus_min_kT": -0.2238,
+  "min_adjacent_overlap": 0.1343,
+  "mean_adjacent_overlap": 0.1546,
+  "median_pmf_sd_kJ_mol": 0.626,
+  "walltime_s": 1283.6
+}
