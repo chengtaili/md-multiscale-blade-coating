@@ -19,6 +19,7 @@ env/
 *.tiff
 *.collision-audit.pdf
 *.collision-audit.json
+*.collision.json
 *.alignment.svg
 *.alignment.json
 
@@ -26,6 +27,7 @@ env/
 # (all input.i decks, result.csv time series, *_summary.json, checkpoints/*.json,
 #  and extracted profiles/*.npz maps are tracked in full)
 stage4_upscaling/runs/*/result.e
+c8_btbt_pom_ps_revalidation/runs/*/*/result.e
 perovskite_unification/p4_perovskite_closure/runs/*/result.e
 perovskite_unification/p2_adduct_interfacial_pmf/checkpoints/*.npz
 atlas_expansion/e4_six_family_closure/runs/*/result.e

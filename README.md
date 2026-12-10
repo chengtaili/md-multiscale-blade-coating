@@ -1,16 +1,16 @@
 # Parameter-Free Atomistic-to-Continuum Grand Unification Across Six Solution-Sheared Single-Crystal Thin-Film Ink Families (`m = 2, 4, 6`)
 
-**All-Atom Explicit-Solvent GPU Molecular Dynamics (`OpenMM 8.2 CUDA` + `OpenFF 2.1.0` + `AM1-BCC / NAGL` + `ECC` + `Interface-FF SiO₂`) $\longrightarrow$ Zero-Tuning Phase-Field & Cahn–Hilliard Continuum Closure (`MOOSE v17 & v19`)**
+**All-Atom Explicit-Solvent GPU Molecular Dynamics (`OpenMM 8.2 CUDA` + `OpenFF 2.1.0` + `AM1-BCC / NAGL` + `ECC` + `Interface-FF SiO₂`) $\longrightarrow$ Zero-Tuning Phase-Field & Cahn–Hilliard Continuum Closure (`MOOSE v16, v17, v18 & v19`)**
 
 ---
 
 ## Overview
 
-This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **12 publication-grade 4-panel figures**, **12 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `39` `MOOSE v17/v19` continuum runs):
+This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **17 publication-grade 4-panel figures**, **13 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `165` `MOOSE v16/v17/v18/v19` continuum runs):
 
-1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4`)**:
-   - Explains vertical polymer-dielectric self-stratification (`PS-192k` `92.6%` bottom purity vs oligomeric `PS-5` surface-skinning inversion) and flat-blade `m = 2` shear alignment ($r_p = 2.29, \beta_{\mathrm{Jeffery}} = 0.680 \implies S_{2x} = +0.881$ at $U = 200\,\mathrm{\mu m/s}$).
-   - Detailed report: [`MULTISCALE_CLOSURE_REPORT.md`](MULTISCALE_CLOSURE_REPORT.md).
+1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4` & `c8_btbt_pom_ps_revalidation/`)**:
+   - Explains vertical **`PS`-bottom / `(001)` `C8-BTBT`-top** bilayer self-stratification (`10.30 nm` top `(001)` `C8-BTBT` single crystal over `3.70 nm` bottom vitrified `PS-192k` with `92.6%` bottom `PS` purity; `2D PS under C8 = 3.43–3.47 nm` vs oligomeric `PS-5` surface-skinning inversion) and crossed-polarizer POM birefringence (`0°/90°` dark extinction with `18.3×` `[100]`-core extinction contrast vs `45°/135°` bright ribbons across the 25-point `(T, U)` window, `PS` blend series `0.25–7.0 mg/mL`, and blade gaps `g = 5–50 μm`).
+   - Detailed reports: [`MULTISCALE_CLOSURE_REPORT.md`](MULTISCALE_CLOSURE_REPORT.md) and [`c8_btbt_pom_ps_revalidation/DERIVATION_AND_THEORY.md`](c8_btbt_pom_ps_revalidation/DERIVATION_AND_THEORY.md).
 2. **Phase II — Hybrid Halide Perovskite (`MAPbI₃` in `DMF`, `DMSO`, `4:1 DMF:DMSO`, and `GBL` ITC, `m = 4`, `Stages P0–P4`)**:
    - Explains competitive `Pb²⁺···O=S(DMSO)` inner-sphere adduct trapping ($\Delta G_{\mathrm{desolv}}^\ddagger$: `DMSO 16.9 > DMF 15.7 > GBL 12.9 kJ/mol`; 3-site octahedral $E_{\mathrm{adduct}}/R = 6084.9\,\mathrm{K}$), why near-isotropic `[Pb(solv/I)₆]` octahedra ($r_p = 1.15, \beta_{\mathrm{Jeffery}} = 0.138$) resist flat-blade shear ($\Delta S_{2x} = -0.010$), and how hot-casting (`100–115 °C`, `2.3–2.7×` pinhole drop) + a `40 μm` lyophilic necking funnel select **1 single-crystal domain (`nucleated_grains == 1, |S4,dom| == 1.000`)**.
    - Detailed report: [`perovskite_unification/ORGANIC_INORGANIC_UNIFICATION_REPORT.md`](perovskite_unification/ORGANIC_INORGANIC_UNIFICATION_REPORT.md).
@@ -22,16 +22,35 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 
 ---
 
-## Six-Family Master Unification Table (`MD -> Zero-Tuning MOOSE v17 & v19`)
+## Six-Family Master Unification Table (`MD -> Zero-Tuning MOOSE v16, v17, v18 & v19`)
 
 | # | Ink Family | Symmetry `m` | `β_Jeffery` (MD) | `E_adduct / R` (K, MD) | `D_solute` (`μm²/s`, MD) | Zero-Tuning Continuum Closure |
 |---|---|---:|---:|---:|---:|---|
-| 1 | `C8-BTBT + PS-192k / CB` | `2` | **`0.6799`** | `0.0` | `614.7` | `40 °C` flat blade (`U = 200 μm/s`): `S2x = +0.881`, `92.6%` bottom `PS` |
+| 1 | `C8-BTBT + PS-192k / CB` | `2` | **`0.6799`** | `0.0` | `614.7` | `40 °C, 200–300 μm/s`: `10.3 nm` top `(001)` `C8-BTBT` over `3.7 nm` bottom `PS` (`92.6%` purity), `Sx = +0.81` (`250 μm/s`), `18.3×` `[100]`-core POM extinction |
 | 2 | `TIPS-Pentacene + PS-192k / Toluene` | `2` | **`0.7530`** | `0.0` | `677.6` | `45 °C` flat blade (`U = 320 μm/s`): `S2x = +0.850`, `84.8%` bottom `PS` |
 | 3 | `MAPbI₃ / 4:1 DMF:DMSO` | `4` | **`0.1377`** | **`6084.9`** | `694.2` | `100 °C` hot-cast (`2.29×` pinhole drop) + `40 μm` funnel: `1` grain, `|S4,dom| = 1.000` |
 | 4 | `MAPbI₃ / GBL (ITC)` | `4` | **`0.1377`** | **`4652.4`** | `247.0` | `115 °C` ITC (`2.68×` pinhole drop): `|S4,dom| = 0.844` |
 | 5 | `CsPbBr₃ / Pure DMSO` | `4` | **`0.1515`** | **`7052.7`** | `469.2` | `125 °C` hot-cast (`4.46×` pinhole drop) + `40 μm` funnel: `1` grain, `|S4,dom| = 1.000` |
 | 6 | `Zn(OAc)₂ + MEA / 2-ME` | `6` | **`0.1200`** | **`7115.5`** | `275.8` | `95 °C` de-chelation (`2.78×` pinhole drop) + `40 μm` funnel: `1` grain, `|S6,dom| = 1.000` |
+
+---
+
+## `C8-BTBT : PS-192k` Bilayer (`PS` Bottom / `C8-BTBT` Top) & Four-POM Benchmark Suite (`MD -> MOOSE v16 -> v17 -> v18`)
+
+### Bilayer Stratification — `PS` Bottom (`0–3.7 nm`, `92.6%`) / `(001)` `C8-BTBT` Top (`3.7–14.0 nm`)
+![C8-BTBT PS-Bottom C8-Top Stratification](c8_btbt_pom_ps_revalidation/figures/c8_fig1_ps_bottom_c8_top_stratification.png)
+
+### POM Main Figure 1 — `[100]` Orientation, `POM 0°/90°` Dark Extinction, `POM 45°/135°` Bright Ribbons & `1,000 μm/s` Mosaic Breakup
+![C8-BTBT POM Extinction and Underlayer](c8_btbt_pom_ps_revalidation/figures/c8_fig2_pom_extinction_and_underlayer.png)
+
+### POM Main Figure 2 — Four `(T, U)` Processing-Window Regimes Under `POM 45°/135°`
+![C8-BTBT Process Window POM Regimes](c8_btbt_pom_ps_revalidation/figures/c8_fig3_process_window_pom_regimes.png)
+
+### POM Main Figure 3 — `PS` Blend Scaling (`2D PS under C8`) & Blade-Gap (`g = 5, 50 μm`) / High-`PS` (`7 mg/mL`) POM
+![C8-BTBT PS Blend and Gap POM](c8_btbt_pom_ps_revalidation/figures/c8_fig4_ps_blend_and_gap_pom.png)
+
+### POM Main Figure 4 — `25`-Point `(T, U)` Phase Diagram, Effective `[100]` Order & Bottom-`PS` Dielectric Continuity
+![C8-BTBT TU Phase Map and PS Continuity](c8_btbt_pom_ps_revalidation/figures/c8_fig5_tu_phase_map_and_ps_continuity.png)
 
 ---
 
@@ -93,6 +112,11 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 │   ├── openmm_templater.py               # Pure-OpenMM C++/XML molecular system tiler
 │   └── audit_figure_collisions.py        # Rendered PDF vector/text collision auditor
 ├── stage0_topologies/ .. stage4_upscaling/               # Phase I: C8-BTBT : PS : CB (m = 2)
+├── c8_btbt_pom_ps_revalidation/                          # Zero-tuning v16->v17->v18 PS-bottom/C8-top & 4-POM suite
+│   ├── DERIVATION_AND_THEORY.md
+│   ├── run_c8_pom_ps_suite.py
+│   ├── plot_c8_pom_ps_figures.py
+│   └── MD_C8_BTBT_PS_Bilayer_and_POM_Revalidation.ipynb
 ├── perovskite_unification/                               # Phase II: MAPbI3 in DMF/DMSO/GBL (m = 4)
 │   ├── ORGANIC_INORGANIC_UNIFICATION_REPORT.md
 │   └── p0_topologies/ .. p4_perovskite_closure/
@@ -109,18 +133,19 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 
 ---
 
-## Reproducing All Three Phases
+## Reproducing All Suites
 
 ```bash
 conda env create -f environment.yml
 conda activate md-multiscale-coating
 
-# === Phase I: C8-BTBT : PS : Chlorobenzene (m = 2, Stages 0-4) ===
+# === Phase I: C8-BTBT : PS : Chlorobenzene (m = 2, Stages 0-4 & 126-run v16->v17->v18 POM/PS Suite) ===
 python stage0_topologies/build_topologies.py
 python stage1_bulk_transport/run_stage1_suite.py && python stage1_bulk_transport/plot_stage1_figures.py
 python stage2_interfacial_pmf/run_stage2_umbrella.py && python stage2_interfacial_pmf/plot_stage2_figures.py
 python stage3_cluster_shear/run_stage3_cluster_shear.py && python stage3_cluster_shear/plot_stage3_figures.py
 python stage4_upscaling/run_stage4_closure.py && python stage4_upscaling/plot_stage4_figures.py
+python c8_btbt_pom_ps_revalidation/run_c8_pom_ps_suite.py && python c8_btbt_pom_ps_revalidation/plot_c8_pom_ps_figures.py
 
 # === Phase II: MAPbI3 in DMF / DMSO / GBL (m = 4, Stages P0-P4) ===
 python perovskite_unification/p0_topologies/build_perovskite_topologies.py
