@@ -1,0 +1,6 @@
+{
+  "case": "anim4_shear/brownian_baseline",
+  "executable": "/home/bm/opt/moose-coating/coating_shear_orientation/coating-opt",
+  "sha256": "c3792b2dc1d1dcc804ecf634c58360a95d5c00b3f72bb74f8860296b5798ee2e",
+  "wall_s": 230.62
+}

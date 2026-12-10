@@ -1,0 +1,6 @@
+{
+  "case": "anim3_ternary_gap10_400x30",
+  "executable": "/home/bm/opt/moose-coating/coating_ternary_xy/coating-opt",
+  "sha256": "8734b806873bbfcc7d1ee1c6e63e2d9466ae19d6da756e1eea3cbb14447a4e3b",
+  "wall_s": 445.78
+}

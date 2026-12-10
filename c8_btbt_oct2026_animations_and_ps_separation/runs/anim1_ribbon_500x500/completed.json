@@ -1,0 +1,6 @@
+{
+  "case": "anim1_ribbon_500x500",
+  "executable": "/home/bm/opt/moose-coating/coating_fine_fast/coating-opt",
+  "sha256": "a41c3ec6147eefc92a3e133f954a81fbd2319e3c5134d7bdf7c17e8ff93f61a0",
+  "wall_s": 6042.84
+}

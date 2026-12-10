@@ -6,11 +6,11 @@
 
 ## Overview
 
-This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **17 publication-grade 4-panel figures**, **13 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `165` `MOOSE v16/v17/v18/v19` continuum runs):
+This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **22 publication-grade 4-panel figures**, **6 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **14 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `165` `MOOSE v16/v17/v18/v19` continuum runs):
 
-1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4` & `c8_btbt_pom_ps_revalidation/`)**:
+1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4` & `c8_btbt_oct2026_animations_and_ps_separation/`)**:
    - Explains vertical **`PS`-bottom / `(001)` `C8-BTBT`-top** bilayer self-stratification (`10.30 nm` top `(001)` `C8-BTBT` single crystal over `3.70 nm` bottom vitrified `PS-192k` with `92.6%` bottom `PS` purity; `2D PS under C8 = 3.43–3.47 nm` vs oligomeric `PS-5` surface-skinning inversion) and crossed-polarizer POM birefringence (`0°/90°` dark extinction with `18.3×` `[100]`-core extinction contrast vs `45°/135°` bright ribbons across the 25-point `(T, U)` window, `PS` blend series `0.25–7.0 mg/mL`, and blade gaps `g = 5–50 μm`).
-   - Detailed reports: [`MULTISCALE_CLOSURE_REPORT.md`](MULTISCALE_CLOSURE_REPORT.md) and [`c8_btbt_pom_ps_revalidation/DERIVATION_AND_THEORY.md`](c8_btbt_pom_ps_revalidation/DERIVATION_AND_THEORY.md).
+   - Detailed reports: [`MULTISCALE_CLOSURE_REPORT.md`](MULTISCALE_CLOSURE_REPORT.md) and [`c8_btbt_oct2026_animations_and_ps_separation/MODEL_AND_DERIVATION.md`](c8_btbt_oct2026_animations_and_ps_separation/MODEL_AND_DERIVATION.md).
 2. **Phase II — Hybrid Halide Perovskite (`MAPbI₃` in `DMF`, `DMSO`, `4:1 DMF:DMSO`, and `GBL` ITC, `m = 4`, `Stages P0–P4`)**:
    - Explains competitive `Pb²⁺···O=S(DMSO)` inner-sphere adduct trapping ($\Delta G_{\mathrm{desolv}}^\ddagger$: `DMSO 16.9 > DMF 15.7 > GBL 12.9 kJ/mol`; 3-site octahedral $E_{\mathrm{adduct}}/R = 6084.9\,\mathrm{K}$), why near-isotropic `[Pb(solv/I)₆]` octahedra ($r_p = 1.15, \beta_{\mathrm{Jeffery}} = 0.138$) resist flat-blade shear ($\Delta S_{2x} = -0.010$), and how hot-casting (`100–115 °C`, `2.3–2.7×` pinhole drop) + a `40 μm` lyophilic necking funnel select **1 single-crystal domain (`nucleated_grains == 1, |S4,dom| == 1.000`)**.
    - Detailed report: [`perovskite_unification/ORGANIC_INORGANIC_UNIFICATION_REPORT.md`](perovskite_unification/ORGANIC_INORGANIC_UNIFICATION_REPORT.md).
@@ -35,22 +35,40 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 
 ---
 
-## `C8-BTBT : PS-192k` Bilayer (`PS` Bottom / `C8-BTBT` Top) & Four-POM Benchmark Suite (`MD -> MOOSE v16 -> v17 -> v18`)
+## Native `MOOSE` (`2026-10` Architecture) Crystal-Growth Animations & Zero-Tuning MD `PS`-Bottom / `C8-BTBT`-Top Phase Separation (`c8_btbt_oct2026_animations_and_ps_separation/`)
 
-### Bilayer Stratification — `PS` Bottom (`0–3.7 nm`, `92.6%`) / `(001)` `C8-BTBT` Top (`3.7–14.0 nm`)
-![C8-BTBT PS-Bottom C8-Top Stratification](c8_btbt_pom_ps_revalidation/figures/c8_fig1_ps_bottom_c8_top_stratification.png)
+### Part A — Crystal-Growth Animations (`2026-10` Native `CoatingFV` + Zero-Tuning MD Transport & 3D Jeffery Shear)
 
-### POM Main Figure 1 — `[100]` Orientation, `POM 0°/90°` Dark Extinction, `POM 45°/135°` Bright Ribbons & `1,000 μm/s` Mosaic Breakup
-![C8-BTBT POM Extinction and Underlayer](c8_btbt_pom_ps_revalidation/figures/c8_fig2_pom_extinction_and_underlayer.png)
+1. **`500 × 500 μm` Competitive Ribbon Orientation Evolution (`U = 300 μm/s, 40 °C`, `92.9%` Space-Filling Single-Crystal Ribbons, [`MP4`](c8_btbt_oct2026_animations_and_ps_separation/animations/anim1_wide_ribbon_orientation.mp4))**:
+   ![Wide-Domain Competitive Ribbon POM Animation](c8_btbt_oct2026_animations_and_ps_separation/animations/anim1_wide_ribbon_orientation.gif)
+2. **Controlled Single-Seed `(001)` Growth — `C8-BTBT` Uptake (`40.1% → 78.5%`) & `PS-192k` Expulsion Halo (`9.0% → 2.6%`, `3.09×` Area, MD $D_{\mathrm{PS}}/D_{\mathrm{C8}} = 0.03219$, [`MP4`](c8_btbt_oct2026_animations_and_ps_separation/animations/anim2_single_seed_ps_expulsion.mp4))**:
+   ![Single Seed PS Expulsion Animation](c8_btbt_oct2026_animations_and_ps_separation/animations/anim2_single_seed_ps_expulsion.gif)
+3. **1-Layer Depth-Averaged Ternary Trial (`400 × 30 μm`, `10 μm` Gap, AFM `14.0 nm` Loading — Lateral `PS` Arrest Control, [`MP4`](c8_btbt_oct2026_animations_and_ps_separation/animations/anim3_one_layer_ternary_gap10.mp4))**:
+   ![One-Layer Ternary Gap10 Animation](c8_btbt_oct2026_animations_and_ps_separation/animations/anim3_one_layer_ternary_gap10.gif)
+4. **3D Noisy-Jeffery Precursor Shear-Orientation Trial (`100 × 30 μm`, Brownian $S_x = +0.0006$ vs MD $r_p = 2.2907, D_r = 61.6\ \mathrm{s}^{-1} \implies S_x = +0.1130$ vs $D_r = 1.0\ \mathrm{s}^{-1} \implies S_x = +0.2891$, [`MP4`](c8_btbt_oct2026_animations_and_ps_separation/animations/anim4_jeffery_shear_30x100.mp4))**:
+   ![3D Jeffery Shear Orientation Animation](c8_btbt_oct2026_animations_and_ps_separation/animations/anim4_jeffery_shear_30x100.gif)
 
-### POM Main Figure 2 — Four `(T, U)` Processing-Window Regimes Under `POM 45°/135°`
-![C8-BTBT Process Window POM Regimes](c8_btbt_pom_ps_revalidation/figures/c8_fig3_process_window_pom_regimes.png)
+### Part B — `PS`-Bottom / `C8-BTBT`-Top Phase-Separation Animations & Main Figures (`2026-10` `TernaryZ` & `CoatingTwoLayer`)
 
-### POM Main Figure 3 — `PS` Blend Scaling (`2D PS under C8`) & Blade-Gap (`g = 5, 50 μm`) / High-`PS` (`7 mg/mL`) POM
-![C8-BTBT PS Blend and Gap POM](c8_btbt_pom_ps_revalidation/figures/c8_fig4_ps_blend_and_gap_pom.png)
+5. **1D Moving-Boundary Thickness (`Z`) `TernaryZ` Evolution (`H₀ = 1,198.8 nm → 40.1 nm`, MD $w_{\mathrm{sym}} = +1.9715\ k_BT$ Driving `PS-192k` to Bottom `SiO₂` `Z = 0` & `C8-BTBT` to Top Air Surface, [`MP4`](c8_btbt_oct2026_animations_and_ps_separation/animations/anim5_ternary_z_ps_bottom_c8_top.mp4))**:
+   ![1D Moving-Z TernaryZ PS-Bottom C8-Top Animation](c8_btbt_oct2026_animations_and_ps_separation/animations/anim5_ternary_z_ps_bottom_c8_top.gif)
+6. **2D Two-Layer `XY` + Capillary Flow `PS`-Bottom (`3.40 nm`, `100.0%` Partitioned to `SiO₂`) / `C8-BTBT`-Top (`10.57 nm` Space-Filling Single-Crystal Ribbons) Growth ([`MP4`](c8_btbt_oct2026_animations_and_ps_separation/animations/anim6_two_layer_ps_bottom_c8_top_ribbons.mp4))**:
+   ![2D Two-Layer PS-Bottom C8-Top Ribbon Animation](c8_btbt_oct2026_animations_and_ps_separation/animations/anim6_two_layer_ps_bottom_c8_top_ribbons.gif)
 
-### POM Main Figure 4 — `25`-Point `(T, U)` Phase Diagram, Effective `[100]` Order & Bottom-`PS` Dielectric Continuity
-![C8-BTBT TU Phase Map and PS Continuity](c8_btbt_pom_ps_revalidation/figures/c8_fig5_tu_phase_map_and_ps_continuity.png)
+### Main Figure 1 — Four `2026-10` Crystal-Growth Animation Models Coupled with Zero-Tuning MD Inputs
+![Oct2026 Figure 1 Crystal Growth Animations Atlas](c8_btbt_oct2026_animations_and_ps_separation/figures/oct_fig1_crystal_growth_animations_atlas.png)
+
+### Main Figure 2 — 1D Moving-Domain Thickness (`Z`) Phase Separation (`PS` Bottom / `C8-BTBT` Top vs Neutral & Oligomer Controls)
+![Oct2026 Figure 2 TernaryZ PS-Bottom C8-Top Separation](c8_btbt_oct2026_animations_and_ps_separation/figures/oct_fig2_ternary_z_ps_bottom_c8_top_separation.png)
+
+### Main Figure 3 — 1-Layer Lateral `PS` Arrest (`0.0%`) vs 2-Layer `PS`-Bottom (`3.40 nm`) / `C8-BTBT`-Top Space-Filling Ribbons (`86.7%`)
+![Oct2026 Figure 3 Two-Layer Ladder POM and Bottom PS](c8_btbt_oct2026_animations_and_ps_separation/figures/oct_fig3_two_layer_ladder_pom_and_bottom_ps.png)
+
+### Main Figure 4 — Four-Panel Crossed-Polarizer POM (`0°/90°` vs `45°/135°` Extinction Inversion) & Top-`C8` / Bottom-`PS` Bilayer
+![Oct2026 Figure 4 Crossed-Polarizer Four-Panel POM](c8_btbt_oct2026_animations_and_ps_separation/figures/oct_fig4_crossed_polarizer_four_panel_pom.png)
+
+### Main Figure 5 — Drying-Gate Front Lag, Van der Drift Competitive Grain Elimination & High-Speed / High-`PS` Regimes
+![Oct2026 Figure 5 Speed Front Lag and Competitive Selection](c8_btbt_oct2026_animations_and_ps_separation/figures/oct_fig5_speed_front_lag_and_competitive_selection.png)
 
 ---
 
@@ -112,11 +130,16 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 │   ├── openmm_templater.py               # Pure-OpenMM C++/XML molecular system tiler
 │   └── audit_figure_collisions.py        # Rendered PDF vector/text collision auditor
 ├── stage0_topologies/ .. stage4_upscaling/               # Phase I: C8-BTBT : PS : CB (m = 2)
-├── c8_btbt_pom_ps_revalidation/                          # Zero-tuning v16->v17->v18 PS-bottom/C8-top & 4-POM suite
-│   ├── DERIVATION_AND_THEORY.md
-│   ├── run_c8_pom_ps_suite.py
-│   ├── plot_c8_pom_ps_figures.py
-│   └── MD_C8_BTBT_PS_Bilayer_and_POM_Revalidation.ipynb
+├── c8_btbt_oct2026_animations_and_ps_separation/         # Native MOOSE (2026-10) 6 animations & PS-bottom/C8-top POM suite
+│   ├── MODEL_AND_DERIVATION.md
+│   ├── QA_NOTES.md
+│   ├── run_oct2026_suite.py
+│   ├── render_oct2026_animations.py
+│   ├── plot_oct2026_figures.py
+│   ├── animations/                       # 6 decoded .gif + .mp4 crystal-growth & PS-separation animations
+│   ├── figures/                          # oct_fig1..5 (.svg, .pdf, 600-dpi .png)
+│   └── MD_C8_BTBT_Oct2026_Animations_and_PS_Separation.ipynb
+├── c8_btbt_pom_ps_revalidation/                          # Analytical v16->v17->v18 PS-bottom/C8-top & 4-POM parameter sweep
 ├── perovskite_unification/                               # Phase II: MAPbI3 in DMF/DMSO/GBL (m = 4)
 │   ├── ORGANIC_INORGANIC_UNIFICATION_REPORT.md
 │   └── p0_topologies/ .. p4_perovskite_closure/
@@ -145,7 +168,7 @@ python stage1_bulk_transport/run_stage1_suite.py && python stage1_bulk_transport
 python stage2_interfacial_pmf/run_stage2_umbrella.py && python stage2_interfacial_pmf/plot_stage2_figures.py
 python stage3_cluster_shear/run_stage3_cluster_shear.py && python stage3_cluster_shear/plot_stage3_figures.py
 python stage4_upscaling/run_stage4_closure.py && python stage4_upscaling/plot_stage4_figures.py
-python c8_btbt_pom_ps_revalidation/run_c8_pom_ps_suite.py && python c8_btbt_pom_ps_revalidation/plot_c8_pom_ps_figures.py
+python c8_btbt_oct2026_animations_and_ps_separation/run_oct2026_suite.py && python c8_btbt_oct2026_animations_and_ps_separation/render_oct2026_animations.py && python c8_btbt_oct2026_animations_and_ps_separation/plot_oct2026_figures.py
 
 # === Phase II: MAPbI3 in DMF / DMSO / GBL (m = 4, Stages P0-P4) ===
 python perovskite_unification/p0_topologies/build_perovskite_topologies.py

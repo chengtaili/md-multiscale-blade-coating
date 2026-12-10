@@ -1,0 +1,6 @@
+{
+  "case": "anim2_single_seed_ps_expulsion",
+  "executable": "/home/bm/opt/moose-coating/coating_single_nucleus_release/coating-opt",
+  "sha256": "f069d0212a2210a8fb419aebf071e9a9d449943a7fd3eea04bdba036e07a488b",
+  "wall_s": 302.93
+}

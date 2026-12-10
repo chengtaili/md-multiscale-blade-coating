@@ -1,0 +1,46 @@
+{
+  "lx": 500,
+  "ly": 500,
+  "nx": 500,
+  "ny": 500,
+  "end": 2.8,
+  "speed": 300.0,
+  "phi": 0.008821335729885468,
+  "evap": 0.008,
+  "events": "",
+  "outputs": 85,
+  "dt": 0.001,
+  "minimum_height_fraction": 0.0005294030451263156,
+  "crystal_generators": [
+    0.7692676742984068,
+    -1.0227483167658926,
+    2.6614646514031866,
+    0.0,
+    0.7692676742984068,
+    1.0227483167658926,
+    0.0,
+    0.704503366468215
+  ],
+  "nucleation": {
+    "film_temperature_K": 313.15,
+    "nucleation_reference_K": 313.15,
+    "saturation_phi_ref": 0.07057068583908374,
+    "dissolution_enthalpy_J_mol": 0.0,
+    "crystal_solution_gamma_J_m2": 0.008,
+    "molecular_volume_m3": 6.808031181222123e-28,
+    "nucleation_contact_angle_deg": 45.0,
+    "nucleation_prefactor_um2_s": 1.0,
+    "attachment_activation_J_mol": 15000.0,
+    "nucleation_activity_chi": 0.0,
+    "numerical_nucleus_radius_um": 2.0,
+    "nucleation_random_seed": 20261020
+  },
+  "model_parameters": {
+    "growth_rate_multiplier": 4.0,
+    "solute_diffusion_multiplier": 1.0,
+    "match_growth_liquidus": true,
+    "track_grain_lineage": true,
+    "fv_threads": 8
+  },
+  "border": 32.4
+}

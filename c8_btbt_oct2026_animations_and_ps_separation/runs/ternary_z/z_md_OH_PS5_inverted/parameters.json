@@ -1,0 +1,11 @@
+{
+  "nz": 96,
+  "end_s": 2.2,
+  "dt_out": 0.025,
+  "m_c8": 2.0,
+  "m_ps": 1.13871,
+  "surface_preference": -0.552,
+  "h0_um": 1.19879,
+  "N_PS": 4.892,
+  "solvent_remaining_target": 0.022
+}

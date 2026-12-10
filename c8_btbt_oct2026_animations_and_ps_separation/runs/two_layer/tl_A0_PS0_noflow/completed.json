@@ -1,0 +1,6 @@
+{
+  "case": "two_layer/tl_A0_PS0_noflow",
+  "executable": "/home/bm/opt/moose-coating/coating_ternary_xy_v4/coating-opt",
+  "sha256": "5cf7830b7d11226d185abe04667659b3c25188abd760e773120924d42d264877",
+  "wall_s": 1560.71
+}

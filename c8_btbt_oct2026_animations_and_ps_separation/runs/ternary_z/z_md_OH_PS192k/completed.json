@@ -1,0 +1,6 @@
+{
+  "case": "ternary_z/z_md_OH_PS192k",
+  "executable": "/home/bm/opt/moose-coating/coating_ternary_z_mumps_retry_20261123/coating-opt",
+  "sha256": "d9d2ebeaf8e5b1f2068291f9b8b115753e40e66b4d53a068ee6d951463e95fbb",
+  "wall_s": 1277.34
+}
