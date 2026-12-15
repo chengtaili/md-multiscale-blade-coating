@@ -113,16 +113,25 @@
     },
     "anim4_jeffery_shear_30x100": {
       "brownian_baseline": {
-        "coverage": 0.8018,
-        "nematic_Sx": 0.0006
+        "nx": 250,
+        "ny": 75,
+        "dx_um": 0.4,
+        "coverage": 0.8313,
+        "nematic_Sx": -0.3369
       },
       "md_flow_Dr61p6": {
-        "coverage": 0.8094,
-        "nematic_Sx": 0.113
+        "nx": 250,
+        "ny": 75,
+        "dx_um": 0.4,
+        "coverage": 0.7853,
+        "nematic_Sx": -0.1908
       },
       "md_flow_Dr1p0": {
-        "coverage": 0.802,
-        "nematic_Sx": 0.2891
+        "nx": 250,
+        "ny": 75,
+        "dx_um": 0.4,
+        "coverage": 0.7775,
+        "nematic_Sx": 0.226
       }
     },
     "partB1_ternary_z_moving_domain": {

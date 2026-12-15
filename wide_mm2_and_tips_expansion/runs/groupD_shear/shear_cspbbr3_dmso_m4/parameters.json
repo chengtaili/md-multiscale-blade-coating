@@ -1,0 +1,11 @@
+{
+  "group": "D_five_family_shear",
+  "lx": 120.0,
+  "ly": 40.0,
+  "aspect_ratio": "3:1",
+  "nx": 300,
+  "ny": 100,
+  "dx_um": 0.4,
+  "rp_MD": 1.1649,
+  "Dr_MD_s": 4.8438
+}

@@ -1,0 +1,11 @@
+{
+  "group": "C3_tips_200x300",
+  "lx": 200.0,
+  "ly": 300.0,
+  "aspect_ratio": "2:3",
+  "fv_nx": 280,
+  "fv_ny": 420,
+  "dx_um": 0.7143,
+  "two_layer": true,
+  "speed_um_s": 180.0
+}

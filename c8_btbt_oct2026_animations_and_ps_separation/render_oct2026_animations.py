@@ -3,9 +3,10 @@
 Post-processor and Dynamic Animation Exporter (.gif & .mp4) for the 16 Native MOOSE
 2026-10 Crystal-Growth Animation & Zero-Tuning MD PS-Bottom / C8-BTBT-Top Runs.
 
-Reads native Exodus (`result.e`) and CSV (`result.csv`) outputs without modifying
-or synthesizing any phase-field trajectory, exports 6 decoded MP4 + GIF animations,
-saves compact `.npz` figure snapshots in `profiles/`, and writes `oct2026_summary.json`.
+Upgraded with true physical `Lx : Ly` proportions (`aspect="equal"`) on every 2D spatial panel
+and continuous diffuse-interface Stokes birefringence tensor / sub-cell scalar reconstruction
+(`common/pom_stokes_renderer.py`), eliminating pixel-staircase ("锯齿状") grain-boundary edges
+while reading native Exodus (`result.e`) and CSV (`result.csv`) outputs directly.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,11 +28,18 @@ from matplotlib.colors import LogNorm
 from PIL import Image
 from scipy.io import netcdf_file
 
-import shutil
-
 sys.dont_write_bytecode = True
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "common"))
 sys.path.insert(0, "/home/bm/opt/moose-coating/demos/long_grain_demo_20261013/exportdeps")
+
+from pom_stokes_renderer import (
+    pom_8channel_smooth,
+    pom_continuous_smooth,
+    smooth_scalar_field,
+)
+
 try:
     import imageio_ffmpeg
     FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
@@ -38,7 +47,6 @@ except Exception:
     FFMPEG_EXE = shutil.which("ffmpeg") or "ffmpeg"
 
 
-HERE = Path(__file__).resolve().parent
 RUNS_DIR = HERE / "runs"
 ANIM_DIR = HERE / "animations"
 PROF_DIR = HERE / "profiles"
@@ -47,9 +55,9 @@ PROF_DIR = HERE / "profiles"
 class Exo2DReader:
     def __init__(self, exo_path: Path):
         self.fh = netcdf_file(str(exo_path), "r", mmap=False)
-        conn = self.fh.variables["connect1"][:].copy() - 1
-        x = self.fh.variables["coordx"][:].copy()
-        y = self.fh.variables["coordy"][:].copy()
+        conn = np.array(self.fh.variables["connect1"][:].tolist(), dtype=np.int32) - 1
+        x = np.array(self.fh.variables["coordx"][:].tolist(), dtype=np.float64)
+        y = np.array(self.fh.variables["coordy"][:].tolist(), dtype=np.float64)
         cx = x[conn].mean(axis=1)
         cy = y[conn].mean(axis=1)
         self.perm = np.lexsort((cx, cy))
@@ -57,7 +65,8 @@ class Exo2DReader:
         self.y = np.unique(cy)
         self.lx = float(self.x[-1] + self.x[0])
         self.ly = float(self.y[-1] + self.y[0])
-        self.names = [bytes(q).decode("utf-8", errors="ignore").strip("\x00 ").strip() for q in self.fh.variables["name_elem_var"][:].copy()]
+        raw_names = self.fh.variables["name_elem_var"][:].tolist()
+        self.names = [(b"".join(q) if isinstance(q, list) else bytes(q)).decode("utf-8", errors="ignore").strip("\x00 ").strip() for q in raw_names]
         self.time = np.array(self.fh.variables["time_whole"][:].tolist(), dtype=np.float64)
 
     def field(self, name: str, k: int) -> np.ndarray:
@@ -71,11 +80,16 @@ class Exo2DReader:
 
 def read_z_exo(exo_path: Path) -> Dict[str, np.ndarray]:
     with netcdf_file(str(exo_path), "r", mmap=False) as f:
-        conn = f.variables["connect1"][:].copy() - 1
-        ord_i = np.argsort(f.variables["coordx"][:].copy()[conn].mean(axis=1))
-        names = [bytes(q).decode("utf-8", errors="ignore").strip("\x00 ").strip() for q in f.variables["name_elem_var"][:].copy()]
-        out = {nm: f.variables[f"vals_elem_var{k+1}eb1"][:].copy()[:, ord_i] for k, nm in enumerate(names)}
-        out["time"] = f.variables["time_whole"][:].copy()
+        conn = np.array(f.variables["connect1"][:].tolist(), dtype=np.int32) - 1
+        cx = np.array(f.variables["coordx"][:].tolist(), dtype=np.float64)[conn].mean(axis=1)
+        ord_i = np.argsort(cx)
+        raw_names = f.variables["name_elem_var"][:].tolist()
+        names = [(b"".join(q) if isinstance(q, list) else bytes(q)).decode("utf-8", errors="ignore").strip("\x00 ").strip() for q in raw_names]
+        out = {
+            nm: np.array(f.variables[f"vals_elem_var{k+1}eb1"][:].tolist(), dtype=np.float64)[:, ord_i]
+            for k, nm in enumerate(names)
+        }
+        out["time"] = np.array(f.variables["time_whole"][:].tolist(), dtype=np.float64)
         return out
 
 
@@ -146,27 +160,38 @@ def export_anim1_wide_ribbon() -> Tuple[dict, dict]:
     rdr = Exo2DReader(cdir / "result.e")
     rows = list(csv.DictReader(open(cdir / "result.csv", encoding="utf-8")))
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.6), dpi=130, layout="constrained")
-    im0 = axes[0].imshow(pom_8channel(rdr.field("channel", 0), 0.0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="gray", vmin=0, vmax=1, interpolation="nearest")
-    im45 = axes[1].imshow(pom_8channel(rdr.field("channel", 0), 45.0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="gray", vmin=0, vmax=1, interpolation="nearest")
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.9), dpi=130, layout="constrained")
+    ch0 = rdr.field("channel", 0)
+    ord0 = rdr.field("order", 0)
+    im0 = axes[0].imshow(
+        pom_8channel_smooth(ch0, ord0, 0.0, n_channels=8, upsample=2),
+        origin="lower", extent=[0, rdr.lx, 0, rdr.ly], aspect="equal",
+        cmap="gray", vmin=0, vmax=1, interpolation="bilinear",
+    )
+    im45 = axes[1].imshow(
+        pom_8channel_smooth(ch0, ord0, 45.0, n_channels=8, upsample=2),
+        origin="lower", extent=[0, rdr.lx, 0, rdr.ly], aspect="equal",
+        cmap="gray", vmin=0, vmax=1, interpolation="bilinear",
+    )
     ln0 = axes[0].axvline(32.4, color="#E13038", lw=1.6)
     ln45 = axes[1].axvline(32.4, color="#E13038", lw=1.6)
-    axes[0].set(title="Crossed-polarizer POM 0°/90° (P ∥ x, A ∥ y)", xlabel="Coating x (μm)", ylabel="Transverse y (μm)")
-    axes[1].set(title="Diagonal POM 45°/135° (P ∥ 45°, A ∥ 135°)", xlabel="Coating x (μm)", ylabel="Transverse y (μm)")
+    axes[0].set(title="Crossed-polarizer POM 0°/90° (P ∥ x, A ∥ y, 1:1)", xlabel="Coating x (μm)", ylabel="Transverse y (μm)")
+    axes[1].set(title="Diagonal POM 45°/135° (P ∥ 45°, A ∥ 135°, 1:1)", xlabel="Coating x (μm)", ylabel="Transverse y (μm)")
     sup = fig.suptitle("", fontsize=10, fontweight="bold")
 
     frames = []
     idxs = [0] * 4 + list(range(len(rdr.time))) + [len(rdr.time) - 1] * 6
     for k in idxs:
         ch = rdr.field("channel", k)
-        im0.set_data(pom_8channel(ch, 0.0))
-        im45.set_data(pom_8channel(ch, 45.0))
+        od = rdr.field("order", k)
+        im0.set_data(pom_8channel_smooth(ch, od, 0.0, n_channels=8, upsample=2))
+        im45.set_data(pom_8channel_smooth(ch, od, 45.0, n_channels=8, upsample=2))
         bx = 32.4 + 300.0 * float(rdr.time[k])
         for ln in (ln0, ln45):
             ln.set_xdata([min(rdr.lx, bx)] * 2)
             ln.set_visible(bx <= rdr.lx)
         cov = float((ch > 0.5).mean() * 100.0)
-        sup.set_text(f"Native MOOSE 500 × 500 μm Competitive Ribbon Growth | t = {rdr.time[k]:.2f} s | Ordered = {cov:.1f}%")
+        sup.set_text(f"Native MOOSE 500 × 500 μm (1:1) Competitive Ribbon Growth | t = {rdr.time[k]:.2f} s | Ordered = {cov:.1f}%")
         frames.append(fig_to_rgb(fig))
     plt.close(fig)
 
@@ -184,6 +209,8 @@ def export_anim1_wide_ribbon() -> Tuple[dict, dict]:
         channel=ch_f.astype(np.int16),
         pom_0deg=pom_8channel(ch_f, 0.0).astype(np.float32),
         pom_45deg=pom_8channel(ch_f, 45.0).astype(np.float32),
+        pom_0deg_smooth=pom_8channel_smooth(ch_f, ord_f, 0.0, n_channels=8, upsample=3),
+        pom_45deg_smooth=pom_8channel_smooth(ch_f, ord_f, 45.0, n_channels=8, upsample=3),
         order=ord_f.astype(np.float32),
         phi=phi_f.astype(np.float32),
         height_nm=h_nm_f.astype(np.float32),
@@ -209,11 +236,12 @@ def export_anim2_single_seed() -> Tuple[dict, dict]:
     rows = list(csv.DictReader(open(cdir / "result.csv", encoding="utf-8")))
     ps_max = max(0.24, max(float(rdr.field("PS", k).max()) for k in range(len(rdr.time))))
 
-    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.6), dpi=130, layout="constrained")
-    specs = [("order", "Crystal order η", "Blues", 1.0), ("phi", "C8-BTBT volume fraction", "viridis", 1.0), ("PS", "PS-192k volume fraction", "magma", ps_max)]
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.7), dpi=130, layout="constrained")
+    specs = [("order", "Crystal order η (1:1)", "Blues", 1.0), ("phi", "C8-BTBT volume fraction (1:1)", "viridis", 1.0), ("PS", "PS-192k volume fraction (1:1)", "magma", ps_max)]
     ims = []
     for ax, (key, ttl, cm, vm) in zip(axes, specs):
-        im = ax.imshow(rdr.field(key, 0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap=cm, vmin=0, vmax=vm)
+        f0 = smooth_scalar_field(rdr.field(key, 0), upsample=3, sigma_cells=0.35, periodic_y=False)
+        im = ax.imshow(f0, origin="lower", extent=[0, rdr.lx, 0, rdr.ly], aspect="equal", cmap=cm, vmin=0, vmax=vm, interpolation="bilinear")
         ax.set(title=ttl, xlabel="x (μm)", ylabel="y (μm)")
         fig.colorbar(im, ax=ax, shrink=0.82)
         ims.append((im, key))
@@ -224,8 +252,8 @@ def export_anim2_single_seed() -> Tuple[dict, dict]:
         t_v = float(rdr.time[k])
         stage = "Seed preparation (η held)" if t_v <= 0.4001 else f"Free growth (+{t_v - 0.4:.2f} s after release)"
         for im, key in ims:
-            im.set_data(rdr.field(key, k))
-        sup.set_text(f"Native MOOSE Single Seed (MD D_PS/D_C8 = 0.0322) | t = {t_v:.3f} s | {stage}")
+            im.set_data(smooth_scalar_field(rdr.field(key, k), upsample=3, sigma_cells=0.35, periodic_y=False))
+        sup.set_text(f"Native MOOSE 64 × 64 μm Single Seed (MD D_PS/D_C8 = 0.0322) | t = {t_v:.3f} s | {stage}")
         frames.append(fig_to_rgb(fig))
     plt.close(fig)
 
@@ -273,15 +301,16 @@ def export_anim3_ternary_gap10() -> Tuple[dict, dict]:
     rows = list(csv.DictReader(open(cdir / "result.csv", encoding="utf-8")))
 
     fig, axes = plt.subplots(4, 1, figsize=(9.6, 4.8), dpi=130, layout="constrained")
-    h0_nm = rdr.field("height_um", 0) * 1000.0
-    im_eta = axes[0].imshow(rdr.field("order", 0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="Blues", vmin=0, vmax=1, aspect="equal")
-    im_c8 = axes[1].imshow(rdr.field("phi", 0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="viridis", vmin=0, vmax=1, aspect="equal")
-    im_ps = axes[2].imshow(rdr.field("PS", 0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="magma", vmin=0, vmax=0.45, aspect="equal")
-    im_h = axes[3].imshow(h0_nm, origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="inferno", norm=LogNorm(10.0, 1400.0), aspect="equal")
-    ttls = ["Crystal order η (1-layer ternary: lateral PS arrest)", "Total C8-BTBT volume fraction", "Depth-averaged PS volume fraction (no Z split)", "Film thickness (nm)"]
+    h0_nm = smooth_scalar_field(rdr.field("height_um", 0) * 1000.0, upsample=2, vmin=1.0)
+    im_eta = axes[0].imshow(smooth_scalar_field(rdr.field("order", 0), upsample=2), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="Blues", vmin=0, vmax=1, aspect="equal", interpolation="bilinear")
+    im_c8 = axes[1].imshow(smooth_scalar_field(rdr.field("phi", 0), upsample=2), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="viridis", vmin=0, vmax=1, aspect="equal", interpolation="bilinear")
+    im_ps = axes[2].imshow(smooth_scalar_field(rdr.field("PS", 0), upsample=2), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="magma", vmin=0, vmax=0.45, aspect="equal", interpolation="bilinear")
+    im_h = axes[3].imshow(h0_nm, origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="inferno", norm=LogNorm(10.0, 1400.0), aspect="equal", interpolation="bilinear")
+    ttls = ["Crystal order η (400 × 30 μm, 40:3 1-layer ternary: lateral PS arrest)", "Total C8-BTBT volume fraction", "Depth-averaged PS volume fraction (no Z split)", "Film thickness (nm)"]
     lns = []
     for ax, im, ttl in zip(axes, [im_eta, im_c8, im_ps, im_h], ttls):
-        ax.set_ylabel("y (μm)"); ax.set_title(ttl, fontsize=9.0)
+        ax.set_ylabel("y (μm)")
+        ax.set_title(ttl, fontsize=9.0)
         lns.append(ax.axvline(32.4, color="#E13038", lw=1.4))
         fig.colorbar(im, ax=ax, fraction=0.015, pad=0.01)
     axes[-1].set_xlabel("Coating direction x (μm)")
@@ -289,15 +318,15 @@ def export_anim3_ternary_gap10() -> Tuple[dict, dict]:
 
     frames = []
     for k in range(len(rdr.time)):
-        im_eta.set_data(rdr.field("order", k))
-        im_c8.set_data(rdr.field("phi", k))
-        im_ps.set_data(rdr.field("PS", k))
-        im_h.set_data(rdr.field("height_um", k) * 1000.0)
+        im_eta.set_data(smooth_scalar_field(rdr.field("order", k), upsample=2))
+        im_c8.set_data(smooth_scalar_field(rdr.field("phi", k), upsample=2))
+        im_ps.set_data(smooth_scalar_field(rdr.field("PS", k), upsample=2))
+        im_h.set_data(smooth_scalar_field(rdr.field("height_um", k) * 1000.0, upsample=2, vmin=1.0))
         bx = float(rdr.field("border_um", k)[0, 0])
         for ln in lns:
             ln.set_xdata([min(rdr.lx, bx)] * 2)
             ln.set_visible(bx <= rdr.lx)
-        sup.set_text(f"Native MOOSE 1-Layer Ternary Trial (10 μm gap, no Z split) | t = {rdr.time[k]:.2f} s | Gate x = {bx:.0f} μm")
+        sup.set_text(f"Native MOOSE 400 × 30 μm (40:3) 1-Layer Ternary Trial (10 μm gap, no Z split) | t = {rdr.time[k]:.2f} s | Gate x = {bx:.0f} μm")
         frames.append(fig_to_rgb(fig))
     plt.close(fig)
 
@@ -332,12 +361,12 @@ def export_anim4_jeffery_shear() -> Tuple[dict, dict]:
     n_f = min(len(r.time) for _, _, r in readers)
     lx, ly = readers[0][2].lx, readers[0][2].ly
 
-    fig, axes = plt.subplots(3, 1, figsize=(7.6, 5.6), dpi=130, layout="constrained")
+    fig, axes = plt.subplots(3, 1, figsize=(7.6, 6.2), dpi=130, layout="constrained")
     ims = []
     for ax, (tag, lbl, rdr) in zip(axes, readers):
-        p0 = pom_continuous(rdr.field("channel", 0), rdr.field("orientation_deg", 0), 0.0)
-        im = ax.imshow(p0, origin="lower", extent=[0, lx, 0, ly], cmap="gray", vmin=0, vmax=1, aspect="equal", interpolation="nearest")
-        ax.set(title=lbl, ylabel="y (μm)")
+        p0 = pom_continuous_smooth(rdr.field("channel", 0), rdr.field("orientation_deg", 0), rdr.field("order", 0), 0.0, upsample=3)
+        im = ax.imshow(p0, origin="lower", extent=[0, lx, 0, ly], cmap="gray", vmin=0, vmax=1, aspect="equal", interpolation="bilinear")
+        ax.set(title=f"{lbl} (100 × 30 μm, 10:3, Δx = 0.40 μm)", ylabel="y (μm)")
         ims.append((im, rdr))
     axes[-1].set_xlabel("Coating direction x (μm)")
     sup = fig.suptitle("", fontsize=9.5, fontweight="bold")
@@ -345,24 +374,34 @@ def export_anim4_jeffery_shear() -> Tuple[dict, dict]:
     frames = []
     for k in range(n_f):
         for im, rdr in ims:
-            im.set_data(pom_continuous(rdr.field("channel", k), rdr.field("orientation_deg", k), 0.0))
-        sup.set_text(f"Native MOOSE 3D Jeffery Precursor Shear-Orientation Trial | t = {readers[0][2].time[k]:.2f} s")
+            im.set_data(pom_continuous_smooth(rdr.field("channel", k), rdr.field("orientation_deg", k), rdr.field("order", k), 0.0, upsample=3))
+        sup.set_text(f"Native MOOSE 100 × 30 μm (10:3, Δx = 0.40 μm) 3D Jeffery Shear-Orientation Trial | t = {readers[0][2].time[k]:.2f} s")
         frames.append(fig_to_rgb(fig))
     plt.close(fig)
 
-    snap_dict = {"lx": lx, "ly": ly}
+    snap_dict = {"lx": lx, "ly": ly, "dx_um": round(lx / len(readers[0][2].x), 4)}
     stats = {}
     for tag, _, rdr in readers:
         kf = len(rdr.time) - 1
         ch = rdr.field("channel", kf)
         ori = rdr.field("orientation_deg", kf)
+        od = rdr.field("order", kf)
         pom0 = pom_continuous(ch, ori, 0.0)
+        pom0_s = pom_continuous_smooth(ch, ori, od, 0.0, upsample=3)
         snap_dict[f"{tag}_pom0"] = pom0.astype(np.float32)
+        snap_dict[f"{tag}_pom0_smooth"] = pom0_s
         snap_dict[f"{tag}_ori"] = ori.astype(np.float32)
         snap_dict[f"{tag}_ch"] = ch.astype(np.int16)
+        snap_dict[f"{tag}_order"] = od.astype(np.float32)
         ord_m = ch > 0.5
         sx = float(np.cos(np.deg2rad(2.0 * ori[ord_m])).mean()) if np.any(ord_m) else 0.0
-        stats[tag] = {"coverage": round(float(ord_m.mean()), 4), "nematic_Sx": round(sx, 4)}
+        stats[tag] = {
+            "nx": int(len(rdr.x)),
+            "ny": int(len(rdr.y)),
+            "dx_um": round(lx / len(rdr.x), 4),
+            "coverage": round(float(ord_m.mean()), 4),
+            "nematic_Sx": round(sx, 4),
+        }
         rdr.close()
     np.savez_compressed(PROF_DIR / "anim4_jeffery_shear_final.npz", **snap_dict)
     vinfo = save_mp4_and_gif(frames, ANIM_DIR / "anim4_jeffery_shear_30x100", fps=10)
@@ -446,7 +485,6 @@ def compute_front_and_elimination(rdr: Exo2DReader, speed_um_s: float, border0_u
         gates.append(border0_um + speed_um_s * float(t_v))
         fronts.append(med_tip_um)
 
-    # Surviving unique grain runs per mm of transverse width along x
     ch_f = np.rint(rdr.field("channel", len(rdr.time) - 1)).astype(int)
     ori_f = rdr.field("orientation_deg", len(rdr.time) - 1) if "orientation_deg" in rdr.names else ch_f.astype(float) * 22.5
     x_probes = [15.0, 30.0, 50.0, 80.0, 120.0, 180.0, 250.0]
@@ -455,7 +493,6 @@ def compute_front_and_elimination(rdr: Exo2DReader, speed_um_s: float, border0_u
         ix = min(len(rdr.x) - 1, max(0, int(round(xp / (rdr.lx / len(rdr.x))))))
         col_ch = ch_f[:, ix]
         col_or = np.rint(ori_f[:, ix] * 10.0).astype(int)
-        # Count contiguous distinct crystal grain runs across y
         n_runs = 0
         prev = -999999
         for c_v, o_v in zip(col_ch, col_or):
@@ -492,12 +529,15 @@ def export_anim6_and_two_layer_suite() -> Tuple[dict, dict]:
 
         ch = rdr.field("channel", kf)
         ori = rdr.field("orientation_deg", kf)
+        od = rdr.field("order", kf)
         h_um = rdr.field("height_um", kf)
         phi_c8 = rdr.field("phi", kf)
         phi_ps = rdr.field("PS", kf)
 
         pom0 = pom_continuous(ch, ori, 0.0)
         pom45 = pom_continuous(ch, ori, 45.0)
+        pom0_s = pom_continuous_smooth(ch, ori, od, 0.0, upsample=4)
+        pom45_s = pom_continuous_smooth(ch, ori, od, 45.0, upsample=4)
         tot_ps_nm = phi_ps * h_um * 1000.0
         tot_c8_nm = phi_c8 * h_um * 1000.0
 
@@ -522,11 +562,14 @@ def export_anim6_and_two_layer_suite() -> Tuple[dict, dict]:
 
         npz_bundle[f"{tc}_pom0"] = pom0.astype(np.float32)
         npz_bundle[f"{tc}_pom45"] = pom45.astype(np.float32)
+        npz_bundle[f"{tc}_pom0_smooth"] = pom0_s
+        npz_bundle[f"{tc}_pom45_smooth"] = pom45_s
         npz_bundle[f"{tc}_tot_ps_nm"] = tot_ps_nm.astype(np.float32)
         npz_bundle[f"{tc}_bot_ps_nm"] = bot_ps_nm.astype(np.float32)
         npz_bundle[f"{tc}_top_c8_nm"] = top_c8_nm.astype(np.float32)
         npz_bundle[f"{tc}_ori_deg"] = ori.astype(np.float32)
         npz_bundle[f"{tc}_channel"] = ch.astype(np.int16)
+        npz_bundle[f"{tc}_order"] = od.astype(np.float32)
         npz_bundle["lx"] = rdr.lx
         npz_bundle["ly"] = rdr.ly
 
@@ -549,15 +592,26 @@ def export_anim6_and_two_layer_suite() -> Tuple[dict, dict]:
             "front_and_elimination": fp,
         }
 
-        # Render Anim 6 from the flagship MD two-layer run `tl_B2_PS3_MD_twolayer`
         if tc == "tl_B2_PS3_MD_twolayer":
-            fig, axes = plt.subplots(3, 1, figsize=(6.8, 7.1), dpi=130, layout="constrained")
-            im_p0 = axes[0].imshow(pom_continuous(rdr.field("channel", 0), rdr.field("orientation_deg", 0), 0.0), origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="gray", vmin=0, vmax=1, aspect="equal", interpolation="nearest")
-            im_c8 = axes[1].imshow(rdr.field("top_C8", 0) * np.maximum(rdr.field("height_um", 0) - rdr.field("bottom_thickness_um", 0), 0.0) * 1000.0, origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="viridis", vmin=0, vmax=16.0, aspect="equal")
-            im_ps = axes[2].imshow(rdr.field("bottom_PS", 0) * rdr.field("bottom_thickness_um", 0) * 1000.0, origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="Purples", vmin=0, vmax=8.0, aspect="equal")
-            axes[0].set_ylabel("y (μm)"); axes[0].set_title("POM 0°/90° (P ∥ x, A ∥ y) — Top (001) C8-BTBT ribbons", fontsize=9.0)
-            axes[1].set_ylabel("y (μm)"); axes[1].set_title("Top air-side C8-BTBT thickness (nm) [C8-BTBT on TOP]", fontsize=9.0)
-            axes[2].set(xlabel="Coating direction x (μm)", ylabel="y (μm)"); axes[2].set_title("Bottom SiO₂-side PS thickness (nm) ≈ C8-washed [PS on BOTTOM]", fontsize=9.0)
+            fig, axes = plt.subplots(3, 1, figsize=(6.8, 7.6), dpi=130, layout="constrained")
+            im_p0 = axes[0].imshow(
+                pom_continuous_smooth(rdr.field("channel", 0), rdr.field("orientation_deg", 0), rdr.field("order", 0), 0.0, upsample=3),
+                origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="gray", vmin=0, vmax=1, aspect="equal", interpolation="bilinear",
+            )
+            im_c8 = axes[1].imshow(
+                smooth_scalar_field(rdr.field("top_C8", 0) * np.maximum(rdr.field("height_um", 0) - rdr.field("bottom_thickness_um", 0), 0.0) * 1000.0, upsample=3),
+                origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="viridis", vmin=0, vmax=16.0, aspect="equal", interpolation="bilinear",
+            )
+            im_ps = axes[2].imshow(
+                smooth_scalar_field(rdr.field("bottom_PS", 0) * rdr.field("bottom_thickness_um", 0) * 1000.0, upsample=3),
+                origin="lower", extent=[0, rdr.lx, 0, rdr.ly], cmap="Purples", vmin=0, vmax=8.0, aspect="equal", interpolation="bilinear",
+            )
+            axes[0].set_ylabel("y (μm)")
+            axes[0].set_title("POM 0°/90° (280 × 120 μm, 7:3) — Top (001) C8-BTBT ribbons", fontsize=9.0)
+            axes[1].set_ylabel("y (μm)")
+            axes[1].set_title("Top air-side C8-BTBT thickness (nm) [C8-BTBT on TOP]", fontsize=9.0)
+            axes[2].set(xlabel="Coating direction x (μm)", ylabel="y (μm)")
+            axes[2].set_title("Bottom SiO₂-side PS thickness (nm) ≈ C8-washed [PS on BOTTOM]", fontsize=9.0)
             for ax, im in zip(axes, [im_p0, im_c8, im_ps]):
                 fig.colorbar(im, ax=ax, shrink=0.86, pad=0.015)
             lns = [ax.axvline(28.0, color="#E13038", lw=1.4) for ax in axes]
@@ -568,16 +622,17 @@ def export_anim6_and_two_layer_suite() -> Tuple[dict, dict]:
             for k in idxs:
                 chk = rdr.field("channel", k)
                 ork = rdr.field("orientation_deg", k)
+                odk = rdr.field("order", k)
                 hk = rdr.field("height_um", k)
                 bhk = rdr.field("bottom_thickness_um", k)
-                im_p0.set_data(pom_continuous(chk, ork, 0.0))
-                im_c8.set_data(rdr.field("top_C8", k) * np.maximum(hk - bhk, 0.0) * 1000.0)
-                im_ps.set_data(rdr.field("bottom_PS", k) * bhk * 1000.0)
+                im_p0.set_data(pom_continuous_smooth(chk, ork, odk, 0.0, upsample=3))
+                im_c8.set_data(smooth_scalar_field(rdr.field("top_C8", k) * np.maximum(hk - bhk, 0.0) * 1000.0, upsample=3))
+                im_ps.set_data(smooth_scalar_field(rdr.field("bottom_PS", k) * bhk * 1000.0, upsample=3))
                 bx = 28.0 + 300.0 * float(rdr.time[k])
                 for ln in lns:
                     ln.set_xdata([min(rdr.lx, bx)] * 2)
                     ln.set_visible(bx <= rdr.lx)
-                sup.set_text(f"Native MOOSE Two-Layer MD PS-Bottom / C8-Top Growth | t = {rdr.time[k]:.2f} s | Ordered = {(chk>0.5).mean()*100:.1f}%")
+                sup.set_text(f"Native MOOSE 280 × 120 μm (7:3) Two-Layer MD PS-Bottom / C8-Top Growth | t = {rdr.time[k]:.2f} s | Ordered = {(chk>0.5).mean()*100:.1f}%")
                 frames.append(fig_to_rgb(fig))
             plt.close(fig)
             vinfo6 = save_mp4_and_gif(frames, ANIM_DIR / "anim6_two_layer_ps_bottom_c8_top_ribbons", fps=10)
@@ -593,17 +648,17 @@ def main() -> None:
     PROF_DIR.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((HERE / "oct2026_run_manifest.json").read_text(encoding="utf-8"))
 
-    print("Exporting Animation 1 (Wide-domain 500x500 um competitive ribbon POM)...", flush=True)
+    print("Exporting Animation 1 (Wide-domain 500x500 um 1:1 smooth POM)...", flush=True)
     v1, s1 = export_anim1_wide_ribbon()
-    print("Exporting Animation 2 (Single-seed C8 uptake & PS expulsion)...", flush=True)
+    print("Exporting Animation 2 (Single-seed 64x64 um 1:1 C8 uptake & PS expulsion)...", flush=True)
     v2, s2 = export_anim2_single_seed()
-    print("Exporting Animation 3 (1-layer ternary gap=10 um arrest control)...", flush=True)
+    print("Exporting Animation 3 (1-layer ternary 400x30 um 40:3 gap=10 um arrest control)...", flush=True)
     v3, s3 = export_anim3_ternary_gap10()
-    print("Exporting Animation 4 (3D Jeffery precursor shear orientation)...", flush=True)
+    print("Exporting Animation 4 (Fine dx=0.40 um 100x30 um 10:3 3D Jeffery shear orientation)...", flush=True)
     v4, s4 = export_anim4_jeffery_shear()
     print("Exporting Animation 5 (1D Moving-Z TernaryZ PS-bottom / C8-top)...", flush=True)
     v5, s5 = export_anim5_ternary_z()
-    print("Exporting Animation 6 & Two-Layer XY PS-bottom / C8-top suite...", flush=True)
+    print("Exporting Animation 6 & Two-Layer XY 280x120 um 7:3 PS-bottom / C8-top suite...", flush=True)
     v6, s6 = export_anim6_and_two_layer_suite()
 
     z_oh = s5["z_md_OH_PS192k"]

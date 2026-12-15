@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **22 publication-grade 4-panel figures**, **6 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **14 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `165` `MOOSE v16/v17/v18/v19` continuum runs):
+This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **27 publication-grade multi-panel figures (true `aspect='equal'` physical proportions & diffuse-interface Stokes anti-aliasing)**, **13 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **15 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `191` native `MOOSE` continuum runs up to `4.0 mm²`):
 
 1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4` & `c8_btbt_oct2026_animations_and_ps_separation/`)**:
    - Explains vertical **`PS`-bottom / `(001)` `C8-BTBT`-top** bilayer self-stratification (`10.30 nm` top `(001)` `C8-BTBT` single crystal over `3.70 nm` bottom vitrified `PS-192k` with `92.6%` bottom `PS` purity; `2D PS under C8 = 3.43–3.47 nm` vs oligomeric `PS-5` surface-skinning inversion) and crossed-polarizer POM birefringence (`0°/90°` dark extinction with `18.3×` `[100]`-core extinction contrast vs `45°/135°` bright ribbons across the 25-point `(T, U)` window, `PS` blend series `0.25–7.0 mg/mL`, and blade gaps `g = 5–50 μm`).
@@ -72,6 +72,43 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 
 ---
 
+## Millimeter-Scale (`1–4 mm²`), True-Aspect (`2:3` `200 × 300 μm`) Fine-Grid Multi-Seed / Window & `TIPS-Pentacene : PS` / Five-Family Expansion (`wide_mm2_and_tips_expansion/`)
+
+All 2D `(x, y)` simulation figures and dynamic animations enforce **exact physical `Lx : Ly` proportions (`aspect="equal"`, `1 μm` in `x` == `1 μm` in `y`)** and **variation-diminishing sub-cell diffuse-interface Stokes birefringence tensor reconstruction (`common/pom_stokes_renderer.py`)** on refined native finite-volume meshes (`Δx = 0.40–0.714 μm`), completely eliminating discrete staircase grain-boundary artifacts:
+
+### Dynamic Expansion Animations (`anim_w1`–`anim_w7`, Decoded `.gif` & `.mp4`)
+1. **`1.0 mm²` (`1,000 × 1,000 μm`, Exact `1:1`) `C8-BTBT : PS-192k / CB` Two-Layer Millimeter Ribbon Growth (`99.94%` Coated Coverage, `3.425 nm` Bottom `PS`, [`MP4`](wide_mm2_and_tips_expansion/animations/anim_w1_c8_twolayer_1mm2.mp4))**:
+   ![1 mm2 C8-BTBT Two-Layer Animation](wide_mm2_and_tips_expansion/animations/anim_w1_c8_twolayer_1mm2.gif)
+2. **`4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`) `C8-BTBT : PS-192k / CB` Ultra-Wide Two-Layer Growth (`99.99%` Coated Coverage, `S2 = 0.747`, [`MP4`](wide_mm2_and_tips_expansion/animations/anim_w2_c8_twolayer_4mm2.mp4))**:
+   ![4 mm2 C8-BTBT Two-Layer Animation](wide_mm2_and_tips_expansion/animations/anim_w2_c8_twolayer_4mm2.gif)
+3. **Fine-Grid (`280 × 420`, `Δx = 0.714 μm`) `200 × 300 μm` (Exact `2:3` Portrait) `C8-BTBT : PS` Two-Layer + Capillary Flow + 3D Jeffery Growth (`91.6 ± 1.5%`, `n = 3` Seeds, [`MP4`](wide_mm2_and_tips_expansion/animations/anim_w3_c8_fine_200x300_2to3.mp4))**:
+   ![200x300 2:3 Fine-Grid C8-BTBT Animation](wide_mm2_and_tips_expansion/animations/anim_w3_c8_fine_200x300_2to3.gif)
+4. **1D Moving-`Z` `TernaryZ` `TIPS-Pentacene : PS-192k / Toluene` (`45 °C`, MD $w_{\mathrm{sym}} = +1.705\ k_BT$ Driving `PS-192k` to Bottom `SiO₂` $z/H = 0.097$ & `TIPS` to Top Air Surface $z/H = 0.792$, [`MP4`](wide_mm2_and_tips_expansion/animations/anim_w4_tips_ternary_z_ps_bottom_tips_top.mp4))**:
+   ![TIPS-Pentacene TernaryZ PS-Bottom TIPS-Top Animation](wide_mm2_and_tips_expansion/animations/anim_w4_tips_ternary_z_ps_bottom_tips_top.gif)
+5. **Fine-Grid (`128 × 128`, `Δx = 0.50 μm`, `64 × 64 μm` `1:1`) Single-Seed `TIPS-Pentacene` Brickwork Growth & `PS-192k` Expulsion Halo in Toluene ([`MP4`](wide_mm2_and_tips_expansion/animations/anim_w5_tips_single_seed_ps_expulsion.mp4))**:
+   ![TIPS-Pentacene Single Seed PS Expulsion Animation](wide_mm2_and_tips_expansion/animations/anim_w5_tips_single_seed_ps_expulsion.gif)
+6. **Fine-Grid (`280 × 420`, `Δx = 0.714 μm`) `200 × 300 μm` (Exact `2:3` Portrait) `TIPS-Pentacene : PS-192k / Toluene` Two-Layer Brickwork Ribbon Growth (`320 μm/s`, `87.4%` vs `0.0%` 1-Layer Arrest, [`MP4`](wide_mm2_and_tips_expansion/animations/anim_w6_tips_twolayer_200x300_2to3.mp4))**:
+   ![TIPS-Pentacene 200x300 2:3 Two-Layer Animation](wide_mm2_and_tips_expansion/animations/anim_w6_tips_twolayer_200x300_2to3.gif)
+7. **Five-Family Cross-Symmetry (`m = 2, 4, 6`) Fine-Grid (`300 × 100`, `Δx = 0.40 μm`, `120 × 40 μm` Exact `3:1`) 3D Jeffery Shear-Orientation Comparison ([`MP4`](wide_mm2_and_tips_expansion/animations/anim_w7_five_family_jeffery_shear_3to1.mp4))**:
+   ![Five-Family 3:1 Jeffery Shear Animation](wide_mm2_and_tips_expansion/animations/anim_w7_five_family_jeffery_shear_3to1.gif)
+
+### Expansion Figure 1 — Millimeter-Scale (`1.0 mm²`, `2.0 mm²` `1:2`, and `4.0 mm²` `1:1`) `C8-BTBT : PS` Two-Layer POM & Bottom `PS` Atlas
+![Wide Figure 1 Millimeter Atlas](wide_mm2_and_tips_expansion/figures/wide_fig1_c8_millimeter_1_to_4_mm2_atlas.png)
+
+### Expansion Figure 2 — Exact `2:3` (`200 × 300 μm`, `Δx = 0.71 μm`) Anti-Aliased Four-Panel Crossed-Polarizer POM & Top-`C8` / Bottom-`PS` Bilayer
+![Wide Figure 2 Fine 200x300 2:3 Four-Panel POM](wide_mm2_and_tips_expansion/figures/wide_fig2_c8_fine_200x300_2to3_four_panel_pom.png)
+
+### Expansion Figure 3 — Multi-Seed (`n = 3`) Reproducibility & `(U, T, c_PS)` Process Window on Exact `2:3` (`200 × 300 μm`) Fine Grids
+![Wide Figure 3 Multi-Seed and Process Window](wide_mm2_and_tips_expansion/figures/wide_fig3_c8_multiseed_and_process_window.png)
+
+### Expansion Figure 4 — Zero-Tuning Generalization of `2026-10` `Two-Layer` & `TernaryZ` Architecture to `TIPS-Pentacene : PS-192k / Toluene` (`2:3` & `1.0 mm²`)
+![Wide Figure 4 TIPS-Pentacene PS Toluene Generalization](wide_mm2_and_tips_expansion/figures/wide_fig4_tips_pentacene_ps_toluene_twolayer_and_z.png)
+
+### Expansion Figure 5 — Five-Family Cross-Symmetry (`m = 2, 4, 6`) Fine-Grid (`3:1`, `Δx = 0.40 μm`) 3D Jeffery Shear & `1:1` `TIPS` Single-Seed Expulsion
+![Wide Figure 5 Five-Family Shear and TIPS Seed](wide_mm2_and_tips_expansion/figures/wide_fig5_five_family_cross_symmetry_shear_and_seed.png)
+
+---
+
 ## Phase III Visual Highlights — Cross-Symmetry Six-Family Expansion (`m = 2, 4, 6`)
 
 ### Stage E1 — Aromatic, Alkoxyethanol & Hot-DMSO Transport and Exact `LJPME` Meniscus Tension
@@ -130,6 +167,16 @@ Companion continuum solver repository: [`chengtaili/single-crystal-blade-coating
 │   ├── openmm_templater.py               # Pure-OpenMM C++/XML molecular system tiler
 │   └── audit_figure_collisions.py        # Rendered PDF vector/text collision auditor
 ├── stage0_topologies/ .. stage4_upscaling/               # Phase I: C8-BTBT : PS : CB (m = 2)
+├── common/pom_stokes_renderer.py                         # Continuous diffuse-interface Stokes POM & true-aspect renderer
+├── wide_mm2_and_tips_expansion/                          # 26-run 1-4 mm2, 2:3 fine-grid multi-seed/window & TIPS/5-family suite
+│   ├── MODEL_AND_EXPANSION_THEORY.md
+│   ├── QA_NOTES.md
+│   ├── run_wide_and_expansion_suite.py
+│   ├── render_wide_and_expansion_animations.py
+│   ├── plot_wide_and_expansion_figures.py
+│   ├── animations/                       # 7 decoded .gif + .mp4 true-aspect expansion animations
+│   ├── figures/                          # wide_fig1..5 (.svg, .pdf, 600-dpi .png)
+│   └── MD_Wide_MM2_and_TIPS_Expansion.ipynb
 ├── c8_btbt_oct2026_animations_and_ps_separation/         # Native MOOSE (2026-10) 6 animations & PS-bottom/C8-top POM suite
 │   ├── MODEL_AND_DERIVATION.md
 │   ├── QA_NOTES.md
@@ -169,6 +216,7 @@ python stage2_interfacial_pmf/run_stage2_umbrella.py && python stage2_interfacia
 python stage3_cluster_shear/run_stage3_cluster_shear.py && python stage3_cluster_shear/plot_stage3_figures.py
 python stage4_upscaling/run_stage4_closure.py && python stage4_upscaling/plot_stage4_figures.py
 python c8_btbt_oct2026_animations_and_ps_separation/run_oct2026_suite.py && python c8_btbt_oct2026_animations_and_ps_separation/render_oct2026_animations.py && python c8_btbt_oct2026_animations_and_ps_separation/plot_oct2026_figures.py
+python wide_mm2_and_tips_expansion/run_wide_and_expansion_suite.py && python wide_mm2_and_tips_expansion/render_wide_and_expansion_animations.py && python wide_mm2_and_tips_expansion/plot_wide_and_expansion_figures.py
 
 # === Phase II: MAPbI3 in DMF / DMSO / GBL (m = 4, Stages P0-P4) ===
 python perovskite_unification/p0_topologies/build_perovskite_topologies.py

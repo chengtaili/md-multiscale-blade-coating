@@ -1,0 +1,6 @@
+{
+  "case": "groupA_mm2/c8_mm2_2x2mm",
+  "executable": "/home/bm/opt/moose-coating/coating_ternary_xy_v8/coating-opt",
+  "sha256": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+  "wall_s": 11000.83
+}

@@ -1,0 +1,11 @@
+{
+  "group": "A_mm2_wide",
+  "lx": 1000.0,
+  "ly": 2000.0,
+  "area_mm2": 2.0,
+  "fv_nx": 400,
+  "fv_ny": 800,
+  "dx_um": 2.5,
+  "mesh_nx": 400,
+  "mesh_ny": 800
+}

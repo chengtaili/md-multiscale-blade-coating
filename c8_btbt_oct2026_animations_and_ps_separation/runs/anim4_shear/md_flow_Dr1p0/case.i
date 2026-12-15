@@ -3,10 +3,10 @@
 [Mesh]
   type = GeneratedMesh
   dim = 2
-  nx = 124
-  ny = 38
-  xmax = 100
-  ymax = 30
+  nx = 250
+  ny = 75
+  xmax = 100.0
+  ymax = 30.0
 []
 [Problem]
   solve = false
@@ -14,12 +14,12 @@
 [UserObjects]
   [coating]
     type = CoatingFV
-    nx = 124
-    ny = 38
-    length_um = 100
-    transverse_um = 30
+    nx = 250
+    ny = 75
+    length_um = 100.0
+    transverse_um = 30.0
     channels = 64
-    internal_dt_tilde = 0.00075
+    internal_dt_tilde = 0.00035
     end_s = 1.8333333333333333
     phi0 = 0.008821335729885468
     evaporation = 0.008
@@ -36,13 +36,13 @@
     solute_diffusion_multiplier = 1.0
     match_growth_liquidus = true
     track_grain_lineage = true
-    fv_threads = 4
+    fv_threads = 8
     continuous_grain_orientations = true
     birth_orientation_kappa = 0.0
     thinfilm_flow = true
     liquid_viscosity_Pa_s = 0.000631
     liquid_surface_tension_N_m = 0.02953
-    flow_step_s = 0.001
+    flow_step_s = 0.004
     flow_cfl = 0.4
     viscosity_concentration_alpha = 5.0
     ordered_permeability_power = 4.0

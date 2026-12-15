@@ -1,0 +1,8 @@
+{
+  "group": "C2_tips_single_seed",
+  "lx": 64.0,
+  "ly": 64.0,
+  "nx": 128,
+  "ny": 128,
+  "dx_um": 0.5
+}

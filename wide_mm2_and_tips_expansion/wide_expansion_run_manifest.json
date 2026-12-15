@@ -1,0 +1,138 @@
+{
+  "suite": "Native MOOSE Millimeter-Scale (1-4 mm2), Fine-Grid True-Aspect (200x300 um 2:3), Multi-Seed/Window C8-BTBT:PS & TIPS-Pentacene:PS / Five-Family Suite",
+  "sealed_moose_pre_audit": {
+    "binary_sha256": {
+      "twolayer_v8": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+      "twolayer_v4": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+      "ternary_z": "d9d2ebeaf8e5b1f2068291f9b8b115753e40e66b4d53a068ee6d951463e95fbb",
+      "single_release": "f069d0212a2210a8fb419aebf071e9a9d449943a7fd3eea04bdba036e07a488b",
+      "shear_ori": "c3792b2dc1d1dcc804ecf634c58360a95d5c00b3f72bb74f8860296b5798ee2e"
+    },
+    "moose_github_head": "5625782",
+    "moose_repo_git_clean": true
+  },
+  "sealed_moose_post_audit": {
+    "binary_sha256": {
+      "twolayer_v8": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+      "twolayer_v4": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+      "ternary_z": "d9d2ebeaf8e5b1f2068291f9b8b115753e40e66b4d53a068ee6d951463e95fbb",
+      "single_release": "f069d0212a2210a8fb419aebf071e9a9d449943a7fd3eea04bdba036e07a488b",
+      "shear_ori": "c3792b2dc1d1dcc804ecf634c58360a95d5c00b3f72bb74f8860296b5798ee2e"
+    },
+    "moose_github_head": "5625782",
+    "moose_repo_git_clean": true
+  },
+  "zero_tuning_md_parameters": {
+    "C8_BTBT_CB": {
+      "ink": "C8-BTBT + PS-192k / Chlorobenzene",
+      "T_ref_K": 313.15,
+      "D_solute_um2_s": 614.73,
+      "D_PS192k_um2_s": 19.79,
+      "D_ratio_PS_over_solute": 0.032193,
+      "eta_Pa_s": 0.000631,
+      "gamma_N_m": 0.02953,
+      "w_top_kT": 2.21,
+      "w_sub_OH_kT": 1.733,
+      "W_P_twolayer_kT": 3.943,
+      "w_sym_TernaryZ_kT": 1.9715,
+      "rp_MD": 2.2907,
+      "Dr_MD_s": 61.6,
+      "phi_solute_0": 0.008821335729885468,
+      "phi_PS_0": 0.002857142857142857,
+      "N_solute_FH": 4.028608421635109,
+      "N_PS_FH": 1796.7785211048624,
+      "evap_coeff": 0.008
+    },
+    "TIPS_Pentacene_TOL": {
+      "ink": "TIPS-Pentacene + PS-192k / Toluene",
+      "T_ref_K": 318.15,
+      "D_solute_um2_s": 677.62,
+      "D_PS192k_um2_s": 28.37,
+      "D_PS5_um2_s": 839.24,
+      "D_ratio_PS_over_solute": 0.041867,
+      "D_ratio_PS5_over_solute": 1.238511,
+      "eta_Pa_s": 0.000442,
+      "gamma_N_m": 0.02726,
+      "w_top_kT": 0.917,
+      "w_sub_OH_kT": 2.493,
+      "W_P_twolayer_kT": 3.41,
+      "w_sym_TernaryZ_kT": 1.705,
+      "rp_MD": 2.6643,
+      "Dr_MD_s": 91.9,
+      "phi_solute_0": 0.009057971014492754,
+      "phi_PS_0": 0.002857142857142857,
+      "N_solute_FH": 5.296157,
+      "N_PS_FH": 1672.9835,
+      "evap_coeff": 0.011
+    },
+    "Inorganic_Oxide": {
+      "MAPbI3_DMF_DMSO_m4": {
+        "rp_MD": 1.1487,
+        "Dr_MD_s": 342.58,
+        "eta_Pa_s": 0.00061,
+        "gamma_N_m": 0.0358,
+        "generators": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "CsPbBr3_DMSO_m4": {
+        "rp_MD": 1.1649,
+        "Dr_MD_s": 310.0,
+        "eta_Pa_s": 0.00053,
+        "gamma_N_m": 0.032,
+        "generators": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "ZnO_SolGel_2ME_MEA_m6": {
+        "rp_MD": 1.1281,
+        "Dr_MD_s": 295.0,
+        "eta_Pa_s": 0.00074,
+        "gamma_N_m": 0.03161,
+        "generators": [
+          1.0,
+          0.0,
+          0.5,
+          0.8660254037844386,
+          -0.5,
+          0.8660254037844386
+        ]
+      }
+    }
+  },
+  "case_walltimes_s": {
+    "groupA_mm2/c8_mm2_2x2mm": 11000.83,
+    "groupB_c8_200x300/c8_200x300_U150_slow": 21866.24,
+    "groupB_c8_200x300/c8_200x300_U600_trans": 28272.81,
+    "groupB_c8_200x300/c8_200x300_U1000_fast": 27850.82,
+    "groupB_c8_200x300/c8_200x300_seed2": 31197.78,
+    "groupC_tips/tips_200x300_2layer_U180_slow": 39369.54,
+    "groupB_c8_200x300/c8_200x300_T25_cold": 35910.42,
+    "groupB_c8_200x300/c8_200x300_seed3": 32129.08,
+    "groupB_c8_200x300/c8_200x300_seed1": 30257.96,
+    "groupB_c8_200x300/c8_200x300_T55_hot": 34050.71,
+    "groupB_c8_200x300/c8_200x300_PS7_visc": 16909.49,
+    "groupC_tips/tips_200x300_2layer_U320_opt": 29777.32,
+    "groupC_tips/tips_200x300_1layer_arrest": 1978.89,
+    "groupC_tips/tips_200x300_2layer_U1000_fast": 20800.27,
+    "groupA_mm2/c8_mm2_1x1mm": 4186.06,
+    "groupC_tips/tips_mm2_1x1mm": 4166.95,
+    "groupA_mm2/c8_mm2_1x2mm": 4685.05,
+    "groupC_tips/tips_z_md_OH_PS192k": 466.72,
+    "groupC_tips/tips_z_neutral_control": 2.63,
+    "groupC_tips/tips_z_PS5_inverted": 1.26,
+    "groupC_tips/tips_single_seed_ps_expulsion": 2286.54,
+    "groupD_shear/shear_c8_cb_m2": 3806.65,
+    "groupD_shear/shear_zno_2me_mea_m6": 3827.47,
+    "groupD_shear/shear_tips_toluene_m2": 3885.12,
+    "groupD_shear/shear_cspbbr3_dmso_m4": 4082.88,
+    "groupD_shear/shear_mapbi3_dmfdmso_m4": 4160.43
+  },
+  "total_walltime_s": 4160.45
+}
