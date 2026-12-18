@@ -1,0 +1,11 @@
+{
+  "case": "V2_200x300_stage_osc/v2_200x300_U150_steady_banding",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "498bf63102ec55cccc68a4cfd2c0e5f48019c874c340a5a60f3e0c7141fa9312",
+  "wall_s": 10831.38,
+  "coverage": 0.28965,
+  "insertions": 300,
+  "mass_error": 6.6191496728152e-13,
+  "PS_mass_error": 3.8835601401388e-13,
+  "flow_rejected_steps": 4
+}

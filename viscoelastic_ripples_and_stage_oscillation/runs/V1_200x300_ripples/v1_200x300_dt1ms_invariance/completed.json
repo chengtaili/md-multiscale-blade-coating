@@ -1,0 +1,11 @@
+{
+  "case": "V1_200x300_ripples/v1_200x300_dt1ms_invariance",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "498bf63102ec55cccc68a4cfd2c0e5f48019c874c340a5a60f3e0c7141fa9312",
+  "wall_s": 8700.45,
+  "coverage": 0.8765,
+  "insertions": 140,
+  "mass_error": 6.5814020899779e-13,
+  "PS_mass_error": 3.894662370385e-13,
+  "flow_rejected_steps": 0
+}

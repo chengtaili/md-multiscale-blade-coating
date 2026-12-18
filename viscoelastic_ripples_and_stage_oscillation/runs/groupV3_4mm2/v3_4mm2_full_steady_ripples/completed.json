@@ -1,0 +1,11 @@
+{
+  "case": "groupV3_4mm2/v3_4mm2_full_steady_ripples",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "498bf63102ec55cccc68a4cfd2c0e5f48019c874c340a5a60f3e0c7141fa9312",
+  "wall_s": 15781.7,
+  "coverage": 0.9294,
+  "insertions": 96964,
+  "mass_error": 4.4879655547447e-12,
+  "PS_mass_error": 5.651257239947e-12,
+  "flow_rejected_steps": 2
+}
