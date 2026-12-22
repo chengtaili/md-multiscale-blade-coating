@@ -29,14 +29,14 @@
     border_um = 40
     viscoelastic_meniscus = true
     ve_relaxation_time_s = 0.035
-    ve_pinning_yield_um = 24
-    ve_normal_stress_Pa = 22
+    ve_pinning_yield_um = 15.5
+    ve_normal_stress_Pa = 15.5
     ve_carreau_time_s = 0.00045
     ve_carreau_exponent = 0.26
     stage_oscillation_amplitude_um = 0
     stage_oscillation_freq_Hz = 0
     explicit_stability_guard = true
-    explicit_stability_limit = 1.6
+    explicit_stability_limit = 1.2
     lambda_um = 3.24
     tau_s = 0.00607
     anisotropic = true
@@ -77,16 +77,17 @@
     shear_precursor_orientation = true
     liquid_viscosity_Pa_s = 0.0006310000000000001
     liquid_surface_tension_N_m = 0.02953
-    flow_step_s = 0.015
+    flow_step_s = 0.012
     precursor_aspect_ratio = 2.2907
     precursor_Dr_ref_s = 61.6
     precursor_height_fraction = 0.5
-    orientation_history_budget_MB = 3072
+    orientation_history_step_s = 0.025
+    orientation_history_budget_MB = 384
     two_layer_partition = true
     surface_PS_preference = 3.943
     surface_C8_preference = 0.0
     surface_range_um = 0.010
-    fv_threads = 4
+    fv_threads = 8
     execute_on = 'initial timestep_end'
   []
 []
@@ -319,6 +320,11 @@
   [csv]
     type = CSV
     execute_on = 'initial timestep_end'
+  []
+  [cp]
+    type = Checkpoint
+    num_files = 2
+    time_step_interval = 4
   []
   [exo]
     type = Exodus

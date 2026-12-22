@@ -2,7 +2,7 @@
 
 ## 1. Experimental Literature Grounding (Verified DOIs)
 
-Meniscus-guided solution shearing of small-molecule/polymer semiconductor blends (`C8-BTBT : PS`, `TIPS-Pentacene : PS`, and conjugated polymers) frequently exhibits quasi-periodic thickness and optical-retardance ripples oriented transverse to the coating axis (`x`). Key experimental studies establishing the mechanism and oscillatory mitigation include:
+Meniscus-guided solution shearing of small-molecule/polymer semiconductor blends (`C8-BTBT : PS`, `TIPS-Pentacene : PS`, and conjugated polymers) frequently exhibits quasi-periodic nanometric thickness ripples oriented transverse to the coating axis (`x`), whereas crossed-polarizer polarized optical microscopy (POM) primarily resolves uniform crystallographic domain birefringence across each single-crystal ribbon. Key experimental studies establishing the viscoelastic meniscus mechanism and oscillatory stage mitigation include:
 
 1. **Giri, G.; Verploegen, E.; Mannsfeld, S. C. B.; et al.; Bao, Z.** *Nature* **2011**, *480*, 504–508 (`DOI: 10.1038/nature10683`) — foundational Stanford Bao-group demonstration of meniscus-guided solution shearing for aligned organic semiconductor thin films.
 2. **Diao, Y.; Tee, B. C.-K.; Giri, G.; et al.; Mannsfeld, S. C. B.; Bao, Z.** *Nat. Mater.* **2013**, *12*, 665–671 (`DOI: 10.1038/nmat3650`) — hydrodynamic meniscus control of millimeter-scale single-crystal organic semiconductor ribbons during solution shearing.
@@ -11,7 +11,7 @@ Meniscus-guided solution shearing of small-molecule/polymer semiconductor blends
 
 ## 2. Continuous-Time Multiscale Governing Equations (`moose_viscoelastic_osc_app`)
 
-All new continuum extensions are compiled inside `/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app` while keeping `/home/bm/opt/moose-coating` strictly read-only:
+All continuum extensions are compiled inside the standalone native MOOSE C++ application `moose_viscoelastic_osc_app` while keeping the upstream reference binaries strictly read-only:
 
 1. **Oscillatory Stage Kinematics**:
    $$x_{\mathrm{stage}}(t) = x_{eb} + U_0 t + A_{\mathrm{osc}} \sin(2\pi f_{\mathrm{osc}} t), \qquad U_{\mathrm{osc}}(t) = 2\pi f_{\mathrm{osc}} A_{\mathrm{osc}} \cos(2\pi f_{\mathrm{osc}} t).$$
@@ -25,7 +25,7 @@ All new continuum extensions are compiled inside `/home/bm/opt/md-multiscale-coa
    Over polymer entanglement memory time $\tau_{\mathrm{mem}} = 15\ \mathrm{ms}$, the effective meniscus wedge shear rate ($H_{\mathrm{wedge}} \approx 0.35\ \mu\mathrm{m}$) obeys:
    $$\tau_{\mathrm{mem}} \frac{d \dot{\gamma}_{\mathrm{eff}}}{dt} = \frac{|U_0 + U_{\mathrm{osc}}(t)|}{H_{\mathrm{wedge}}} - \dot{\gamma}_{\mathrm{eff}}, \qquad \Theta_{\mathrm{CY}}(\dot{\gamma}_{\mathrm{eff}}) = \left[1 + (\tau_{\mathrm{CY}} \dot{\gamma}_{\mathrm{eff}})^2\right]^{-\frac{1 - n_{\mathrm{CY}}}{2}}.$$
 
-4. **Maxwell–Bingham Contact-Line Stretch, Yield-Stress Capillary Fluidization & Taylor–Aris Dispersion**:
-   - In the pinned viscoelastic gel state (`_ve_is_pinned = true`), contact-line elastic stretch $\xi_{\mathrm{VE}}(t)$ accumulates at $(0.88\,\Theta_{\mathrm{CY}}) U_0 + U_{\mathrm{osc}}(t) - \xi_{\mathrm{VE}}/\tau_{\mathrm{M}}$ while unyielded polymer network resistance gates thin-film capillary leveling mobility and generates normal-stress capillary suction $p_{\mathrm{VE}}(x, y, t)$ at $x_{\mathrm{men}}(t) = x_{\mathrm{dry,eq}}(t) - \xi_{\mathrm{VE}}(t)$.
-   - Once $|\xi_{\mathrm{VE}}(t)| \ge \Delta x_{\mathrm{yield},0}\,\Phi_{\mathrm{PS}}\,\Theta_{\mathrm{CY}}(\dot{\gamma}_{\mathrm{eff}})$, the meniscus network yields (`_ve_is_pinned = false`), fluidizing capillary leveling on $\tau_{\mathrm{slip}}$ before re-entangling when $|\xi_{\mathrm{VE}}| \le 0.30\ \mu\mathrm{m}$ and $|U_{\mathrm{osc}}| \le 2.2 U_0$.
-   - Under high-frequency stage oscillation ($f_{\mathrm{osc}} = 80\ \mathrm{Hz}$, $2 A_{\mathrm{osc}} \gtrsim \lambda_{\mathrm{ripple}}$), $\Theta_{\mathrm{CY}}$ drops from $0.95$ to $0.27$, keeping the contact line dynamically fluidized while oscillatory Couette shear enhances longitudinal solute replenishment by Taylor–Aris dispersion $D_{\mathrm{eff},x} = D_0 [1 + \min(3.5,\, \mathrm{Pe}_{\mathrm{osc},H}^2 / 120)]$.
+4. **Maxwell–Bingham Contact-Line Stretch & Yield-Stress Capillary Fluidization**:
+   - In the pinned viscoelastic skin state (`_ve_is_pinned = true`), contact-line elastic stretch $\xi_{\mathrm{VE}}(t)$ accumulates at $(0.88\,\Theta_{\mathrm{CY}}) U_0 + U_{\mathrm{osc}}(t) - \xi_{\mathrm{VE}}/\tau_{\mathrm{M}}$ while localized semidilute polymer resistance in the receding meniscus skin gates thin-film capillary leveling mobility and generates gentle normal-stress capillary curvature modulation $p_{\mathrm{VE}}(x, y, t)$ at $x_{\mathrm{men}}(t) = x_{\mathrm{dry,eq}}(t) - \xi_{\mathrm{VE}}(t)$ without perturbing evaporation or breaking crystal front continuity.
+   - Once $|\xi_{\mathrm{VE}}(t)| \ge \Delta x_{\mathrm{yield},0}\,\Phi_{\mathrm{PS}}\,\Theta_{\mathrm{CY}}(\dot{\gamma}_{\mathrm{eff}})$, the meniscus skin yields (`_ve_is_pinned = false`), relaxing capillary leveling on $\tau_{\mathrm{slip}}$ before re-pinning when $|\xi_{\mathrm{VE}}| \le 0.25\ \mu\mathrm{m}$ and $|U_{\mathrm{osc}}| \le 2.2 U_0$.
+   - Under high-frequency stage oscillation ($f_{\mathrm{osc}} = 80\ \mathrm{Hz}$, $2 A_{\mathrm{osc}} \gtrsim \lambda_{\mathrm{ripple}}$), $\Theta_{\mathrm{CY}}$ drops from $0.95$ to $\sim 0.16\text{–}0.27$ and periodic velocity reversals keep the contact line dynamically fluidized (`ve_mob_gate -> 1`), eliminating nanometric viscoelastic thickness ripples while preserving space-filling single-crystal ribbon morphology and 3D Jeffery shear alignment.

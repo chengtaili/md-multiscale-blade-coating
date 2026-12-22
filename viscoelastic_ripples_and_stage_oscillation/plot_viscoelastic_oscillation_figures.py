@@ -141,8 +141,10 @@ def render_fig1_mechanism_and_controls(summary: dict, prof_dir: Path, fig_dir: P
     ax_a.plot(t_w[m_w], xi_w[m_w], color=PAL["gold"], lw=1.1, ls="--", label="Weak oscillation (4 μm, 20 Hz)")
     ax_a.plot(t_o[m_o], xi_o[m_o], color=PAL["teal"], lw=1.35, label="Stage oscillation (14 μm, 80 Hz)")
     ax_a.set_xlim(0.16, 1.25)
-    ax_a.set_ylim(-0.45, max(11.2, float(xi_s.max()) * 1.36))
-    ax_a.set_yticks([0, 2, 4, 6, 8, 10])
+    ymax_xi = max(5.8, float(xi_s.max()) * 1.42)
+    ax_a.set_ylim(-0.30, ymax_xi)
+    step_xi = 1 if ymax_xi <= 6.8 else 2
+    ax_a.set_yticks(list(range(0, int(ymax_xi) + 1, step_xi)))
     ax_a.set_xlabel("Coating time t (s)")
     ax_a.set_ylabel("Meniscus stretch |ξ| (μm)")
     ax_a.set_title("Viscoelastic contact-line stretch & unpinning", pad=4.5)
@@ -157,14 +159,14 @@ def render_fig1_mechanism_and_controls(summary: dict, prof_dir: Path, fig_dir: P
     bp_ps0 = d2["v1_200x300_PS0_newtonian_c8_bandpass_nm"]
     bp_osc = d2["v2_200x300_osc_A14_f80_seed1_c8_bandpass_nm"]
 
-    off = 2.2
-    ax_b.plot(xm_ref, bp_dt2 + 2.0 * off, color=PAL["terra"], lw=1.25, label="Steady PS-192k (dt = 2 ms, +4.4)")
-    ax_b.plot(xm_ref, bp_dt1 + 1.0 * off, color=PAL["plum"], lw=1.15, ls="--", label="Halved step (dt = 1 ms, +2.2)")
+    off = 1.1
+    ax_b.plot(xm_ref, bp_dt2 + 2.0 * off, color=PAL["terra"], lw=1.25, label="Steady PS-192k (dt = 2 ms, +2.2)")
+    ax_b.plot(xm_ref, bp_dt1 + 1.0 * off, color=PAL["plum"], lw=1.15, ls="--", label="Halved step (dt = 1 ms, +1.1)")
     ax_b.plot(xm_f, bp_ps0, color=PAL["slate"], lw=1.15, label="Newtonian PS = 0 control (+0.0)")
-    ax_b.plot(xm_f, bp_osc - 1.0 * off, color=PAL["teal"], lw=1.30, label="Oscillating 14 μm / 80 Hz (-2.2)")
+    ax_b.plot(xm_f, bp_osc - 1.0 * off, color=PAL["teal"], lw=1.30, label="Oscillating 14 μm / 80 Hz (-1.1)")
     ax_b.set_xlim(35.0, 180.0)
-    ax_b.set_ylim(-3.8, 10.8)
-    ax_b.set_yticks([-2, 0, 2, 4, 6, 8, 10])
+    ax_b.set_ylim(-2.1, 4.9)
+    ax_b.set_yticks([-2, -1, 0, 1, 2, 3, 4])
     ax_b.set_xlabel("Coating coordinate x (μm)")
     ax_b.set_ylabel("Ripple Δd + offset (nm)")
     ax_b.set_title("Timestep invariance & Newtonian PS = 0 control", pad=4.5)
@@ -194,26 +196,26 @@ def render_fig1_mechanism_and_controls(summary: dict, prof_dir: Path, fig_dir: P
     ax_c.legend(loc="upper right", handlelength=1.2, borderpad=0.06, labelspacing=0.12)
     add_panel_label(ax_c, "c")
 
-    # Panel d: Paired n = 3 seed reproducibility of ripple RMS & coated coverage
-    cats = ["C8 ripple\nRMS × 10 (nm)", "PS ripple\nRMS × 100 (nm)", "Coated\ncoverage (%)"]
+    # Panel d: Paired n = 3 seed reproducibility of ripple PSD, buried-PS ripple RMS & coated coverage
+    cats = ["Peak PSD\n× 150 (nm²)", "PS ripple\nRMS × 1500 (nm)", "Coated\ncoverage (%)"]
     s_means = [
-        agg["steady_c8_ripple_rms_nm_mean_sd"][0] * 10.0,
-        agg["steady_ps_ripple_rms_nm_mean_sd"][0] * 100.0,
+        agg["steady_peak_psd_mean_sd"][0] * 150.0,
+        agg["steady_ps_ripple_rms_nm_mean_sd"][0] * 1500.0,
         agg["steady_coated_coverage_mean_sd"][0] * 100.0,
     ]
     s_sds = [
-        agg["steady_c8_ripple_rms_nm_mean_sd"][1] * 10.0,
-        agg["steady_ps_ripple_rms_nm_mean_sd"][1] * 100.0,
+        agg["steady_peak_psd_mean_sd"][1] * 150.0,
+        agg["steady_ps_ripple_rms_nm_mean_sd"][1] * 1500.0,
         agg["steady_coated_coverage_mean_sd"][1] * 100.0,
     ]
     o_means = [
-        agg["osc_c8_ripple_rms_nm_mean_sd"][0] * 10.0,
-        agg["osc_ps_ripple_rms_nm_mean_sd"][0] * 100.0,
+        agg["osc_peak_psd_mean_sd"][0] * 150.0,
+        agg["osc_ps_ripple_rms_nm_mean_sd"][0] * 1500.0,
         agg["osc_coated_coverage_mean_sd"][0] * 100.0,
     ]
     o_sds = [
-        agg["osc_c8_ripple_rms_nm_mean_sd"][1] * 10.0,
-        agg["osc_ps_ripple_rms_nm_mean_sd"][1] * 100.0,
+        agg["osc_peak_psd_mean_sd"][1] * 150.0,
+        agg["osc_ps_ripple_rms_nm_mean_sd"][1] * 1500.0,
         agg["osc_coated_coverage_mean_sd"][1] * 100.0,
     ]
     xd = np.arange(len(cats))
@@ -269,7 +271,7 @@ def render_fig2_200x300_2to3_comparison(summary: dict, prof_dir: Path, fig_dir: 
         ax2 = fig.add_subplot(gs[r_idx, 2])
         ax3 = fig.add_subplot(gs[r_idx, 3])
 
-        im_p = ax0.imshow(d2[f"{key}_pom0_ret"].astype(np.float32), origin="lower", extent=[0, 200, 0, 300], aspect="equal", cmap="gray", vmin=0, vmax=1, interpolation="bicubic")
+        im_p = ax0.imshow(d2[f"{key}_pom0_malus"].astype(np.float32), origin="lower", extent=[0, 200, 0, 300], aspect="equal", cmap="gray", vmin=0, vmax=1, interpolation="bicubic")
         ax0.set_title(f"{tag} POM 0°/90°\nCov = {meta['coated_zone_coverage']*100:.1f}%", pad=4.0, fontsize=6.3)
         add_true_aspect_scale_bar(ax0, 200.0, 300.0, 50.0)
         add_panel_label(ax0, letters[0], dx_pt=-26.0, dy_pt=8.0)
@@ -302,7 +304,7 @@ def render_fig2_200x300_2to3_comparison(summary: dict, prof_dir: Path, fig_dir: 
 
     cax1 = fig.add_axes([0.08, 0.045, 0.25, 0.016])
     cb1 = fig.colorbar(im_pom_ref, cax=cax1, orientation="horizontal")
-    cb1.set_label("Retardance POM intensity (0–1)", fontsize=6.1)
+    cb1.set_label("Crossed-polarizer POM intensity (0–1)", fontsize=6.1)
     cb1.ax.tick_params(labelsize=5.8)
 
     cax2 = fig.add_axes([0.395, 0.045, 0.25, 0.016])
@@ -326,14 +328,14 @@ def render_fig2_200x300_2to3_comparison(summary: dict, prof_dir: Path, fig_dir: 
 def render_fig3_phase_diagram_and_u150_rescue(summary: dict, prof_dir: Path, fig_dir: Path) -> None:
     """Figure 3: Parametric (A_osc, f_osc) threshold map & slow-speed U = 150 um/s stick-slip oscillation rescue."""
     w_fig = 7.087
-    left, right, wspace = 0.084, 0.982, 0.36
+    left, right, wspace = 0.084, 0.982, 0.41
     w_col = w_fig * (right - left) / (4.0 + 3.0 * wspace)
     h_row0 = w_col * 1.50  # Exact 2:3 portrait!
-    h_row1 = 1.56
+    h_row1 = 1.54
     h_mean = 0.5 * (h_row0 + h_row1)
     hspace = 0.52
     grid_h = h_row0 + h_row1 + hspace * h_mean
-    h_fig = 5.18
+    h_fig = 5.08
     bottom = 0.115
     top = bottom + grid_h / h_fig
 
@@ -380,8 +382,12 @@ def render_fig3_phase_diagram_and_u150_rescue(summary: dict, prof_dir: Path, fig
     v_osc_mms = np.array([2.0 * np.pi * runs[k]["f_osc_Hz"] * runs[k]["A_osc_um"] / 1000.0 for k in af_keys])
     ord_idx = np.argsort(v_osc_mms)
     v_osc_mms = v_osc_mms[ord_idx]
-    ref_psd = max(runs["v1_200x300_dt2ms_ref"]["peak_psd"], 1e-6)
-    rel_psd_pct = np.array([100.0 * min(1.2, runs[af_keys[i]]["peak_psd"] / ref_psd) for i in ord_idx])
+    ref_psd_coarse = max(runs["v1_200x300_dt2ms_ref"]["peak_psd"], 1e-6)
+    ref_psd_fine = max(runs["v1_200x300_steady_seed1"]["peak_psd"], 1e-6)
+    rel_psd_pct = np.array([
+        100.0 * min(1.2, runs[af_keys[i]]["peak_psd"] / (ref_psd_fine if runs[af_keys[i]]["fv_nx"] >= 260 else ref_psd_coarse))
+        for i in ord_idx
+    ])
     cy_pct = np.array([100.0 * runs[af_keys[i]]["mean_cy_factor"] for i in ord_idx])
 
     ax_e.plot(v_osc_mms, rel_psd_pct, "-o", color=PAL["terra"], lw=1.55, ms=4.2, label="Residual ripple PSD (% of steady)")
@@ -393,22 +399,24 @@ def render_fig3_phase_diagram_and_u150_rescue(summary: dict, prof_dir: Path, fig
     ax_e.legend(loc="upper right", handlelength=1.2, borderpad=0.06, labelspacing=0.12)
     add_panel_label(ax_e, "e", dx_pt=-26.0)
 
-    # Panel f: U = 150 um/s coated-zone bottom-PS passivation replenishment (Steady vs 22 um / 80 Hz Osc)
-    x_u0 = d2["v2_200x300_U150_steady_banding_x_um"]
-    ps_u0 = d2["v2_200x300_U150_steady_banding_ps_profile_nm"]
-    x_u1 = d2["v2_200x300_U150_osc_A22_f80Hz_x_um"]
-    ps_u1 = d2["v2_200x300_U150_osc_A22_f80Hz_ps_profile_nm"]
-    m_u0 = (x_u0 >= 32.0) & (x_u0 <= 165.0)
-    m_u1 = (x_u1 >= 32.0) & (x_u1 <= 165.0)
+    # Panel f: Elevated-PS (4.5 mg/mL, U = 240 um/s) buried bottom-PS dielectric ripple suppression (Steady vs 18 um / 80 Hz Osc)
+    x_u0 = d2["v2_200x300_U240_PS4p5_steady_x_um"]
+    ps_u0 = d2["v2_200x300_U240_PS4p5_steady_ps_bandpass_nm"]
+    x_u1 = d2["v2_200x300_U240_PS4p5_osc_A18_f80Hz_x_um"]
+    ps_u1 = d2["v2_200x300_U240_PS4p5_osc_A18_f80Hz_ps_bandpass_nm"]
+    r_u0 = runs["v2_200x300_U240_PS4p5_steady"]
+    r_u1 = runs["v2_200x300_U240_PS4p5_osc_A18_f80Hz"]
+    m_u0 = (x_u0 >= 38.0) & (x_u0 <= 176.0)
+    m_u1 = (x_u1 >= 38.0) & (x_u1 <= 176.0)
 
-    ax_f.plot(x_u0[m_u0], ps_u0[m_u0], color=PAL["terra"], lw=1.35, label="Steady 150 μm/s bottom PS (2.40 nm)")
-    ax_f.plot(x_u1[m_u1], ps_u1[m_u1], color=PAL["teal"], lw=1.45, label="Oscillating 22 μm / 80 Hz PS (3.33 nm)")
-    ax_f.axhline(3.41, color=PAL["slate"], lw=0.95, ls="--", label="Reference 300 μm/s PS level (3.41 nm)")
-    ax_f.set_xlim(32.0, 165.0)
-    ax_f.set_ylim(0.0, 6.8)
+    ax_f.plot(x_u0[m_u0], ps_u0[m_u0], color=PAL["terra"], lw=1.35, label=f"Steady 240 μm/s PS 4.5 (RMS = {r_u0['ps_ripple_rms_nm']:.3f} nm)")
+    ax_f.plot(x_u1[m_u1], ps_u1[m_u1], color=PAL["teal"], lw=1.45, label=f"Oscillating 18 μm / 80 Hz (RMS = {r_u1['ps_ripple_rms_nm']:.3f} nm)")
+    ax_f.set_xlim(38.0, 176.0)
+    ax_f.set_ylim(-0.15, 0.24)
+    ax_f.set_yticks([-0.1, 0.0, 0.1, 0.2])
     ax_f.set_xlabel("Coating coordinate x (μm)")
-    ax_f.set_ylabel("Bottom PS thickness (nm)")
-    ax_f.set_title("Slow-speed (150 μm/s) bottom-PS layer replenishment", pad=4.5, fontsize=6.6)
+    ax_f.set_ylabel("Bottom PS ripple Δd (nm)", labelpad=2.0)
+    ax_f.set_title(f"Buried SiO₂/PS ripple smoothing (mean {r_u1['mean_bottom_PS_nm']:.2f} nm)", pad=4.5, fontsize=6.5)
     ax_f.legend(loc="upper right", handlelength=1.15, borderpad=0.06, labelspacing=0.11)
     add_panel_label(ax_f, "f", dx_pt=-26.0)
 
@@ -443,7 +451,7 @@ def render_fig4_4mm2_full_flow_jeffery_atlas(summary: dict, prof_dir: Path, fig_
     ax_b = fig.add_subplot(gs[0, 1])
     ax_c = fig.add_subplot(gs[0, 2])
 
-    im_pom = ax_a.imshow(d4["v3_4mm2_full_steady_ripples_pom0_ret"].astype(np.float32), origin="lower", extent=[0, 2000, 0, 2000], aspect="equal", cmap="gray", vmin=0, vmax=1, interpolation="bicubic")
+    im_pom = ax_a.imshow(d4["v3_4mm2_full_steady_ripples_pom0_malus"].astype(np.float32), origin="lower", extent=[0, 2000, 0, 2000], aspect="equal", cmap="gray", vmin=0, vmax=1, interpolation="bicubic")
     ax_a.set_title(f"4.0 mm² steady POM 0°/90° (1:1)\nCov = {ms['coated_zone_coverage']*100:.1f}% | S2 = {ms['orientation_S2']:.2f}", pad=4.0, fontsize=6.4)
     add_true_aspect_scale_bar(ax_a, 2000.0, 2000.0, 500.0)
     add_panel_label(ax_a, "a", dx_pt=-28.0)
@@ -463,7 +471,7 @@ def render_fig4_4mm2_full_flow_jeffery_atlas(summary: dict, prof_dir: Path, fig_
     ax_e = fig.add_subplot(gs[1, 1])
     ax_f = fig.add_subplot(gs[1, 2])
 
-    ax_d.imshow(d4["v3_4mm2_full_osc_A28_f80Hz_pom0_ret"].astype(np.float32), origin="lower", extent=[0, 2000, 0, 2000], aspect="equal", cmap="gray", vmin=0, vmax=1, interpolation="bicubic")
+    ax_d.imshow(d4["v3_4mm2_full_osc_A28_f80Hz_pom0_malus"].astype(np.float32), origin="lower", extent=[0, 2000, 0, 2000], aspect="equal", cmap="gray", vmin=0, vmax=1, interpolation="bicubic")
     ax_d.set_title(f"4.0 mm² oscillated POM 0°/90°\n28 μm / 80 Hz | Cov = {mo['coated_zone_coverage']*100:.1f}%", pad=4.0, fontsize=6.4)
     add_true_aspect_scale_bar(ax_d, 2000.0, 2000.0, 500.0)
     add_panel_label(ax_d, "d", dx_pt=-28.0)
@@ -513,8 +521,10 @@ def render_fig4_4mm2_full_flow_jeffery_atlas(summary: dict, prof_dir: Path, fig_
     ax_h.semilogy(fq4[v4], p_s4[v4], color=PAL["terra"], lw=1.35, label="Steady 4.0 mm²")
     ax_h.semilogy(fq4[v4], p_o4[v4], color=PAL["teal"], lw=1.35, label="Oscillated 80 Hz")
     ax_h.set_xlim(0.008, 0.10)
-    ax_h.set_ylim(1e-4, float(p_s4[v4].max()) * 45.0)
-    style_unicode_log_yaxis(ax_h, [-4, -2, 0, 2, 4])
+    ymax_h = max(100.0, float(p_s4[v4].max()) * 45.0)
+    ax_h.set_ylim(1e-4, ymax_h)
+    ticks_h = [-4, -3, -2, -1, 0, 1, 2] if ymax_h <= 999.0 else [-4, -2, 0, 2, 4]
+    style_unicode_log_yaxis(ax_h, [e for e in ticks_h if 10.0 ** e <= ymax_h * 1.05])
     ax_h.set_xlabel("kx (μm⁻¹)")
     ax_h.set_ylabel("Ripple PSD (nm²)")
     ax_h.set_title(f"4.0 mm² FFT ({comp4['psd_suppression_pct']:.2f}% drop)", pad=4.0, fontsize=6.4)
@@ -523,7 +533,7 @@ def render_fig4_4mm2_full_flow_jeffery_atlas(summary: dict, prof_dir: Path, fig_
 
     cax1 = fig.add_axes([0.08, 0.035, 0.25, 0.013])
     cb1 = fig.colorbar(im_pom, cax=cax1, orientation="horizontal")
-    cb1.set_label("POM intensity (0–1)", fontsize=6.0)
+    cb1.set_label("Crossed-polarizer POM intensity (0–1)", fontsize=6.0)
     cb1.ax.tick_params(labelsize=5.8)
 
     cax2 = fig.add_axes([0.395, 0.035, 0.25, 0.013])

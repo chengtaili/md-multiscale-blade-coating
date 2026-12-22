@@ -1,0 +1,11 @@
+{
+  "case": "V2_200x300_stage_osc/v2_200x300_U240_PS4p5_steady",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "7b9984563350dcfd6c8be51eaf61029e265c0515b84fb1962cde28dd6279a82c",
+  "wall_s": 16940.04,
+  "coverage": 0.81998,
+  "insertions": 119,
+  "mass_error": 6.6169292267659e-13,
+  "PS_mass_error": 3.4816594052245e-13,
+  "flow_rejected_steps": 2086
+}

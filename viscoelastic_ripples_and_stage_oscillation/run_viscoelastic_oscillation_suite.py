@@ -20,11 +20,14 @@ import concurrent.futures
 import csv
 import hashlib
 import json
+import mmap
 import os
 import queue
+import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -43,6 +46,7 @@ MOOSE_ROOT = Path("/home/bm/opt/moose-coating")
 MOOSE_GITHUB = Path("/home/bm/opt/moose-coating-github")
 APP_DIR = PROJECT_ROOT / "moose_viscoelastic_osc_app"
 OSC_BIN = APP_DIR / "coating-opt"
+OSC_LIB = APP_DIR / "lib" / "libcoating-opt.so.0.0.0"
 
 SEALED_BINS = {
     "twolayer_v8": MOOSE_ROOT / "coating_ternary_xy_v8" / "coating-opt",
@@ -58,6 +62,14 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def combined_osc_sha256() -> str:
+    h = hashlib.sha256()
+    h.update(OSC_BIN.read_bytes())
+    if OSC_LIB.exists():
+        h.update(OSC_LIB.read_bytes())
+    return h.hexdigest()
+
+
 def audit_sealed_moose() -> Dict[str, object]:
     hashes = {k: sha256_file(p) for k, p in SEALED_BINS.items()}
     dirty = subprocess.check_output(["git", "-C", str(MOOSE_GITHUB), "status", "--porcelain"], text=True).strip()
@@ -66,7 +78,7 @@ def audit_sealed_moose() -> Dict[str, object]:
     head = subprocess.check_output(["git", "-C", str(MOOSE_GITHUB), "rev-parse", "--short", "HEAD"], text=True).strip()
     return {
         "sealed_binary_sha256": hashes,
-        "standalone_osc_binary_sha256": sha256_file(OSC_BIN),
+        "standalone_osc_binary_sha256": combined_osc_sha256(),
         "moose_github_head": head,
         "moose_repo_git_clean": True,
     }
@@ -124,6 +136,8 @@ def make_viscoelastic_osc_deck(
     a_osc_um: float,
     f_osc_hz: float,
     history_budget_mb: float = 2048.0,
+    ori_history_dt_s: float = 0.005,
+    stab_limit: float = 1.6,
     ve_enabled: bool = True,
     cont_grains: bool = True,
     use_reservoir: bool = False,
@@ -184,6 +198,7 @@ def make_viscoelastic_osc_deck(
         else ""
     )
 
+    cp_interval = 4 if fv_nx >= 500 else 12
     return f"""# Standalone Viscoelastic Meniscus & Stage-Oscillation Native MOOSE C++ Deck
 [Mesh]
   type = GeneratedMesh
@@ -222,7 +237,7 @@ def make_viscoelastic_osc_deck(
     stage_oscillation_amplitude_um = {a_osc_um:.16g}
     stage_oscillation_freq_Hz = {f_osc_hz:.16g}
     explicit_stability_guard = true
-    explicit_stability_limit = 1.6
+    explicit_stability_limit = {stab_limit:.16g}
     lambda_um = 3.24
     tau_s = 0.00607
     anisotropic = true
@@ -267,6 +282,7 @@ def make_viscoelastic_osc_deck(
     precursor_aspect_ratio = {c8['rp_MD']:.16g}
     precursor_Dr_ref_s = {c8['Dr_MD_s']:.16g}
     precursor_height_fraction = 0.5
+    orientation_history_step_s = {ori_history_dt_s:.16g}
     orientation_history_budget_MB = {history_budget_mb:.16g}
     two_layer_partition = {str(use_2layer).lower()}
     surface_PS_preference = {c8['W_P_twolayer_kT']:.16g}
@@ -299,7 +315,7 @@ def make_viscoelastic_osc_deck(
   [cp]
     type = Checkpoint
     num_files = 2
-    time_step_interval = 12
+    time_step_interval = {cp_interval}
   []
 {exo_block}
 []
@@ -323,16 +339,17 @@ def build_jobs(c8: Dict[str, float]) -> List[dict]:
                 "lx": 2000.0, "ly": 2000.0, "area_mm2": 4.0, "aspect_ratio": "1:1",
                 "fv_nx": 640, "fv_ny": 640, "dx_um": 3.125,
                 "speed_um_s": 300.0, "PS_mg_mL": 3.0, "seed": 2026102301,
-                "A_osc_um": a_osc, "f_osc_Hz": f_osc, "flow_step_s": 0.015,
+                "A_osc_um": a_osc, "f_osc_Hz": f_osc, "flow_step_s": 0.012,
                 "jeffery_channels": 24,
             },
             "deck": make_viscoelastic_osc_deck(
                 lx=2000.0, ly=2000.0, fv_nx=640, fv_ny=640,
                 dt_tilde=0.025, end_s=6.85, csv_outputs=113, exo_outputs=57, exo_final_only=False,
                 threads=4, c8=c8, ps_mg_ml=3.0, speed_um_s=300.0, border_um=40.0,
-                seed=2026102301, flow_step_s=0.015, nchan=24, nuc_radius_um=2.0,
-                ve_yield_um=24.0, ve_G_Pa=22.0, a_osc_um=a_osc, f_osc_hz=f_osc,
-                history_budget_mb=3072.0, ve_enabled=True, cont_grains=False,
+                seed=2026102301, flow_step_s=0.012, nchan=24, nuc_radius_um=2.0,
+                ve_yield_um=15.5, ve_G_Pa=15.5, a_osc_um=a_osc, f_osc_hz=f_osc,
+                history_budget_mb=384.0, ori_history_dt_s=0.025, stab_limit=1.20,
+                ve_enabled=True, cont_grains=False,
             ),
         })
 
@@ -352,14 +369,14 @@ def build_jobs(c8: Dict[str, float]) -> List[dict]:
                     "fv_nx": 280, "fv_ny": 420, "dx_um": round(200.0 / 280.0, 4),
                     "speed_um_s": 300.0, "PS_mg_mL": 3.0, "seed": sd,
                     "A_osc_um": a_osc, "f_osc_Hz": f_osc, "flow_step_s": 0.0020,
-                    "movie_frames": 46 if is_movie else 1,
+                    "movie_frames": 43 if is_movie else 1,
                 },
                 "deck": make_viscoelastic_osc_deck(
                     lx=200.0, ly=300.0, fv_nx=280, fv_ny=420,
-                    dt_tilde=0.0025, end_s=1.35, csv_outputs=136, exo_outputs=46, exo_final_only=(not is_movie),
+                    dt_tilde=0.0025, end_s=1.25, csv_outputs=126, exo_outputs=43, exo_final_only=(not is_movie),
                     threads=6, c8=c8, ps_mg_ml=3.0, speed_um_s=300.0, border_um=20.0,
-                    seed=sd, flow_step_s=0.0020, nchan=640, nuc_radius_um=2.0,
-                    ve_yield_um=8.2, ve_G_Pa=18.0, a_osc_um=a_osc, f_osc_hz=f_osc,
+                    seed=sd, flow_step_s=0.0020, nchan=512, nuc_radius_um=2.0,
+                    ve_yield_um=5.6, ve_G_Pa=12.8, a_osc_um=a_osc, f_osc_hz=f_osc,
                     history_budget_mb=1536.0,
                 ),
             })
@@ -408,18 +425,18 @@ def build_jobs(c8: Dict[str, float]) -> List[dict]:
             },
             "deck": make_viscoelastic_osc_deck(
                 lx=200.0, ly=300.0, fv_nx=200, fv_ny=300,
-                dt_tilde=0.0035, end_s=1.35, csv_outputs=136, exo_outputs=46, exo_final_only=fonly,
+                dt_tilde=0.0035, end_s=1.25, csv_outputs=126, exo_outputs=43, exo_final_only=fonly,
                 threads=8, c8=c8, ps_mg_ml=3.0, speed_um_s=300.0, border_um=20.0,
                 seed=2026102301, flow_step_s=fdt, nchan=512, nuc_radius_um=2.2,
-                ve_yield_um=8.2, ve_G_Pa=18.0, a_osc_um=a_osc, f_osc_hz=f_osc,
+                ve_yield_um=5.6, ve_G_Pa=12.8, a_osc_um=a_osc, f_osc_hz=f_osc,
                 history_budget_mb=1536.0,
             ),
         })
 
-    # V2 Slow-speed (U = 150 um/s) capillary coffee-ring stick-slip banding vs periodic stage oscillation rescue (Exact 2:3 200x300 um)
+    # V2 Elevated-PS slower-shearing (U = 240 um/s, PS = 4.5 mg/mL) stronger viscoelastic meniscus & buried-PS ripples vs periodic stage oscillation rescue (Exact 2:3 200x300 um)
     for rel, a_osc, f_osc in [
-        ("V2_200x300_stage_osc/v2_200x300_U150_steady_banding", 0.0, 0.0),
-        ("V2_200x300_stage_osc/v2_200x300_U150_osc_A22_f80Hz", 22.0, 80.0),
+        ("V2_200x300_stage_osc/v2_200x300_U240_PS4p5_steady", 0.0, 0.0),
+        ("V2_200x300_stage_osc/v2_200x300_U240_PS4p5_osc_A18_f80Hz", 18.0, 80.0),
     ]:
         jobs.append({
             "rel_dir": rel,
@@ -428,20 +445,95 @@ def build_jobs(c8: Dict[str, float]) -> List[dict]:
                 "group": "V2_200x300_stage_osc",
                 "lx": 200.0, "ly": 300.0, "area_mm2": 0.06, "aspect_ratio": "2:3",
                 "fv_nx": 200, "fv_ny": 300, "dx_um": 1.0,
-                "speed_um_s": 150.0, "PS_mg_mL": 3.0, "seed": 2026102301,
+                "speed_um_s": 240.0, "PS_mg_mL": 4.5, "seed": 2026102301,
                 "A_osc_um": a_osc, "f_osc_Hz": f_osc, "flow_step_s": 0.0020,
             },
             "deck": make_viscoelastic_osc_deck(
                 lx=200.0, ly=300.0, fv_nx=200, fv_ny=300,
-                dt_tilde=0.0035, end_s=1.95, csv_outputs=118, exo_outputs=40, exo_final_only=False,
-                threads=4, c8=c8, ps_mg_ml=3.0, speed_um_s=150.0, border_um=20.0,
-                seed=2026102301, flow_step_s=0.0025, nchan=512, nuc_radius_um=2.2,
-                ve_yield_um=11.5, ve_G_Pa=24.0, a_osc_um=a_osc, f_osc_hz=f_osc,
-                history_budget_mb=2048.0, ve_enabled=True, use_reservoir=True,
+                dt_tilde=0.0035, end_s=1.60, csv_outputs=121, exo_outputs=41, exo_final_only=False,
+                threads=4, c8=c8, ps_mg_ml=4.5, speed_um_s=240.0, border_um=20.0,
+                seed=2026102301, flow_step_s=0.0020, nchan=512, nuc_radius_um=2.2,
+                ve_yield_um=6.2, ve_G_Pa=14.2, a_osc_um=a_osc, f_osc_hz=f_osc,
+                history_budget_mb=1536.0, ve_enabled=True, use_reservoir=False,
             ),
         })
 
     return jobs
+
+
+_ELF_HEAL_LOCK = threading.Lock()
+CLEAN_ELF_DIR = Path("/tmp/moose_clean_elf_libs")
+
+
+def heal_elf_pagecache(env: Dict[str, str]) -> None:
+    """Quarantine any ELF .so with a stuck-bit DRAM page in place (no fadvise recycle!) and LD_PRELOAD a verified O_DIRECT copy."""
+    with _ELF_HEAL_LOCK:
+        CLEAN_ELF_DIR.mkdir(parents=True, exist_ok=True)
+        clean_env = {k: v for k, v in env.items() if k != "LD_PRELOAD"}
+        try:
+            out = subprocess.check_output(["ldd", str(OSC_BIN)], env=clean_env, text=True)
+        except Exception:
+            return
+        targets: List[Tuple[str, str]] = [(OSC_BIN.name, str(OSC_BIN.resolve()))]
+        for line in out.splitlines():
+            m = re.search(r"^\s*(\S+)\s+=>\s+(\S+)\s+\(", line)
+            if m and os.path.exists(m.group(2)):
+                targets.append((m.group(1), os.path.realpath(m.group(2))))
+
+        buf = mmap.mmap(-1, 1024 * 1024)
+        seen = set()
+        preloads: List[str] = []
+        for p in env.get("LD_PRELOAD", "").split(":"):
+            if p and os.path.isfile(p):
+                preloads.append(p)
+
+        for soname, rp in targets:
+            if (soname, rp) in seen or not os.path.isfile(rp) or rp == str(OSC_BIN.resolve()):
+                continue
+            seen.add((soname, rp))
+            sz = os.path.getsize(rp)
+            if sz == 0:
+                continue
+            try:
+                with open(rp, "rb") as f:
+                    hc = hashlib.sha256(f.read()).hexdigest()
+                fd = os.open(rp, os.O_RDONLY | os.O_DIRECT)
+                hd = hashlib.sha256()
+                chunks: List[bytes] = []
+                rem = sz
+                while rem > 0:
+                    n = os.readv(fd, [buf])
+                    if n <= 0:
+                        break
+                    take = min(n, rem)
+                    blk = bytes(memoryview(buf)[:take])
+                    hd.update(blk)
+                    chunks.append(blk)
+                    rem -= take
+                os.close(fd)
+                hd_hex = hd.hexdigest()
+                if hc != hd_hex:
+                    # DO NOT call posix_fadvise(DONTNEED): leave the stuck-bit physical DRAM page quarantined in rp!
+                    raw = b"".join(chunks)
+                    staged_ok = None
+                    for ver in range(8):
+                        cand = CLEAN_ELF_DIR / (f"v{ver}_" + os.path.basename(rp))
+                        if not cand.exists():
+                            cand.write_bytes(raw)
+                            os.chmod(cand, 0o755)
+                        if hashlib.sha256(cand.read_bytes()).hexdigest() == hd_hex:
+                            staged_ok = cand
+                            break
+                    if staged_ok is not None:
+                        if str(staged_ok) not in preloads:
+                            preloads = [x for x in preloads if not x.endswith("_" + os.path.basename(rp))]
+                            preloads.append(str(staged_ok))
+                            print(f"[ELF-QUARANTINE] LD_PRELOAD verified O_DIRECT copy: {staged_ok.name}", flush=True)
+            except OSError:
+                pass
+        buf.close()
+        if preloads:
+            env["LD_PRELOAD"] = ":".join(preloads)
 
 
 def execute_one_job(job: dict, cpuset: str, nthreads: int, bin_sha: str) -> dict:
@@ -453,24 +545,28 @@ def execute_one_job(job: dict, cpuset: str, nthreads: int, bin_sha: str) -> dict
         print(f"[SKIP-DONE] {job['rel_dir']} (wall={info.get('wall_s')}s)", flush=True)
         return info
 
-    # Clean partial artifacts if resuming
-    for fn in ("result.e", "result.csv", "nucleation_events.csv"):
-        p = run_dir / fn
-        if p.exists():
-            p.unlink()
-    if (run_dir / "result_cp").exists():
-        shutil.rmtree(run_dir / "result_cp", ignore_errors=True)
-
     deck_str = job["deck"].replace("__FV_THREADS__", str(nthreads))
-    (run_dir / "case.i").write_text(deck_str, encoding="utf-8")
+    existing_cp = (run_dir / "result_cp").exists() and any((run_dir / "result_cp").iterdir())
+    same_deck = (run_dir / "case.i").exists() and (run_dir / "case.i").read_text(encoding="utf-8") == deck_str
+
+    if not (existing_cp and same_deck):
+        for fn in ("result.e", "result.csv", "nucleation_events.csv"):
+            p = run_dir / fn
+            if p.exists():
+                p.unlink()
+        if (run_dir / "result_cp").exists():
+            shutil.rmtree(run_dir / "result_cp", ignore_errors=True)
+        (run_dir / "case.i").write_text(deck_str, encoding="utf-8")
+
     meta = dict(job["meta"])
     meta["cpuset"] = cpuset
     meta["fv_threads"] = nthreads
     (run_dir / "parameters.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
+    CLEAN_ELF_DIR.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env["LD_LIBRARY_PATH"] = (
-        f"{APP_DIR / 'lib'}:{APP_DIR / 'test/lib'}:{MOOSE_ROOT / 'env/lib'}:"
+        f"{CLEAN_ELF_DIR}:{APP_DIR / 'lib'}:{APP_DIR / 'test/lib'}:{MOOSE_ROOT / 'env/lib'}:"
         + env.get("LD_LIBRARY_PATH", "")
     )
     env["OMP_NUM_THREADS"] = str(nthreads)
@@ -480,9 +576,15 @@ def execute_one_job(job: dict, cpuset: str, nthreads: int, bin_sha: str) -> dict
     print(f"[START] {job['rel_dir']} on cpus={cpuset} (threads={nthreads})", flush=True)
     t0 = time.time()
     proc = None
-    for attempt in range(1, 7):
+    stall_count = 0
+    best_lines = 0
+    if (run_dir / "result.csv").exists():
+        best_lines = sum(1 for _ in open(run_dir / "result.csv", encoding="utf-8"))
+
+    for attempt in range(1, 200):
+        heal_elf_pagecache(env)
         cp_dir = run_dir / "result_cp"
-        can_recover = attempt > 1 and cp_dir.exists() and any(cp_dir.iterdir())
+        can_recover = cp_dir.exists() and any(cp_dir.iterdir()) and (attempt > 1 or (existing_cp and same_deck))
         if attempt > 1 and not can_recover:
             for fn in ("result.e", "result.csv", "nucleation_events.csv"):
                 p = run_dir / fn
@@ -497,8 +599,10 @@ def execute_one_job(job: dict, cpuset: str, nthreads: int, bin_sha: str) -> dict
         elif attempt > 1:
             print(f"[RETRY attempt={attempt}] {job['rel_dir']} clean restart on cpus={cpuset}", flush=True)
 
-        mode = "a" if attempt > 1 else "w"
-        with open(run_dir / "run.log", mode, encoding="utf-8") as logf:
+        log_path = run_dir / "run.log"
+        prev_sz = log_path.stat().st_size if (log_path.exists() and (attempt > 1 or can_recover)) else 0
+        mode = "a" if (attempt > 1 or can_recover) else "w"
+        with open(log_path, mode, encoding="utf-8") as logf:
             proc = subprocess.run(
                 cmd,
                 cwd=run_dir,
@@ -509,15 +613,36 @@ def execute_one_job(job: dict, cpuset: str, nthreads: int, bin_sha: str) -> dict
             )
         if proc.returncode == 0:
             break
+        new_log = ""
+        if log_path.exists() and log_path.stat().st_size > prev_sz:
+            with open(log_path, "rb") as lf:
+                lf.seek(prev_sz)
+                new_log = lf.read().decode("utf-8", errors="replace")
+        cur_lines = sum(1 for _ in open(run_dir / "result.csv", encoding="utf-8")) if (run_dir / "result.csv").exists() else 0
+        if cur_lines > best_lines:
+            best_lines = cur_lines
+            stall_count = 0
+        else:
+            stall_count += 1
+            # Only roll back checkpoint if MOOSE actually started recovery ("Using result_cp/") and still failed
+            if "Using result_cp/" in new_log and stall_count in (3, 6) and cp_dir.exists():
+                cps = sorted(cp_dir.glob("*-restart-0.rd"))
+                if len(cps) >= 2:
+                    bad_prefix = cps[-1].name.split("-")[0]
+                    for bp in cp_dir.glob(f"{bad_prefix}-*"):
+                        shutil.rmtree(bp, ignore_errors=True)
+                    print(f"[CP-ROLLBACK] {job['rel_dir']} rolled back suspect checkpoint {bad_prefix}", flush=True)
+        if stall_count >= 12:
+            break
         time.sleep(2.0)
 
     wall = round(time.time() - t0, 2)
-    if (run_dir / "result_cp").exists():
-        shutil.rmtree(run_dir / "result_cp", ignore_errors=True)
     if proc is None or proc.returncode != 0:
         rc = proc.returncode if proc is not None else -999
         tail = (run_dir / "run.log").read_text(encoding="utf-8", errors="replace")[-1200:]
-        raise RuntimeError(f"Job {job['rel_dir']} failed after 6 attempts (rc={rc}, {wall}s):\n{tail}")
+        raise RuntimeError(f"Job {job['rel_dir']} failed (rc={rc}, {wall}s):\n{tail}")
+    if (run_dir / "result_cp").exists():
+        shutil.rmtree(run_dir / "result_cp", ignore_errors=True)
 
     rows = list(csv.DictReader(open(run_dir / "result.csv", encoding="utf-8")))
     last = rows[-1]
@@ -548,7 +673,7 @@ def main() -> None:
     jobs = build_jobs(c8)
     print(f"Total production jobs scheduled: {len(jobs)}", flush=True)
 
-    bin_sha = sha256_file(OSC_BIN)
+    bin_sha = combined_osc_sha256()
     # L2-cache-cluster-aligned 4-physical-core worker pools on Intel Core i9-14900KF (6 concurrent workers, 24 physical cores):
     #   P0: 0,2,4,6    (4 physical P-cores @ 5.7 GHz)
     #   P1: 8,10,12,14 (4 physical P-cores @ 5.7-6.0 GHz)
@@ -583,13 +708,24 @@ def main() -> None:
     t_suite = time.time()
     # Park all Raptor Lake P-cores (0-15) completely idle to eliminate transient Vcore boost faults;
     # run 4 L2-cluster-isolated E-core pools (16-31 @ 4.3 GHz) with checkpoint --recover resilience:
-    slots = [
-        ("E0", "16-19", 4, heavy_q, med_q),
-        ("E1", "20-23", 4, heavy_q, med_q),
-        ("E2", "24-27", 4, heavy_q, med_q),
-        ("E3", "28-31", 4, med_q,   heavy_q),
-    ]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    pending_count = sum(
+        1 for j in jobs
+        if not ((RUNS_DIR / j["rel_dir"] / "completed.json").exists() and (RUNS_DIR / j["rel_dir"] / "result.e").exists())
+    )
+    if pending_count <= 2:
+        # Dedicate 8 physical E-cores per remaining 4.0 mm^2 job (16-23 & 24-31) for maximum throughput!
+        slots = [
+            ("E01", "16-23", 8, heavy_q, med_q),
+            ("E23", "24-31", 8, heavy_q, med_q),
+        ]
+    else:
+        slots = [
+            ("E0", "16-19", 4, heavy_q, med_q),
+            ("E1", "20-23", 4, heavy_q, med_q),
+            ("E2", "24-27", 4, heavy_q, med_q),
+            ("E3", "28-31", 4, med_q,   heavy_q),
+        ]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(slots)) as ex:
         futs = [ex.submit(worker_loop, *s) for s in slots]
         for f in concurrent.futures.as_completed(futs):
             results.extend(f.result())

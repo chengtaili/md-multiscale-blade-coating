@@ -13,6 +13,6 @@
   "A_osc_um": 4.0,
   "f_osc_Hz": 20.0,
   "flow_step_s": 0.002,
-  "cpuset": "24-27",
+  "cpuset": "28-31",
   "fv_threads": 4
 }

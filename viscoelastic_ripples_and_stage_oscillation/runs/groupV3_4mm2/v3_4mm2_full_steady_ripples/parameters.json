@@ -12,8 +12,8 @@
   "seed": 2026102301,
   "A_osc_um": 0.0,
   "f_osc_Hz": 0.0,
-  "flow_step_s": 0.015,
+  "flow_step_s": 0.012,
   "jeffery_channels": 24,
-  "cpuset": "0,2,4,6",
-  "fv_threads": 4
+  "cpuset": "16-23",
+  "fv_threads": 8
 }

@@ -19,25 +19,21 @@
     transverse_um = 300.0
     channels = 512
     internal_dt_tilde = 0.0035
-    end_s = 1.95
+    end_s = 1.6
     phi0 = 0.008821335729885468
-    phi_PS_0 = 0.002857142857142857
+    phi_PS_0 = 0.004285714285714286
     h0_tilde = 0.37
     minimum_height_fraction = 0.0005294030451263156
     evaporation = 0.008
-    speed_um_s = 150
+    speed_um_s = 240
     border_um = 20
-    blade_reservoir = true
-    reservoir_height_um = 1.20
-    reservoir_offset_um = 28.0
-    reservoir_pressure_Pa = 0.0
     viscoelastic_meniscus = true
     ve_relaxation_time_s = 0.035
-    ve_pinning_yield_um = 11.5
-    ve_normal_stress_Pa = 24
+    ve_pinning_yield_um = 6.2
+    ve_normal_stress_Pa = 14.2
     ve_carreau_time_s = 0.00045
     ve_carreau_exponent = 0.26
-    stage_oscillation_amplitude_um = 22
+    stage_oscillation_amplitude_um = 18
     stage_oscillation_freq_Hz = 80
     explicit_stability_guard = true
     explicit_stability_limit = 1.6
@@ -81,11 +77,11 @@
     shear_precursor_orientation = true
     liquid_viscosity_Pa_s = 0.0006310000000000001
     liquid_surface_tension_N_m = 0.02953
-    flow_step_s = 0.0025
+    flow_step_s = 0.002
     precursor_aspect_ratio = 2.2907
     precursor_Dr_ref_s = 61.6
     precursor_height_fraction = 0.5
-    orientation_history_budget_MB = 2048
+    orientation_history_budget_MB = 1536
     two_layer_partition = true
     surface_PS_preference = 3.943
     surface_C8_preference = 0.0
@@ -315,8 +311,8 @@
 []
 [Executioner]
   type = Transient
-  dt = 0.01666666666666667
-  end_time = 1.95
+  dt = 0.01333333333333333
+  end_time = 1.6
 []
 [Outputs]
   file_base = result

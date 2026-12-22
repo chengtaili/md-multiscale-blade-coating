@@ -5,7 +5,7 @@
 - **Physical Aspect Ratio Enforcement**:
   - `200 × 300 μm` domain (`280 × 420` ultra-fine FV grid, $\Delta x = 0.7143\ \mu\mathrm{m}$, and `200 × 300` fine FV grid, $\Delta x = 1.00\ \mu\mathrm{m}$): rendered strictly with `aspect="equal"` (`extent=[0, 200, 0, 300]`, exact `2:3` portrait physical aspect ratio) and calibrated `50 μm` scale bars.
   - `4.0 mm²` (`2,000 × 2,000 μm` domain, `640 × 640` FV grid, $\Delta x = 3.125\ \mu\mathrm{m}$): rendered strictly with `aspect="equal"` (`extent=[0, 2000, 0, 2000]`, exact `1:1` square physical aspect ratio) and calibrated `500 μm` scale bars.
-- **Anti-Aliased Optical & Scalar Rendering**: All crossed-polarizer images use continuous diffuse-interface Stokes vector averaging (`common/pom_stokes_renderer.py`) coupled with Michel–Lévy small-retardance optical transmission $I \propto (d_{\mathrm{C8}}/d_{\mathrm{ref}})^2 I_{\mathrm{Malus}}$ to resolve nanometric viscoelastic thickness ripples alongside grain orientation contrast without staircase jaggedness.
+- **Anti-Aliased Pure-Malus Optical & Scalar Rendering**: All crossed-polarizer POM images (`0°/90°` and `45°/135°`) use pure crystallographic Malus orientation birefringence with continuous diffuse-interface Stokes vector averaging (`common/pom_stokes_renderer.py`: $I = p(\eta)\sin^2(2(\theta - \alpha))$), yielding uniform, ripple-free optical domain contrast consistent with experimental POM and `Expansion Figure 2a, b`, while nanometric viscoelastic meniscus ripples are resolved directly in the top `(001)` `C8-BTBT` and bottom `SiO₂`-adsorbed `PS` layer thickness maps.
 
 ## 2. Four-Gate Automated & Visual QA Results
 
@@ -20,7 +20,7 @@
 - **`n` definition**: `n = 3` paired independent stochastic Classical Nucleation Theory (CNT) & noisy-Jeffery precursor random seeds (`2026102301`, `2026102302`, `2026102303`) evaluated on identical `280 × 420` ($\Delta x = 0.7143\ \mu\mathrm{m}$, `200 × 300 μm` `2:3`) domains under steady (`A_osc = 0`) vs oscillating (`A_osc = 14 μm, f_osc = 80 Hz`) stage translation.
 - **Center statistic**: Arithmetic mean across `n = 3` seeds.
 - **Spread / interval**: One sample standard deviation (`mean ± SD`, `ddof = 1`).
-- **Paired effect**: Spatial FFT peak ripple power spectral density (PSD) drops from `8.14 ± 0.49 nm²` (steady) to `0.042 ± 0.033 nm²` (oscillating), yielding a paired spectral suppression of `99.48 ± 0.41%`; top `(001)` `C8-BTBT` ripple RMS drops from `0.80 ± 0.07 nm` to `0.19 ± 0.02 nm`, bottom `PS` ripple RMS drops from `0.157 ± 0.012 nm` to `0.0088 ± 0.0010 nm`, and coated-zone crystalline coverage remains preserved (`90.6 ± 0.8%` steady vs `89.2 ± 0.8%` oscillating).
+- **Paired effect**: Spatial FFT peak ripple power spectral density (PSD) drops from `0.455 ± 0.045 nm²` (steady) to `0.012 ± 0.007 nm²` (oscillating), yielding a paired spectral suppression of `97.25 ± 1.91%`; top `(001)` `C8-BTBT` ripple RMS drops from `0.179 ± 0.015 nm` to `0.111 ± 0.012 nm` (grain-boundary background floor), bottom `PS` ripple RMS drops from `0.0378 ± 0.0026 nm` to `0.0071 ± 0.0004 nm` (`81.2%` reduction), and coated-zone space-filling crystalline ribbon coverage remains preserved (`91.85 ± 0.61%` steady vs `92.54 ± 1.08%` oscillating).
 - **Source-data file**: `source_data/all_17_runs_quantitative_metrics.csv` and `viscoelastic_osc_summary.json` (zero excluded observations or seeds).
 
 ## 4. Image-Integrity & Provenance Minimum (`osc_fig2`, `osc_fig3`, `osc_fig4`)

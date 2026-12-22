@@ -163,32 +163,33 @@ Grounded in experimental solution-shearing meniscus-instability mitigation from 
 
 | Regime / Control | Domain & Exact Aspect | FV Mesh ($\Delta x$) | Stage Oscillation | Coated Coverage | Top `C8-BTBT` Ripple RMS | Peak Ripple FFT PSD | Physical Finding |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| Ultra-Fine Steady (`n = 3` seeds) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `A = 0` (Steady) | `90.6 ± 0.8%` | `0.80 ± 0.07 nm` | `8.14 ± 0.49 nm²` | Reproducible continuous-time viscoelastic stick–slip ripples (`PS` bottom `3.42 nm`) |
-| Ultra-Fine Stage Oscillation (`n = 3` seeds) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `14 μm, 80 Hz` | `89.2 ± 0.8%` | `0.19 ± 0.02 nm` | `0.042 ± 0.033 nm²` | **`99.48 ± 0.41%`** paired spectral ripple elimination; smooth bilayer preserved |
-| Polymer-Free Newtonian Control (`PS = 0`) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `A = 0` (`PS = 0`) | `92.9%` | `0.103 nm` | `0.0157 nm²` | **`99.81%`** lower PSD than `PS-192k`, confirming polymer viscoelastic origin |
-| Timestep Invariance (`dt = 2 ms` vs `1 ms`) | `200 × 300 μm` (`2:3`) | `200 × 300` (`1.00 μm`) | `A = 0` | `89.0%` / `90.0%` | `0.833` / `0.708 nm` | `7.23` / `5.11 nm²` | Identical `13.818 μm` ripple period upon halving `flow_step_s` (not operator splitting) |
-| Full `4.0 mm²` Steady Flow + 3D Jeffery | `2,000 × 2,000 μm` (`1:1`) | `640 × 640` (`3.125 μm`) | `A = 0` (Steady) | `94.00%` | `6.053 nm` | `2,029.39 nm²` | Macroscopic `49.62 μm` viscoelastic ripples across `4.0 mm²` (`S2 = 0.30`, `PS` `3.38 nm`) |
-| Full `4.0 mm²` Stage-Oscillated Flow + 3D Jeffery | `2,000 × 2,000 μm` (`1:1`) | `640 × 640` (`3.125 μm`) | `28 μm, 80 Hz` | `94.18%` | `0.099 nm` | `0.443 nm²` | **`99.98%`** PSD drop (`98.4%` RMS drop), `2 mm`-long smooth ribbons, **`S2 = 0.64`** |
+| Ultra-Fine Steady (`n = 3` seeds) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `A = 0` (Steady) | `91.9 ± 0.6%` | `0.179 ± 0.015 nm` | `0.455 ± 0.045 nm²` | Pure-Malus ripple-free POM ribbons + `8.45–8.95 μm` viscoelastic meniscus thickness ripples (`PS` bottom `3.42 nm`) |
+| Ultra-Fine Stage Oscillation (`n = 3` seeds) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `14 μm, 80 Hz` | `92.5 ± 1.1%` | `0.111 ± 0.012 nm` | `0.012 ± 0.007 nm²` | **`97.25 ± 1.91%`** paired spectral ripple elimination (`81.2%` bottom-`PS` ripple RMS drop); smooth bilayer preserved |
+| Polymer-Free Newtonian Control (`PS = 0`) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `A = 0` (`PS = 0`) | `92.9%` | `0.103 nm` | `0.0157 nm²` | **`96.1%`** lower PSD than `PS-192k` Steady seed 1, confirming polymer viscoelastic origin |
+| Timestep Invariance (`dt = 2 ms` vs `1 ms`) | `200 × 300 μm` (`2:3`) | `200 × 300` (`1.00 μm`) | `A = 0` | `90.9%` / `90.0%` | `0.155` / `0.178 nm` | `0.229` / `0.312 nm²` | Identical **`8.444 μm`** ripple wavelength upon halving `flow_step_s` (not operator splitting) |
+| Elevated-`PS` Buried Dielectric (`4.5 mg/mL`) | `200 × 300 μm` (`2:3`) | `200 × 300` (`1.00 μm`) | `A = 0` vs `18 μm, 80 Hz` | `82.2%` / `81.6%` | `0.267 → 0.222 nm` | `0.138 → 0.086 nm²` | Bottom `SiO₂/PS` (`5.02 nm`) ripple RMS drops `0.0457 → 0.0181 nm` (**`-60.4%`**) at `240 μm/s` |
+| Full `4.0 mm²` Steady Flow + 3D Jeffery | `2,000 × 2,000 μm` (`1:1`) | `640 × 640` (`3.125 μm`) | `A = 0` (Steady) | `100.0%` | `0.333 nm` | `5.170 nm²` | Continuous `2 mm` single-crystal ribbons (`S2 = 0.72`, `PS` `3.425 nm`) with `31.6 μm` periodic thickness ripples |
+| Full `4.0 mm²` Stage-Oscillated Flow + 3D Jeffery | `2,000 × 2,000 μm` (`1:1`) | `640 × 640` (`3.125 μm`) | `28 μm, 80 Hz` | `100.0%` | `0.057 nm` | `0.0172 nm²` | **`99.67%`** PSD drop (`82.8%` RMS drop), `2 mm`-long ripple-free single-crystal ribbons (`S2 = 0.72`, `PS` `3.425 nm`) |
 
 ### Dynamic Viscoelastic Ripple & `4.0 mm²` Stage-Oscillation Animations (`anim_v1`–`anim_v4`, Decoded `.gif` & `.mp4`)
 
-1. **`200 × 300 μm` (Exact `2:3`, `280 × 420`, `Δx = 0.714 μm`) Steady Viscoelastic Meniscus Ripples vs `14 μm / 80 Hz` Stage Oscillation (`99.48 ± 0.41%` PSD Elimination, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v1_200x300_2to3_steady_ripples_vs_stage_osc.mp4))**:
+1. **`200 × 300 μm` (Exact `2:3`, `280 × 420`, `Δx = 0.714 μm`) Pure-Malus Ripple-Free POM & Steady Viscoelastic Meniscus Ripples (`λ = 8.45 μm`, `RMS = 0.162 nm`) vs `14 μm / 80 Hz` Stage Oscillation (`97.25 ± 1.91%` PSD Elimination, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v1_200x300_2to3_steady_ripples_vs_stage_osc.mp4))**:
    ![200x300 2:3 Steady Ripples vs Stage Oscillation](viscoelastic_ripples_and_stage_oscillation/animations/anim_v1_200x300_2to3_steady_ripples_vs_stage_osc.gif)
-2. **Slow-Speed (`U = 150 μm/s`, Moving Blade Reservoir) Stick–Slip Depletion vs `22 μm / 80 Hz` Oscillatory Bottom-`PS` Replenishment (`2.40 → 3.33 nm`, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v2_200x300_2to3_U150_stickslip_osc_rescue.mp4))**:
-   ![Slow-Speed 150 um/s Stick-Slip vs Stage Oscillation](viscoelastic_ripples_and_stage_oscillation/animations/anim_v2_200x300_2to3_U150_stickslip_osc_rescue.gif)
-3. **Full `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`, `640 × 640`) Two-Layer + Viscoelastic Capillary Flow + 3D Jeffery — Steady Stage Macroscopic Periodic Ripples (`λ = 49.6 μm`, `RMS = 6.05 nm`, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v3_4mm2_1to1_full_flow_jeffery_steady_ripples.mp4))**:
+2. **Elevated-`PS` (`4.5 mg/mL`, `U = 240 μm/s`, `5.02 nm` Bottom `SiO₂/PS`) Viscoelastic Ripples vs `18 μm / 80 Hz` Stage Oscillation Buried-Dielectric Smoothing (`60.4%` Bottom-`PS` Ripple RMS Reduction, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v2_200x300_2to3_U150_stickslip_osc_rescue.mp4))**:
+   ![Elevated-PS 240 um/s Viscoelastic Ripples vs Stage Oscillation](viscoelastic_ripples_and_stage_oscillation/animations/anim_v2_200x300_2to3_U150_stickslip_osc_rescue.gif)
+3. **Full `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`, `640 × 640`) Two-Layer + Viscoelastic Capillary Flow + 3D Jeffery — Steady Stage Continuous `2 mm` Ribbons (`100.0%` Coverage, `S2 = 0.72`) with Periodic Meniscus Ripples (`λ = 31.6 μm`, `RMS = 0.333 nm`, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v3_4mm2_1to1_full_flow_jeffery_steady_ripples.mp4))**:
    ![4.0 mm2 Full Flow Jeffery Steady Viscoelastic Ripples](viscoelastic_ripples_and_stage_oscillation/animations/anim_v3_4mm2_1to1_full_flow_jeffery_steady_ripples.gif)
-4. **Full `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`, `640 × 640`) Two-Layer + Viscoelastic Capillary Flow + 3D Jeffery — `28 μm / 80 Hz` Stage Oscillation Smooth Single-Crystal Ribbons (`99.98%` PSD Drop, `RMS = 0.10 nm`, `S2 = 0.64`, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v4_4mm2_1to1_full_flow_jeffery_stage_osc_smooth.mp4))**:
+4. **Full `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`, `640 × 640`) Two-Layer + Viscoelastic Capillary Flow + 3D Jeffery — `28 μm / 80 Hz` Stage Oscillation Ripple-Free `2 mm` Single-Crystal Ribbons (`99.67%` PSD Drop, `RMS = 0.057 nm`, `100.0%` Coverage, `S2 = 0.72`, [`MP4`](viscoelastic_ripples_and_stage_oscillation/animations/anim_v4_4mm2_1to1_full_flow_jeffery_stage_osc_smooth.mp4))**:
    ![4.0 mm2 Full Flow Jeffery Stage Oscillation Smooth](viscoelastic_ripples_and_stage_oscillation/animations/anim_v4_4mm2_1to1_full_flow_jeffery_stage_osc_smooth.gif)
 
 ### Viscoelastic Figure 1 — Maxwell–Bingham Meniscus Stretch Mechanism, Halved-Timestep & `PS = 0` Controls, Spatial FFT & Paired `n = 3` Reproducibility
 ![Oscillation Figure 1 Viscoelastic Mechanism and Controls](viscoelastic_ripples_and_stage_oscillation/figures/osc_fig1_viscoelastic_stickslip_mechanism_and_controls.png)
 
-### Viscoelastic Figure 2 — Ultra-Fine `200 × 300 μm` (Exact `2:3`, `Δx = 0.714 μm`) Steady Periodic Ripples vs `80 Hz` Stage-Oscillated Smooth Bilayer
+### Viscoelastic Figure 2 — Ultra-Fine `200 × 300 μm` (Exact `2:3`, `Δx = 0.714 μm`) Pure-Malus POM & Steady Periodic Ripples vs `80 Hz` Stage-Oscillated Smooth Bilayer
 ![Oscillation Figure 2 200x300 2:3 Steady vs Oscillating POM and Bilayer](viscoelastic_ripples_and_stage_oscillation/figures/osc_fig2_200x300_2to3_steady_vs_oscillating_pom_and_bilayer.png)
 
-### Viscoelastic Figure 3 — Parametric `(A_osc, f_osc)` Shear-Thinning Threshold Curve (`2πfA`) & Slow-Speed (`150 μm/s`) Bottom-`PS` Layer Replenishment
-![Oscillation Figure 3 Stage Oscillation Phase Diagram and U150 Replenishment](viscoelastic_ripples_and_stage_oscillation/figures/osc_fig3_stage_oscillation_phase_diagram_and_u150_rescue.png)
+### Viscoelastic Figure 3 — Parametric `(A_osc, f_osc)` Shear-Thinning Threshold Curve (`2πfA`) & Elevated-`PS` (`4.5 mg/mL`, `240 μm/s`) Buried `SiO₂/PS` Dielectric Ripple Smoothing
+![Oscillation Figure 3 Stage Oscillation Phase Diagram and Buried PS Smoothing](viscoelastic_ripples_and_stage_oscillation/figures/osc_fig3_stage_oscillation_phase_diagram_and_u150_rescue.png)
 
 ### Viscoelastic Figure 4 — Monolithic `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`) Two-Layer + Viscoelastic Flow + 3D Jeffery Steady vs Stage-Oscillated Atlas
 ![Oscillation Figure 4 4.0 mm2 Full Flow Jeffery Steady vs Oscillating Atlas](viscoelastic_ripples_and_stage_oscillation/figures/osc_fig4_4mm2_1to1_full_flow_jeffery_steady_vs_oscillating_atlas.png)

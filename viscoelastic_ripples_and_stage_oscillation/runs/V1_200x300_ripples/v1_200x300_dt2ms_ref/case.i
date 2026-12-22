@@ -19,7 +19,7 @@
     transverse_um = 300.0
     channels = 512
     internal_dt_tilde = 0.0035
-    end_s = 1.35
+    end_s = 1.25
     phi0 = 0.008821335729885468
     phi_PS_0 = 0.002857142857142857
     h0_tilde = 0.37
@@ -29,8 +29,8 @@
     border_um = 20
     viscoelastic_meniscus = true
     ve_relaxation_time_s = 0.035
-    ve_pinning_yield_um = 8.199999999999999
-    ve_normal_stress_Pa = 18
+    ve_pinning_yield_um = 5.6
+    ve_normal_stress_Pa = 12.8
     ve_carreau_time_s = 0.00045
     ve_carreau_exponent = 0.26
     stage_oscillation_amplitude_um = 0
@@ -312,13 +312,18 @@
 [Executioner]
   type = Transient
   dt = 0.01
-  end_time = 1.35
+  end_time = 1.25
 []
 [Outputs]
   file_base = result
   [csv]
     type = CSV
     execute_on = 'initial timestep_end'
+  []
+  [cp]
+    type = Checkpoint
+    num_files = 2
+    time_step_interval = 12
   []
   [exo]
     type = Exodus

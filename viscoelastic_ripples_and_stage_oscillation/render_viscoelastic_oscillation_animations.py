@@ -80,16 +80,6 @@ class Exo2DReader:
         self.ds.close()
 
 
-def pom_retardance_coupled(
-    pom_malus: np.ndarray,
-    top_c8_nm_up: np.ndarray,
-    ref_nm: float = 10.3,
-) -> np.ndarray:
-    """Thin-film Michel-Levy small-retardance optical transmission I ~ (d_C8 / d_ref)^2 * I_Malus."""
-    ret_factor = np.clip((top_c8_nm_up / max(ref_nm, 1.0)) ** 2, 0.0, 1.38) / 1.18
-    return np.clip(pom_malus * ret_factor, 0.0, 1.0).astype(np.float32)
-
-
 def compute_ripple_spectrum(
     xs: np.ndarray,
     c8_nm_2d: np.ndarray,
@@ -178,7 +168,6 @@ def analyze_run(rel_dir: str) -> Tuple[Dict[str, object], Dict[str, np.ndarray]]
 
     c8_up = smooth_scalar_field(top_c8_nm, upsample=ups, sigma_cells=0.30)
     ps_up = smooth_scalar_field(bot_ps_nm, upsample=ups, sigma_cells=0.30) if use_2l else np.zeros_like(c8_up)
-    pom0_ret = pom_retardance_coupled(pom0_raw, c8_up, ref_nm=10.3)
 
     # Orientation order S2 & Sx on crystalline cells
     cryst = (ch > 0) & (ori >= 0.0) & (ord_f >= 0.5)
@@ -193,7 +182,7 @@ def analyze_run(rel_dir: str) -> Tuple[Dict[str, object], Dict[str, np.ndarray]]
 
     # Coated interior zone & ripple band
     if is_4mm2:
-        x_lo, x_hi, lam_min, lam_max = 180.0, 1820.0, 12.0, 95.0
+        x_lo, x_hi, lam_min, lam_max = 200.0, 1780.0, 12.0, 65.0
     else:
         x_lo, x_hi, lam_min, lam_max = 32.0, 184.0, 5.0, 26.0
 
@@ -256,7 +245,6 @@ def analyze_run(rel_dir: str) -> Tuple[Dict[str, object], Dict[str, np.ndarray]]
     }
 
     arrays = {
-        "pom0_ret": pom0_ret.astype(np.float16),
         "pom0_malus": pom0_raw.astype(np.float16),
         "pom45": pom45_raw.astype(np.float16),
         "top_c8_nm": c8_up.astype(np.float16),
@@ -266,6 +254,7 @@ def analyze_run(rel_dir: str) -> Tuple[Dict[str, object], Dict[str, np.ndarray]]
         "ps_profile_nm": spec["ps_profile_nm"],
         "c8_detrended_nm": spec["c8_detrended_nm"],
         "c8_bandpass_nm": spec["c8_bandpass_nm"],
+        "ps_bandpass_nm": spec["ps_bandpass_nm"],
         "fft_freqs_inv_um": spec["fft_freqs_inv_um"],
         "fft_psd": spec["fft_psd"],
         "t_s": t_arr,
@@ -289,16 +278,12 @@ def save_mp4_and_gif(frames_rgb: List[np.ndarray], stem: Path, fps: int = 10) ->
 
     h, w, _ = frames_rgb[0].shape
     h2, w2 = h - (h % 2), w - (w % 2)
-    if mp4_p.exists() and gif_p.exists() and mp4_p.stat().st_size > 10000 and gif_p.stat().st_size > 10000:
-        return {
-            "mp4": mp4_p.name,
-            "gif": gif_p.name,
-            "frames": len(frames_rgb),
-            "fps": fps,
-            "resolution": f"{w2}x{h2}",
-            "decoded_ok": True,
-        }
     even_frames = [np.ascontiguousarray(fr[:h2, :w2, :], dtype=np.uint8) for fr in frames_rgb]
+
+    kf_dir = stem.parent / "keyframes"
+    kf_dir.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(even_frames[len(even_frames) // 2]).save(str(kf_dir / f"{stem.name}_mid.png"))
+    Image.fromarray(even_frames[-1]).save(str(kf_dir / f"{stem.name}_final.png"))
 
     cmd = [
         FFMPEG_EXE, "-y",
@@ -365,11 +350,10 @@ def export_paired_2to3_animation(
             c8_nm = (h_nm - hb_nm) * ex.field("top_C8", k)
             pom = pom_continuous_smooth(ch, ori, ord_f, polarizer_deg=0.0, upsample=2)
             c8_up = smooth_scalar_field(c8_nm, upsample=2, sigma_cells=0.30)
-            pom_r = pom_retardance_coupled(pom, c8_up, ref_nm=10.3)
 
             ax_p = axes[2 * base_i]
             ax_c = axes[2 * base_i + 1]
-            ax_p.imshow(pom_r, origin="lower", extent=[0, ex.lx, 0, ex.ly], aspect="equal", cmap="gray", vmin=0, vmax=1)
+            ax_p.imshow(pom, origin="lower", extent=[0, ex.lx, 0, ex.ly], aspect="equal", cmap="gray", vmin=0, vmax=1)
             ax_p.set_title(f"{tag}\nPOM 0°/90° (2:3)", fontsize=8.0)
             add_true_aspect_scale_bar(ax_p, ex.lx, ex.ly, 50.0)
 
@@ -385,7 +369,7 @@ def export_paired_2to3_animation(
                 ax.set_ylabel("Transverse y (μm)", fontsize=7.5)
             ax.tick_params(labelsize=7.0)
 
-        fig.suptitle(f"{title_prefix} | t = {t_s:.2f} s (200 × 300 μm, Exact 2:3)", fontsize=9.8, fontweight="bold", y=0.95)
+        fig.suptitle(f"{title_prefix} | t = {t_s:.2f} s (200 × 300 μm, 2:3)", fontsize=8.4, fontweight="bold", y=0.95)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
 
@@ -413,13 +397,12 @@ def export_4mm2_1to1_animation(rel_dir: str, out_stem: Path, title_str: str) -> 
         pom = pom_8channel_smooth(ch, ord_f, polarizer_deg=0.0, n_channels=nch, upsample=2)
         c8_up = smooth_scalar_field(c8_nm, upsample=2, sigma_cells=0.30)
         ps_up = smooth_scalar_field(ps_nm, upsample=2, sigma_cells=0.30)
-        pom_r = pom_retardance_coupled(pom, c8_up, ref_nm=10.3)
 
         fig = plt.figure(figsize=(9.0, 3.65), dpi=130)
         gs = fig.add_gridspec(1, 3, left=0.07, right=0.98, bottom=0.14, top=0.82, wspace=0.26)
         ax0, ax1, ax2 = [fig.add_subplot(gs[0, m]) for m in range(3)]
 
-        ax0.imshow(pom_r, origin="lower", extent=[0, 2000, 0, 2000], aspect="equal", cmap="gray", vmin=0, vmax=1)
+        ax0.imshow(pom, origin="lower", extent=[0, 2000, 0, 2000], aspect="equal", cmap="gray", vmin=0, vmax=1)
         ax0.set_title("POM 0°/90° (2×2 mm, 1:1)", fontsize=8.2)
         add_true_aspect_scale_bar(ax0, 2000.0, 2000.0, 500.0)
 
@@ -439,7 +422,7 @@ def export_4mm2_1to1_animation(rel_dir: str, out_stem: Path, title_str: str) -> 
                 ax.set_ylabel("y (μm)", fontsize=7.6)
             ax.tick_params(labelsize=7.0)
 
-        fig.suptitle(f"{title_str} | t = {t_s:.2f} s (4.0 mm², Exact 1:1)", fontsize=9.6, fontweight="bold", y=0.95)
+        fig.suptitle(f"{title_str} | t = {t_s:.2f} s (4.0 mm², 1:1)", fontsize=8.3, fontweight="bold", y=0.95)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
 
@@ -465,7 +448,7 @@ def main() -> None:
         target = npz_4mm2 if m["lx_um"] >= 1500.0 else npz_200
         for k, v in arrs.items():
             # Store heavy 2D maps only for plotted showcase runs to keep .npz < 15 MB!
-            if k in ("pom0_ret", "pom0_malus", "pom45", "top_c8_nm", "bot_ps_nm"):
+            if k in ("pom0_malus", "pom45", "top_c8_nm", "bot_ps_nm"):
                 if short in (
                     "v1_200x300_steady_seed1",
                     "v2_200x300_osc_A14_f80_seed1",
@@ -473,8 +456,8 @@ def main() -> None:
                     "v2_200x300_osc_A8_f40",
                     "v2_200x300_osc_A14_f40",
                     "v2_200x300_osc_A8_f80",
-                    "v2_200x300_U150_steady_banding",
-                    "v2_200x300_U150_osc_A22_f80Hz",
+                    "v2_200x300_U240_PS4p5_steady",
+                    "v2_200x300_U240_PS4p5_osc_A18_f80Hz",
                     "v3_4mm2_full_steady_ripples",
                     "v3_4mm2_full_osc_A28_f80Hz",
                 ):
@@ -529,22 +512,22 @@ def main() -> None:
         "Oscillating Stage (14 μm, 80 Hz)",
     )
     anims["anim_v2"] = export_paired_2to3_animation(
-        "V2_200x300_stage_osc/v2_200x300_U150_steady_banding",
-        "V2_200x300_stage_osc/v2_200x300_U150_osc_A22_f80Hz",
+        "V2_200x300_stage_osc/v2_200x300_U240_PS4p5_steady",
+        "V2_200x300_stage_osc/v2_200x300_U240_PS4p5_osc_A18_f80Hz",
         ANIM_DIR / "anim_v2_200x300_2to3_U150_stickslip_osc_rescue",
-        "Slow-Speed (U = 150 μm/s) Stick-Slip Banding vs Stage Oscillation",
-        "Steady 150 μm/s (A = 0)",
-        "Oscillating 150 μm/s (22 μm, 80 Hz)",
+        "High-PS (4.5 mg/mL, 240 μm/s) Viscoelastic Ripples vs Stage Oscillation",
+        "Steady 240 μm/s (PS 4.5)",
+        "Osc 240 μm/s (18 μm, 80 Hz)",
     )
     anims["anim_v3"] = export_4mm2_1to1_animation(
         "groupV3_4mm2/v3_4mm2_full_steady_ripples",
         ANIM_DIR / "anim_v3_4mm2_1to1_full_flow_jeffery_steady_ripples",
-        "4.0 mm² Full Two-Layer + Viscoelastic Flow + 3D Jeffery (Steady Stage, Rippled)",
+        "4.0 mm² Two-Layer + Viscoelastic Flow + 3D Jeffery (Steady Stage, Rippled)",
     )
     anims["anim_v4"] = export_4mm2_1to1_animation(
         "groupV3_4mm2/v3_4mm2_full_osc_A28_f80Hz",
         ANIM_DIR / "anim_v4_4mm2_1to1_full_flow_jeffery_stage_osc_smooth",
-        "4.0 mm² Full Two-Layer + Viscoelastic Flow + 3D Jeffery (Stage Oscillation 28 μm / 80 Hz)",
+        "4.0 mm² Two-Layer + Viscoelastic Flow + 3D Jeffery (Oscillating 28 μm / 80 Hz)",
     )
 
     m_s4 = all_metrics["v3_4mm2_full_steady_ripples"]

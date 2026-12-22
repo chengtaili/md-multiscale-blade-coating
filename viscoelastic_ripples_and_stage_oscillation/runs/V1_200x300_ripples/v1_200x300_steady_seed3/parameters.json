@@ -14,6 +14,6 @@
   "f_osc_Hz": 0.0,
   "flow_step_s": 0.002,
   "movie_frames": 1,
-  "cpuset": "8,10,12,14",
+  "cpuset": "28-31",
   "fv_threads": 4
 }

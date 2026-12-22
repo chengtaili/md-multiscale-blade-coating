@@ -13,7 +13,7 @@
   "A_osc_um": 14.0,
   "f_osc_Hz": 80.0,
   "flow_step_s": 0.002,
-  "movie_frames": 46,
-  "cpuset": "8,10,12,14",
+  "movie_frames": 43,
+  "cpuset": "24-27",
   "fv_threads": 4
 }

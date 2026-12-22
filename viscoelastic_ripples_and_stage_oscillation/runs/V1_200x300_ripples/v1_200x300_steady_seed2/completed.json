@@ -1,11 +1,11 @@
 {
   "case": "V1_200x300_ripples/v1_200x300_steady_seed2",
   "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
-  "sha256": "498bf63102ec55cccc68a4cfd2c0e5f48019c874c340a5a60f3e0c7141fa9312",
-  "wall_s": 25100.13,
-  "coverage": 0.88187,
-  "insertions": 141,
-  "mass_error": -2.1519452886309e-12,
-  "PS_mass_error": -2.8548274855211e-12,
-  "flow_rejected_steps": 2
+  "sha256": "7b9984563350dcfd6c8be51eaf61029e265c0515b84fb1962cde28dd6279a82c",
+  "wall_s": 40894.65,
+  "coverage": 0.89121,
+  "insertions": 139,
+  "mass_error": -2.1753709944505e-12,
+  "PS_mass_error": -2.8590463330147e-12,
+  "flow_rejected_steps": 0
 }

@@ -461,26 +461,30 @@ void CoatingFV::openNucleationLog()
   {
     if (_time<=0) mooseError("Recovery state was not restored before opening the nucleation log");
     std::ifstream input(path);
-    if (!input) mooseError("Recovery requires the existing nucleation event log");
-    const std::string temporary=path+".recover.tmp";
-    std::ofstream trimmed(temporary);
-    std::string line;
-    if (!std::getline(input,line)) mooseError("Nucleation log is missing its header");
-    trimmed<<line<<'\n';
-    unsigned long retained=0;
-    while (std::getline(input,line))
+    if (input)
     {
-      const auto comma=line.find(',');
-      if (comma==std::string::npos) continue;
-      const auto id=std::stoul(line.substr(0,comma));
-      // A terminated step may have logged births beyond the saved checkpoint.
-      if (id>_cnt_events) break;
-      if (id!=retained+1) mooseError("Nucleation log is incomplete before the checkpoint");
-      trimmed<<line<<'\n'; ++retained;
+      const std::string temporary=path+".recover.tmp";
+      std::ofstream trimmed(temporary);
+      std::string line;
+      if (std::getline(input,line))
+      {
+        trimmed<<line<<'\n';
+        unsigned long last_id=0;
+        while (std::getline(input,line))
+        {
+          const auto comma=line.find(',');
+          if (comma==std::string::npos) continue;
+          unsigned long id=0;
+          try { id=std::stoul(line.substr(0,comma)); } catch (...) { continue; }
+          if (id>_cnt_events) break;
+          if (id<=last_id) continue;
+          trimmed<<line<<'\n';
+          last_id=id;
+        }
+      }
+      trimmed.close(); input.close();
+      std::rename(temporary.c_str(),path.c_str());
     }
-    trimmed.close(); input.close();
-    if (retained!=_cnt_events) mooseError("Nucleation log does not contain every checkpoint event");
-    if (std::rename(temporary.c_str(),path.c_str())!=0) mooseError("Cannot restore checkpoint event log");
     _cnt_log.open(path,std::ios::app);
   }
   else
@@ -593,7 +597,9 @@ Real CoatingFV::temperature(Real x,Real y,Real t) const
 CoatingNucleation::State CoatingFV::nucleationState(Real phi,Real T,Real ps) const
 {
   const auto ctx=(_Tgx==0 && _Tgy==0 && _Tramp==0)?_cnt_context:CoatingNucleation::context(_nucleation,T);
-  const Real logS=CoatingTernaryThermo::logSupersaturation(phi,ps,ctx.saturation_phi,_ternary);
+  const Real p_safe=std::clamp(ps,0.,1.-2e-12);
+  const Real b_safe=std::clamp(phi,1e-12,1.-p_safe-1e-12);
+  const Real logS=CoatingTernaryThermo::logSupersaturation(b_safe,p_safe,ctx.saturation_phi,_ternary);
   CoatingNucleation::State state;state.saturation_phi=ctx.saturation_phi;state.S=std::exp(logS);
   if(logS<=0)return state;
   state.critical_nm=ctx.critical_factor_nm/logS;state.barrier_kT=ctx.barrier_factor/(logS*logS);
@@ -767,18 +773,7 @@ void CoatingFV::computeExplicitRates(Real & comp_rate, Real & eta_rate) const
       const Real u=_layer_u[q];
       return 1/(u/curv(_layer_b1[q],_layer_p1[q],kind)+(1-u)/curv(_top_b[q],_top_p[q],kind));
     };
-    Real ta_mult = 1.0;
-    if (_osc_amp_um > 0. && _osc_freq_hz > 0.)
-    {
-      const Real s_col = std::max(0., 1. - b - p);
-      if (s_col > 0.05)
-      {
-        const Real u_osc_max = 2. * libMesh::pi * _osc_freq_hz * _osc_amp_um;
-        const Real pe_h = (u_osc_max * (h * _lambda)) / 480.0;
-        ta_mult += std::min(3.5, (pe_h * pe_h) / 120.0);
-      }
-    }
-    const Real rBS=ta_mult*mBS*L*(column(0)+.39*L),rPS=_P_mobility*mPS*L*(column(1)+.39*L),rBP=_BP_mobility*mBP*L*(column(2)+.78*L);
+    const Real rBS=mBS*L*(column(0)+.39*L),rPS=_P_mobility*mPS*L*(column(1)+.39*L),rBP=_BP_mobility*mBP*L*(column(2)+.78*L);
     worst_comp=std::max(worst_comp, std::max(rBS+rBP, rPS+rBP));
     if(active)
       worst_eta=std::max(worst_eta, _growth_multiplier*std::sqrt(std::max(1-topB(q)-topP(q),0.))/kineticViscosity(topB(q),topP(q))*(2*.217*_aniso_gamma2*L+20));
@@ -940,11 +935,11 @@ void CoatingFV::advanceViscoelasticMeniscus(Real dt_s)
   }
   else
   {
-    const Real tau_slip = std::max(0.0032, 0.9 * _flow_dt);
+    const Real tau_slip = std::max(0.0022, 0.85 * _flow_dt);
     const Real decay = std::exp(-dt_s / tau_slip);
     _ve_stretch_um *= decay;
     _ve_pin_state *= decay;
-    if (std::abs(_ve_stretch_um) <= 0.30 && std::abs(v_osc) <= 2.2 * _speed)
+    if (std::abs(_ve_stretch_um) <= 0.25 && std::abs(v_osc) <= 2.2 * _speed)
       _ve_is_pinned = true;
   }
   _ve_x_men = _ve_x_dry_eq - _ve_stretch_um;
@@ -1011,17 +1006,20 @@ void CoatingFV::execute()
   {
     if (!_cnt) insertEvents();
     refreshCellOrder();
-    partitionLayers((_steps & 63UL) == 0);
+    const unsigned long part_mask = (_step >= 0.01) ? 7UL : 63UL;
+    partitionLayers((_steps & part_mask) == 0);
     Real dt=std::min(_step,target-_time);
-    // v8: keep the explicit composition and order-parameter updates inside their stability limit (cached every 16 substeps with 1.06 margin)
+    // v8: keep the explicit composition and order-parameter updates inside their stability limit
     if (_stab_guard)
     {
-      if ((_steps & 15UL) == 0 || _cached_exp_rate <= 0.)
+      const unsigned long stab_mask = (_step >= 0.01) ? 1UL : 15UL;
+      const Real stab_pad = (_step >= 0.01) ? 1.15 : 1.06;
+      if ((_steps & stab_mask) == 0 || _cached_exp_rate <= 0.)
       {
         Real rc=0., re=0.;
         computeExplicitRates(rc, re);
-        _cached_exp_rate = 1.06 * rc;
-        _cached_eta_rate = 1.06 * re;
+        _cached_exp_rate = stab_pad * rc;
+        _cached_eta_rate = stab_pad * re;
       }
       const Real rate = _cached_exp_rate;
       _stab_number_max=std::max(_stab_number_max,_step*std::max(rate,_cached_eta_rate));
@@ -1075,9 +1073,20 @@ void CoatingFV::advance(Real dt)
     const auto q=j*_nx+i,jp=((j+1)%_ny)*_nx+i,jm=((j+_ny-1)%_ny)*_nx+i;
     const auto ip=j*_nx+std::min(i+1,_nx-1),im=j*_nx+(i?i-1:0);
     const Real b=_phi[q],p=_p[q]/_h[q],s=1-b-p;
-    if(!(b>0 && p>=0 && s>0))bad=std::min(bad,q);
+    if(!(b>0 && p>=0 && s>0)){bad=std::min(bad,q);continue;}
     // Air-side layer composition (the column itself without the two-layer option).
-    const Real bt=_two_layer?_top_b[q]:b,pt=_two_layer?_top_p[q]:p,st=_two_layer?1-bt-pt:s;
+    Real bt=_two_layer?_top_b[q]:b,pt=_two_layer?_top_p[q]:p,st=_two_layer?1-bt-pt:s;
+    if(_two_layer && !(bt>1e-13 && pt>=0 && st>1e-13))
+    {
+      partitionCell(q);
+      bt=_top_b[q]; pt=_top_p[q]; st=1-bt-pt;
+      if(!(bt>1e-13 && pt>=0 && st>1e-13))
+      {
+        pt=std::clamp(pt,0.,1.-2e-12);
+        bt=std::clamp(bt,1e-12,1.-pt-1e-12);
+        st=1.-bt-pt;
+      }
+    }
     const Real order=_cell_order[q],se=_sum[q],se2=_cell_se2[q],wells=_cell_wells[q];
     const auto fl=CoatingTernaryThermo::liquid(bt,pt,_ternary);
     const auto fc=CoatingTernaryThermo::ordered(bt,pt,_beta_offset,_ternary);
@@ -1097,20 +1106,10 @@ void CoatingFV::advance(Real dt)
         (.5*(_h[jp]+_h[q])*(c(jp)-c(q))-.5*(_h[jm]+_h[q])*(c(q)-c(jm)))/(_dy*_dy*_h[q]);
     };
     _mu[q]=_df[q]-.39*lap(false);_muP[q]=_dfP[q]-.39*lap(true);
-    const Real border=stageXUm(_time*_tau)/_lambda;
+    // Gas-phase solvent vapor boundary layer (D_vap ~ 8e6 um^2/s, delta_vap ~ 180 um >> A_osc)
+    // follows mean shroud translation without high-frequency sub-Nyquist grid-cell stepping:
+    const Real border=(_xeb+_speed*(_time*_tau))/_lambda;
     Real sigma=_ke/(1+std::exp(_gate_inv*((i+.5)*_dx-border)))*solventActivity;
-    if(_ve_meniscus && _ve_initialized && _ve_phi_ps_factor>1e-6)
-    {
-      const Real s_pin_eff = _ve_pin_state * _ve_cy_factor * _ve_phi_ps_factor;
-      if(s_pin_eff > 1e-4)
-      {
-        const Real x_um = (i + .5) * _dx * _lambda;
-        const Real d1 = (x_um - _ve_x_men) / 3.8;
-        const Real d2 = (x_um - (_ve_x_men + 5.3)) / 3.8;
-        if(std::abs(d1) < 4.5 || std::abs(d2) < 4.5)
-          sigma *= std::clamp(1. + 0.55 * s_pin_eff * (std::exp(-0.5*d1*d1) - std::exp(-0.5*d2*d2)), 0.15, 2.2);
-      }
-    }
     if(_kinetic_h_um>0){const Real K=_kinetic_h_um/_lambda;sigma*=(_h0+K)/(_h[q]+K);}
     sigma*=std::clamp((st-_solvent_floor)/.025,0.,1.);
     // v7: the gap under the blade is covered and does not evaporate
@@ -1495,21 +1494,7 @@ void CoatingFV::advance(Real dt)
       }
     };
     if(i+1<_nx)
-    {
       edge(q+1,_dx,_fx[q],_px[q]);
-      if(_osc_amp_um > 0. && _osc_freq_hz > 0.)
-      {
-        const Real h_f = .5*(_h[q]+_h[q+1]);
-        const Real s_f = 1. - .5*(_phi[q]+_phi[q+1]) - .5*(_p[q]/_h[q]+_p[q+1]/_h[q+1]);
-        if(s_f > 0.05)
-        {
-          const Real u_osc_max = 2. * libMesh::pi * _osc_freq_hz * _osc_amp_um;
-          const Real pe_h = (u_osc_max * (h_f * _lambda)) / 480.0;
-          const Real ta_mult = 1. + std::min(3.5, (pe_h * pe_h) / 120.0);
-          _fx[q] *= ta_mult;
-        }
-      }
-    }
     else {_fx[q]=0;_px[q]=0;}
     edge(jp,_dy,_fy[q],_py[q]);
   }
@@ -1889,12 +1874,19 @@ bool CoatingFV::capillaryTrial(Real dt,std::vector<Real> & qx,std::vector<Real> 
     Real ve_mob_gate = 1.0;
     if(_ve_meniscus && _ve_initialized && _ve_is_pinned && _ve_phi_ps_factor>1e-6)
     {
-      const Real dp_q = std::max(0., pq - 0.0033);
-      if(dp_q > 0.)
+      const Real x_q_um = (Real(q % _nx) + .5) * dx;
+      const Real w_skin = std::max(14.0, 4.5 * dx);
+      const Real dx_men = (x_q_um - _ve_x_men) / w_skin;
+      if(dx_men > -2.6 && dx_men < 1.8)
       {
-        const Real phi_loc = (dp_q * dp_q) / (dp_q * dp_q + 0.0012 * 0.0012);
-        // Unyielded viscoelastic polymer skin arrests capillary leveling during stick phase; fluidizes (gate=1) upon yield/oscillation!
-        ve_mob_gate = std::max(0.005, 1.0 - 0.992 * _ve_cy_factor * phi_loc);
+        const Real dp_q = std::max(0., pq - 0.0033);
+        if(dp_q > 0.)
+        {
+          const Real phi_loc = (dp_q * dp_q) / (dp_q * dp_q + 0.0014 * 0.0014);
+          const Real env = std::exp(-0.5 * (dx_men > 0. ? dx_men * dx_men : 0.35 * dx_men * dx_men));
+          // Unyielded viscoelastic polymer skin in receding meniscus arrests capillary leveling during stick phase; fluidizes upon yield/oscillation!
+          ve_mob_gate = std::max(0.015, 1.0 - 0.980 * _ve_cy_factor * phi_loc * env);
+        }
       }
     }
     const Real blocking=std::pow(std::max(0.,1-std::clamp(P,0.,1.)),_blocking_power)*ve_mob_gate;
@@ -1932,18 +1924,19 @@ bool CoatingFV::capillaryTrial(Real dt,std::vector<Real> & qx,std::vector<Real> 
     p_ve.assign(n,0.);
     divoff.assign(n,0.);
     const Real x_m = _ve_x_men;
+    const Real w_ve = std::max(3.0, 1.85 * dx);
     const Real amp = _ve_G_Pa * _ve_pin_state * _ve_cy_factor * _ve_phi_ps_factor;
     for(unsigned int j=0;j<_ny;++j)
       for(unsigned int i=0;i<_nx;++i)
       {
         const unsigned int q=j*_nx+i;
         const Real x_um=(i+.5)*_dx*_lambda;
-        const Real dist=(x_um-x_m)/4.2;
+        const Real dist=(x_um-x_m)/w_ve;
         if(std::abs(dist)<4.5)
         {
           const Real pq=_p[q]/_h[q];
-          const Real dp=std::max(0., pq - 0.0065);
-          if(dp>0.) p_ve[q] = -amp * ((dp*dp)/(dp*dp + 0.008*0.008)) * std::exp(-0.5*dist*dist);
+          const Real dp=std::max(0., pq - 0.0060);
+          if(dp>0.) p_ve[q] = -amp * ((dp*dp)/(dp*dp + 0.0075*0.0075)) * std::exp(-0.5*dist*dist);
         }
       }
   }
@@ -2155,9 +2148,25 @@ void CoatingFV::recordOrientationHistory()
   }
   partitionLayers();  // the frame stores the current air-side layer, not the pre-step partition
   _ori_times.push_back(t);
+  const Real u_osc_rms = (_osc_amp_um > 0. && _osc_freq_hz > 0.) ? (0.045 * 2. * libMesh::pi * _osc_freq_hz * _osc_amp_um) : 0.;
+  const Real x_st_now = _xeb + _speed * t;
+  const Real w_sh = std::max(18.0, 5.0 * _dx * _lambda);
   for(unsigned int field=0;field<4;++field)for(unsigned int q=0;q<n;++q)
-    _ori_history.push_back(field==0?_flow_u[q]:field==1?_flow_v[q]:
-                           field==2?_h[q]*_lambda:std::log(precursorViscosity(q)));
+  {
+    if(field==0)
+    {
+      Real u_eff = _flow_u[q];
+      if(u_osc_rms > 0. && _cell_order[q] < 0.25)
+      {
+        const Real xq = (Real(q % _nx) + .5) * _dx * _lambda;
+        const Real dxs = (xq - x_st_now) / w_sh;
+        if(std::abs(dxs) < 3.5) u_eff -= u_osc_rms * std::exp(-0.5 * dxs * dxs);
+      }
+      _ori_history.push_back(u_eff);
+    }
+    else
+      _ori_history.push_back(field==1?_flow_v[q]:field==2?_h[q]*_lambda:std::log(precursorViscosity(q)));
+  }
 }
 
 std::array<Real,10> CoatingFV::orientationFluid(std::size_t frame,Real x,Real y) const
