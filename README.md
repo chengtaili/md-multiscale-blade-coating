@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **31 publication-grade multi-panel figures (true `aspect='equal'` physical proportions & diffuse-interface Stokes anti-aliasing)**, **17 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **16 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `208` native `MOOSE` continuum runs up to `4.0 mm²`):
+This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **35 publication-grade multi-panel figures (true `aspect='equal'` physical proportions & diffuse-interface Stokes anti-aliasing)**, **21 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **17 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `225` native `MOOSE` continuum runs up to `4.0 mm²`):
 
 1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4` & `c8_btbt_oct2026_animations_and_ps_separation/`)**:
    - Explains vertical **`PS`-bottom / `(001)` `C8-BTBT`-top** bilayer self-stratification (`10.30 nm` top `(001)` `C8-BTBT` single crystal over `3.70 nm` bottom vitrified `PS-192k` with `92.6%` bottom `PS` purity; `2D PS under C8 = 3.43–3.47 nm` vs oligomeric `PS-5` surface-skinning inversion) and crossed-polarizer POM birefringence (`0°/90°` dark extinction with `18.3×` `[100]`-core extinction contrast vs `45°/135°` bright ribbons across the 25-point `(T, U)` window, `PS` blend series `0.25–7.0 mg/mL`, and blade gaps `g = 5–50 μm`).
@@ -196,6 +196,45 @@ Grounded in experimental solution-shearing meniscus-instability mitigation from 
 
 ---
 
+## Zero-Tuning Generalization of Viscoelastic Meniscus Ripples & Periodic Stage Oscillation Defect Elimination to `TIPS-Pentacene : PS-192k / Toluene` (`45 °C`, `tips_viscoelastic_ripples_and_stage_oscillation/`)
+
+Directly transferring our Stages `E1–E3` explicit-solvent GPU MD transport ($D_{\mathrm{TIPS}} = 677.62\ \mu\mathrm{m}^2/\mathrm{s}$, $D_{\mathrm{PS-192k}} = 28.37\ \mu\mathrm{m}^2/\mathrm{s}$, $\eta_0 = 0.442\ \mathrm{mPa\cdot s}$, $\gamma_{LV} = 27.26\ \mathrm{mN/m}$), interfacial `SiO₂-OH` / air wetting ($W_P = +3.410\ k_B T$), and 2D brickwork precursor hydrodynamic anisotropy ($r_p = 2.6643, \beta_{\mathrm{Jeffery}} = 0.7530, D_r = 91.9\ \mathrm{s}^{-1}$) into `moose_viscoelastic_osc_app/coating-opt` generalizes the calibrated viscoelastic meniscus ripple and periodic stage-oscillation (*piezoshearing*) framework to **`TIPS-Pentacene : PS` in Toluene** — the exact experimental benchmark system of **Teixeira da Rocha, Qu, Diao, Mannsfeld et al.** (*ACS Appl. Mater. Interfaces* **2019**, *11*, 30079, `DOI: 10.1021/acsami.9b07832`) and **Giri / Diao / Bao** (*Nature* **2011**, *480*, 504; *Nat. Mater.* **2013**, *12*, 665; `17` native MOOSE production runs; theory in [`tips_viscoelastic_ripples_and_stage_oscillation/LITERATURE_AND_TIPS_VISCOELASTIC_THEORY.md`](tips_viscoelastic_ripples_and_stage_oscillation/LITERATURE_AND_TIPS_VISCOELASTIC_THEORY.md)):
+
+| Regime / Control (`TIPS-Pentacene : PS / Toluene` @ `45 °C`) | Domain & Exact Aspect | FV Mesh ($\Delta x$) | Stage Oscillation | Coated Coverage | Top `TIPS` Ripple RMS | Peak Ripple FFT PSD | Physical Finding |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| Ultra-Fine Steady (`n = 3` seeds, `320 μm/s`) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `A = 0` (Steady) | `88.9 ± 0.6%` | `0.302 ± 0.006 nm` | `0.809 ± 0.069 nm²` | Pure-Malus 2D brickwork ribbons + `8.45 μm` viscoelastic meniscus ripples (`PS` bottom `3.34 nm`) |
+| Ultra-Fine Stage Oscillation (`n = 3` seeds, `320 μm/s`) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `16 μm, 80 Hz` | `88.5 ± 0.5%` | `0.167 ± 0.027 nm` | `0.027 ± 0.011 nm²` | **`96.66 ± 1.52%`** paired spectral ripple elimination (`75.6%` bottom-`PS` ripple RMS drop); `S2` rises `0.33 → 0.55` |
+| Polymer-Free Newtonian Control (`PS = 0`) | `200 × 300 μm` (`2:3`) | `280 × 420` (`0.714 μm`) | `A = 0` (`PS = 0`) | `93.9%` | `0.111 nm` | `0.0110 nm²` | **`98.5%`** lower PSD than `PS-192k` Steady seed 1, confirming polymer viscoelastic origin in toluene |
+| Timestep Invariance (`dt = 2 ms` vs `1 ms`) | `200 × 300 μm` (`2:3`) | `200 × 300` (`1.00 μm`) | `A = 0` | `87.8%` / `87.3%` | `0.227` / `0.258 nm` | `0.542` / `0.613 nm²` | Identical **`8.444 μm`** ripple wavelength upon halving `flow_step_s` |
+| Elevated-`PS` Buried Dielectric (`4.5 mg/mL`, `260 μm/s`) | `200 × 300 μm` (`2:3`) | `200 × 300` (`1.00 μm`) | `A = 0` vs `18 μm, 80 Hz` | `74.5%` / `74.4%` | `0.306 → 0.373 nm` | `0.166 → 0.0266 nm²` | **`84.0%`** PSD drop & bottom `SiO₂/PS` (`4.81 nm`) ripple RMS drops `0.0578 → 0.0365 nm` (**`-36.8%`**) |
+| Full `4.0 mm²` Steady Flow + 3D Jeffery (`320 μm/s`) | `2,000 × 2,000 μm` (`1:1`) | `640 × 640` (`3.125 μm`) | `A = 0` (Steady) | `99.99%` | `0.481 nm` | `7.372 nm²` | Continuous `2 mm` 2D brickwork ribbons (`S2 = 0.80`, `PS` `3.365 nm`) with `32.3 μm` periodic thickness ripples |
+| Full `4.0 mm²` Stage-Oscillated Flow + 3D Jeffery (`320 μm/s`) | `2,000 × 2,000 μm` (`1:1`) | `640 × 640` (`3.125 μm`) | `30 μm, 80 Hz` | `99.99%` | `0.073 nm` | `0.123 nm²` | **`98.33%`** PSD drop (`84.8%` RMS drop), `2 mm`-long ripple-free 2D brickwork single-crystal ribbons (`S2 = 0.74`) |
+
+### `TIPS-Pentacene : PS / Toluene` Dynamic Viscoelastic Ripple & `4.0 mm²` Stage-Oscillation Animations (`anim_t1`–`anim_t4`, Decoded `.gif` & `.mp4`)
+
+1. **`200 × 300 μm` (Exact `2:3`, `280 × 420`, `Δx = 0.714 μm`) `TIPS-Pentacene : PS / Toluene` Pure-Malus Brickwork POM & Steady Viscoelastic Ripples (`λ = 8.45 μm`) vs `16 μm / 80 Hz` Stage Oscillation (`96.66 ± 1.52%` PSD Elimination, [`MP4`](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t1_tips_200x300_2to3_steady_ripples_vs_stage_osc.mp4))**:
+   ![TIPS 200x300 2:3 Steady Ripples vs Stage Oscillation](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t1_tips_200x300_2to3_steady_ripples_vs_stage_osc.gif)
+2. **Elevated-`PS` (`4.5 mg/mL`, `U = 260 μm/s`, `4.81 nm` Bottom `SiO₂/PS`) `TIPS-Pentacene : PS` Viscoelastic Ripples vs `18 μm / 80 Hz` Stage Oscillation (`84.0%` PSD Drop & `-36.8%` Bottom-`PS` Ripple RMS, [`MP4`](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t2_tips_200x300_2to3_PS4p5_steady_vs_stage_osc.mp4))**:
+   ![TIPS Elevated-PS 260 um/s Viscoelastic Ripples vs Stage Oscillation](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t2_tips_200x300_2to3_PS4p5_steady_vs_stage_osc.gif)
+3. **Full `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`, `640 × 640`) `TIPS-Pentacene : PS` Two-Layer + Viscoelastic Capillary Flow + 3D Jeffery — Steady Stage Continuous `2 mm` Brickwork Ribbons (`100%` Coverage, `S2 = 0.80`) with Periodic Meniscus Ripples (`λ = 32.3 μm`, `RMS = 0.481 nm`, [`MP4`](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t3_tips_4mm2_1to1_full_flow_jeffery_steady_ripples.mp4))**:
+   ![TIPS 4.0 mm2 Full Flow Jeffery Steady Viscoelastic Ripples](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t3_tips_4mm2_1to1_full_flow_jeffery_steady_ripples.gif)
+4. **Full `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`, `640 × 640`) `TIPS-Pentacene : PS` Two-Layer + Viscoelastic Capillary Flow + 3D Jeffery — `30 μm / 80 Hz` Stage Oscillation Ripple-Free `2 mm` Brickwork Ribbons (`98.33%` PSD Drop, `RMS = 0.073 nm`, `100%` Coverage, `S2 = 0.74`, [`MP4`](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t4_tips_4mm2_1to1_full_flow_jeffery_stage_osc_smooth.mp4))**:
+   ![TIPS 4.0 mm2 Full Flow Jeffery Stage Oscillation Smooth](tips_viscoelastic_ripples_and_stage_oscillation/animations/anim_t4_tips_4mm2_1to1_full_flow_jeffery_stage_osc_smooth.gif)
+
+### `TIPS-Pentacene : PS` Viscoelastic Figure 1 — Contact-Line Stretch, Timestep & `PS = 0` Controls, Spatial FFT & Cross-System `n = 3` Comparison vs `C8-BTBT : PS`
+![TIPS Oscillation Figure 1 Mechanism Controls and Cross-System Comparison](tips_viscoelastic_ripples_and_stage_oscillation/figures/tips_osc_fig1_mechanism_controls_and_c8_cross_system.png)
+
+### `TIPS-Pentacene : PS` Viscoelastic Figure 2 — Ultra-Fine `200 × 300 μm` (Exact `2:3`, `Δx = 0.714 μm`) Pure-Malus Brickwork POM & Steady Ripples vs `80 Hz` Stage-Oscillated Smooth Bilayer
+![TIPS Oscillation Figure 2 200x300 2:3 Steady vs Oscillating POM and Bilayer](tips_viscoelastic_ripples_and_stage_oscillation/figures/tips_osc_fig2_200x300_2to3_steady_vs_oscillating_pom_and_bilayer.png)
+
+### `TIPS-Pentacene : PS` Viscoelastic Figure 3 — Universal `2πfA` Shear-Thinning Threshold (`TIPS` vs `C8-BTBT`) & Elevated-`PS` (`4.5 mg/mL`) Buried `SiO₂/PS` Smoothing
+![TIPS Oscillation Figure 3 Phase Diagram and Buried PS Smoothing](tips_viscoelastic_ripples_and_stage_oscillation/figures/tips_osc_fig3_stage_oscillation_phase_diagram_and_ps4p5_smoothing.png)
+
+### `TIPS-Pentacene : PS` Viscoelastic Figure 4 — Monolithic `4.0 mm²` (`2,000 × 2,000 μm`, Exact `1:1`) Two-Layer + Viscoelastic Flow + 3D Jeffery Steady vs Stage-Oscillated Brickwork Atlas
+![TIPS Oscillation Figure 4 4.0 mm2 Full Flow Jeffery Steady vs Oscillating Atlas](tips_viscoelastic_ripples_and_stage_oscillation/figures/tips_osc_fig4_4mm2_1to1_full_flow_jeffery_steady_vs_oscillating_atlas.png)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -211,7 +250,7 @@ Grounded in experimental solution-shearing meniscus-instability mitigation from 
 │   ├── Makefile
 │   ├── include/kernels/CoatingFV.h
 │   └── src/kernels/CoatingFV.C
-├── viscoelastic_ripples_and_stage_oscillation/           # 17-run 200x300 um (2:3, n=3) & 4.0 mm2 (1:1) viscoelastic ripple & stage-oscillation suite
+├── viscoelastic_ripples_and_stage_oscillation/           # 17-run C8-BTBT:PS/CB 200x300 um (2:3, n=3) & 4.0 mm2 (1:1) viscoelastic ripple & stage-oscillation suite
 │   ├── LITERATURE_AND_VISCOELASTIC_THEORY.md
 │   ├── QA_NOTES.md
 │   ├── run_viscoelastic_oscillation_suite.py
@@ -220,6 +259,15 @@ Grounded in experimental solution-shearing meniscus-instability mitigation from 
 │   ├── animations/                       # 4 decoded .gif + .mp4 true-aspect ripple-elimination animations
 │   ├── figures/                          # osc_fig1..4 (.svg, .pdf, 600-dpi .png & LZW .tiff)
 │   └── MD_Viscoelastic_Ripples_Stage_Oscillation_and_4mm2_Flow.ipynb
+├── tips_viscoelastic_ripples_and_stage_oscillation/      # 17-run TIPS-Pentacene:PS/Toluene (45 C) 200x300 um (2:3, n=3) & 4.0 mm2 (1:1) stage-oscillation generalization
+│   ├── LITERATURE_AND_TIPS_VISCOELASTIC_THEORY.md
+│   ├── QA_NOTES.md
+│   ├── run_tips_viscoelastic_oscillation_suite.py
+│   ├── render_tips_viscoelastic_oscillation_animations.py
+│   ├── plot_tips_viscoelastic_oscillation_figures.py
+│   ├── animations/                       # 4 decoded .gif + .mp4 true-aspect brickwork ripple-elimination animations
+│   ├── figures/                          # tips_osc_fig1..4 (.svg, .pdf, 600-dpi .png & LZW .tiff)
+│   └── MD_TIPS_Pentacene_PS_Viscoelastic_Ripples_and_Stage_Oscillation.ipynb
 ├── wide_mm2_and_tips_expansion/                          # 26-run 1-4 mm2, 2:3 fine-grid multi-seed/window & TIPS/5-family suite
 │   ├── MODEL_AND_EXPANSION_THEORY.md
 │   ├── QA_NOTES.md
@@ -270,6 +318,7 @@ python stage4_upscaling/run_stage4_closure.py && python stage4_upscaling/plot_st
 python c8_btbt_oct2026_animations_and_ps_separation/run_oct2026_suite.py && python c8_btbt_oct2026_animations_and_ps_separation/render_oct2026_animations.py && python c8_btbt_oct2026_animations_and_ps_separation/plot_oct2026_figures.py
 python wide_mm2_and_tips_expansion/run_wide_and_expansion_suite.py && python wide_mm2_and_tips_expansion/render_wide_and_expansion_animations.py && python wide_mm2_and_tips_expansion/plot_wide_and_expansion_figures.py
 python viscoelastic_ripples_and_stage_oscillation/run_viscoelastic_oscillation_suite.py && python viscoelastic_ripples_and_stage_oscillation/render_viscoelastic_oscillation_animations.py && python viscoelastic_ripples_and_stage_oscillation/plot_viscoelastic_oscillation_figures.py
+python tips_viscoelastic_ripples_and_stage_oscillation/run_tips_viscoelastic_oscillation_suite.py && python tips_viscoelastic_ripples_and_stage_oscillation/render_tips_viscoelastic_oscillation_animations.py && python tips_viscoelastic_ripples_and_stage_oscillation/plot_tips_viscoelastic_oscillation_figures.py
 
 # === Phase II: MAPbI3 in DMF / DMSO / GBL (m = 4, Stages P0-P4) ===
 python perovskite_unification/p0_topologies/build_perovskite_topologies.py

@@ -1,0 +1,11 @@
+{
+  "case": "groupT3_4mm2/t3_4mm2_full_osc_A30_f80Hz",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+  "wall_s": 33822.02,
+  "coverage": 0.99959,
+  "insertions": 8069,
+  "mass_error": -6.3122840288088e-12,
+  "PS_mass_error": -5.3161919311151e-12,
+  "flow_rejected_steps": 10
+}

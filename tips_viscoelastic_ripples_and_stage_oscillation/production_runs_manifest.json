@@ -1,0 +1,239 @@
+{
+  "suite": "tips_viscoelastic_ripples_and_stage_oscillation",
+  "total_wall_s": 74453.26,
+  "tips_md_parameters": {
+    "ink": "TIPS-Pentacene + PS-192k / Toluene (45 C)",
+    "T_ref_K": 318.15,
+    "phi_solute_0": 0.009057971014492754,
+    "phi_PS_0": 0.002857142857142857,
+    "sat_phi_ref": 0.06793478260869565,
+    "h0_tilde": 0.3635,
+    "mol_vol_m3": 9.612325196184695e-28,
+    "D_TIPS_um2_s": 677.62,
+    "D_PS192k_um2_s": 28.37,
+    "D_ratio_PS_over_solute": 0.041867,
+    "solute_diffusion_multiplier": 1.1023,
+    "N_TIPS_FH": 5.296157,
+    "N_PS_FH": 1672.9835,
+    "W_P_twolayer_kT": 3.41,
+    "eta_Pa_s": 0.000442,
+    "gamma_N_m": 0.02726,
+    "rp_MD": 2.6643,
+    "beta_Jeffery_MD": 0.753,
+    "Dr_MD_s": 91.9,
+    "evap_coeff": 0.011,
+    "ve_relaxation_time_s": 0.0245,
+    "ve_carreau_time_s": 0.000315
+  },
+  "pre_audit": {
+    "sealed_binary_sha256": {
+      "twolayer_v8": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+      "ternary_z": "d9d2ebeaf8e5b1f2068291f9b8b115753e40e66b4d53a068ee6d951463e95fbb",
+      "single_release": "f069d0212a2210a8fb419aebf071e9a9d449943a7fd3eea04bdba036e07a488b",
+      "shear_ori": "c3792b2dc1d1dcc804ecf634c58360a95d5c00b3f72bb74f8860296b5798ee2e"
+    },
+    "standalone_osc_binary_sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+    "moose_github_head": "5625782",
+    "moose_repo_git_clean": true
+  },
+  "post_audit": {
+    "sealed_binary_sha256": {
+      "twolayer_v8": "551dea98fdb324c243263b4dc7494d2c8948ec5a50addda6a88f180c1d05652f",
+      "ternary_z": "d9d2ebeaf8e5b1f2068291f9b8b115753e40e66b4d53a068ee6d951463e95fbb",
+      "single_release": "f069d0212a2210a8fb419aebf071e9a9d449943a7fd3eea04bdba036e07a488b",
+      "shear_ori": "c3792b2dc1d1dcc804ecf634c58360a95d5c00b3f72bb74f8860296b5798ee2e"
+    },
+    "standalone_osc_binary_sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+    "moose_github_head": "5625782",
+    "moose_repo_git_clean": true
+  },
+  "completed_runs": [
+    {
+      "case": "T1_200x300_ripples/t1_200x300_PS0_newtonian",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 8367.03,
+      "coverage": 0.91248,
+      "insertions": 97,
+      "mass_error": 1.1310952174881e-12,
+      "PS_mass_error": 0.0,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T1_200x300_ripples/t1_200x300_dt1ms_invariance",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 7651.36,
+      "coverage": 0.86142,
+      "insertions": 88,
+      "mass_error": -7.0243810768034e-13,
+      "PS_mass_error": -3.9945824426013e-13,
+      "flow_rejected_steps": 1
+    },
+    {
+      "case": "T1_200x300_ripples/t1_200x300_dt2ms_ref",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 5356.13,
+      "coverage": 0.86648,
+      "insertions": 84,
+      "mass_error": -6.9322325657595e-13,
+      "PS_mass_error": -4.1211478674086e-13,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T1_200x300_ripples/t1_200x300_steady_seed1",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 20683.69,
+      "coverage": 0.87447,
+      "insertions": 97,
+      "mass_error": 1.1317613513029e-12,
+      "PS_mass_error": 2.1915802506101e-12,
+      "flow_rejected_steps": 1
+    },
+    {
+      "case": "T1_200x300_ripples/t1_200x300_steady_seed2",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 20995.24,
+      "coverage": 0.8684,
+      "insertions": 99,
+      "mass_error": 1.1257661469699e-12,
+      "PS_mass_error": 2.1949109196839e-12,
+      "flow_rejected_steps": 1
+    },
+    {
+      "case": "T1_200x300_ripples/t1_200x300_steady_seed3",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 19851.56,
+      "coverage": 0.87635,
+      "insertions": 90,
+      "mass_error": 1.134425886562e-12,
+      "PS_mass_error": 2.2022383916465e-12,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_U260_PS4p5_osc_A18_f80Hz",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 7167.15,
+      "coverage": 0.76887,
+      "insertions": 64,
+      "mass_error": -6.8900440908237e-13,
+      "PS_mass_error": 4.9449333516804e-13,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_U260_PS4p5_steady",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 7225.67,
+      "coverage": 0.76743,
+      "insertions": 67,
+      "mass_error": -7.0665695517391e-13,
+      "PS_mass_error": 5.0159876252565e-13,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A16_f40",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 5296.0,
+      "coverage": 0.86157,
+      "insertions": 88,
+      "mass_error": -6.9022565440946e-13,
+      "PS_mass_error": -4.0867309536452e-13,
+      "flow_rejected_steps": 2
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A16_f80_seed1",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 20355.1,
+      "coverage": 0.86869,
+      "insertions": 106,
+      "mass_error": 1.1286527268339e-12,
+      "PS_mass_error": 2.1898038937707e-12,
+      "flow_rejected_steps": 5
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A16_f80_seed2",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 19867.55,
+      "coverage": 0.87026,
+      "insertions": 96,
+      "mass_error": 1.1282086376241e-12,
+      "PS_mass_error": 2.1997959009923e-12,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A16_f80_seed3",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 19635.15,
+      "coverage": 0.87434,
+      "insertions": 88,
+      "mass_error": 1.1353140649817e-12,
+      "PS_mass_error": 2.2157831125469e-12,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A4_f20",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 5446.77,
+      "coverage": 0.84173,
+      "insertions": 85,
+      "mass_error": -6.981082378843e-13,
+      "PS_mass_error": -4.0822900615467e-13,
+      "flow_rejected_steps": 1
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A8_f40",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 5112.93,
+      "coverage": 0.85652,
+      "insertions": 77,
+      "mass_error": -6.9999561702616e-13,
+      "PS_mass_error": -4.1688874574675e-13,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "T2_200x300_stage_osc/t2_200x300_osc_A8_f80",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 5008.54,
+      "coverage": 0.87142,
+      "insertions": 87,
+      "mass_error": -7.061018436616e-13,
+      "PS_mass_error": -4.0822900615467e-13,
+      "flow_rejected_steps": 0
+    },
+    {
+      "case": "groupT3_4mm2/t3_4mm2_full_osc_A30_f80Hz",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 33822.02,
+      "coverage": 0.99959,
+      "insertions": 8069,
+      "mass_error": -6.3122840288088e-12,
+      "PS_mass_error": -5.3161919311151e-12,
+      "flow_rejected_steps": 10
+    },
+    {
+      "case": "groupT3_4mm2/t3_4mm2_full_steady_ripples",
+      "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+      "sha256": "b3073eea1df799f37c1852077497aab4368b7df82bc194055012a8d53f53adeb",
+      "wall_s": 35256.77,
+      "coverage": 0.99927,
+      "insertions": 8726,
+      "mass_error": -6.3005156647478e-12,
+      "PS_mass_error": -5.2881032885921e-12,
+      "flow_rejected_steps": 2
+    }
+  ]
+}

@@ -55,3 +55,7 @@ viscoelastic_ripples_and_stage_oscillation/runs/**/result_cp/
 viscoelastic_ripples_and_stage_oscillation/suite_master.log
 viscoelastic_ripples_and_stage_oscillation/figures/*.collision-audit.pdf
 viscoelastic_ripples_and_stage_oscillation/runs/groupV3_4mm2/*/nucleation_events.csv
+tips_viscoelastic_ripples_and_stage_oscillation/runs/**/result.e
+tips_viscoelastic_ripples_and_stage_oscillation/runs/**/result_cp/
+tips_viscoelastic_ripples_and_stage_oscillation/runs/groupT3_4mm2/*/nucleation_events.csv
+tips_viscoelastic_ripples_and_stage_oscillation/animations/keyframes/
