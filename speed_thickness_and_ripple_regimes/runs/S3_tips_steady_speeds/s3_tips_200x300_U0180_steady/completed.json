@@ -1,0 +1,12 @@
+{
+  "case": "S3_tips_steady_speeds/s3_tips_200x300_U0180_steady",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "75dbbbaecf5caefa0d216cd701ade620d3a094a53673c5db82477d300de3096f",
+  "wall_s": 8950.84,
+  "coverage": 0.85825,
+  "insertions": 55,
+  "mass_error": 5.7132076847211e-13,
+  "PS_mass_error": -3.0675462170393e-13,
+  "solvent_error": -1.0224043833773e-12,
+  "flow_rejected_steps": 1
+}

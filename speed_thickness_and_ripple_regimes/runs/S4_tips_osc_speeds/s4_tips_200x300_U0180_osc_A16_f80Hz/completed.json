@@ -1,0 +1,12 @@
+{
+  "case": "S4_tips_osc_speeds/s4_tips_200x300_U0180_osc_A16_f80Hz",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "75dbbbaecf5caefa0d216cd701ade620d3a094a53673c5db82477d300de3096f",
+  "wall_s": 6752.52,
+  "coverage": 0.86528,
+  "insertions": 55,
+  "mass_error": 5.6976645623763e-13,
+  "PS_mass_error": -3.1652458432063e-13,
+  "solvent_error": -1.0272893646857e-12,
+  "flow_rejected_steps": 0
+}

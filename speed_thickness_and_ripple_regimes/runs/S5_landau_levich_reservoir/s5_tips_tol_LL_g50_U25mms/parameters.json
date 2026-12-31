@@ -1,0 +1,15 @@
+{
+  "group": "S5_landau_levich_reservoir",
+  "system": "tips_tol",
+  "ink": "TIPS-Pentacene : PS-192k / Toluene (45 C)",
+  "lx": 360.0,
+  "ly": 4.8,
+  "fv_nx": 900,
+  "fv_ny": 12,
+  "dx_um": 0.4,
+  "gap_um": 50.0,
+  "speed_um_s": 25000.0,
+  "speed_mm_s": 25.0,
+  "cpuset": "20-23",
+  "fv_threads": 4
+}

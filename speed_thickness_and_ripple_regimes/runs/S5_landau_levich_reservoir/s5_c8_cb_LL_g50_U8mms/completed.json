@@ -1,0 +1,12 @@
+{
+  "case": "S5_landau_levich_reservoir/s5_c8_cb_LL_g50_U8mms",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "75dbbbaecf5caefa0d216cd701ade620d3a094a53673c5db82477d300de3096f",
+  "wall_s": 508.63,
+  "coverage": 0.0,
+  "insertions": 0,
+  "mass_error": 1.1524114995609e-13,
+  "PS_mass_error": -5.9063864910058e-14,
+  "solvent_error": -8.0380146982861e-14,
+  "flow_rejected_steps": 5518
+}

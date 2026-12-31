@@ -1,0 +1,15 @@
+{
+  "group": "S5_landau_levich_reservoir",
+  "system": "c8_cb",
+  "ink": "C8-BTBT : PS-192k / CB (40 C)",
+  "lx": 360.0,
+  "ly": 4.8,
+  "fv_nx": 900,
+  "fv_ny": 12,
+  "dx_um": 0.4,
+  "gap_um": 50.0,
+  "speed_um_s": 8000.0,
+  "speed_mm_s": 8.0,
+  "cpuset": "16-19",
+  "fv_threads": 4
+}

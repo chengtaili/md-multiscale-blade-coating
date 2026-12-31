@@ -59,3 +59,6 @@ tips_viscoelastic_ripples_and_stage_oscillation/runs/**/result.e
 tips_viscoelastic_ripples_and_stage_oscillation/runs/**/result_cp/
 tips_viscoelastic_ripples_and_stage_oscillation/runs/groupT3_4mm2/*/nucleation_events.csv
 tips_viscoelastic_ripples_and_stage_oscillation/animations/keyframes/
+speed_thickness_and_ripple_regimes/runs/**/result.e
+speed_thickness_and_ripple_regimes/runs/**/result_cp/
+speed_thickness_and_ripple_regimes/animations/keyframes/

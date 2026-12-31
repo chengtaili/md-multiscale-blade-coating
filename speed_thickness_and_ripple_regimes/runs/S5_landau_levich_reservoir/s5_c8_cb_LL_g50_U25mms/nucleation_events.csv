@@ -1,0 +1,1 @@
+id,time_s,x_um,y_um,channel,temperature_K,phi,supersaturation,rate_um2_s,barrier_kT,critical_radius_nm,numerical_radius_um,represented,theta_deg,precursor_accumulated_gradient,precursor_max_Pe,precursor_pz2,vertical_shear_at_birth_s,precursor_substeps,PS_fraction,viscosity_Pa_s

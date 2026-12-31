@@ -2079,10 +2079,10 @@ void CoatingFV::advanceFlow(Real seconds)
     refreshCellOrder();
     partitionLayers(false);
     Real dt=remaining;bool accepted=false;
-    if(_reservoir && _flow_try>0)dt=std::min(dt,_flow_try);
+    if(_flow_try>0)dt=std::min(dt,_flow_try);
     for(unsigned int retry=0;retry<40 && !accepted;++retry)
     {
-      if(!capillaryTrial(dt,qx,qy)){dt*=.5;++_flow_rejects;if(_reservoir)_flow_try=dt;continue;}
+      if(!capillaryTrial(dt,qx,qy)){dt*=.5;++_flow_rejects;_flow_try=dt;continue;}
       Real cfl=0;
       for(unsigned int j=0;j<_ny;++j)for(unsigned int i=0;i<_nx;++i)
       {
@@ -2091,7 +2091,7 @@ void CoatingFV::advanceFlow(Real seconds)
                        (std::max(qy[q],0.)+std::max(-qy[jm],0.))/dy;
         cfl=std::max(cfl,dt*out/(_h[q]*_lambda));
       }
-      if(cfl>_flow_cfl){dt*=.5;++_flow_rejects;continue;}
+      if(cfl>_flow_cfl){dt*=.5;++_flow_rejects;_flow_try=dt;continue;}
       for(unsigned int j=0;j<_ny;++j)for(unsigned int i=0;i<_nx;++i)
       {
         const auto q=j*_nx+i,jp=((j+1)%_ny)*_nx+i;
@@ -2115,7 +2115,7 @@ void CoatingFV::advanceFlow(Real seconds)
         nextP[q]=_p[q]-dt/_lambda*((px[q]-(i?px[q-1]:0.))/dx+(py[q]-py[jm])/dy);
         if(!(nextH[q]>0 && nextA[q]>0 && nextP[q]>=0 && nextA[q]+nextP[q]<nextH[q] && std::isfinite(nextH[q])))valid=false;
       }
-      if(!valid){dt*=.5;++_flow_rejects;continue;}
+      if(!valid){dt*=.5;++_flow_rejects;_flow_try=dt;continue;}
       for(unsigned int j=0;j<_ny;++j)for(unsigned int i=0;i<_nx;++i)
       {
         const auto q=j*_nx+i,jm=((j+_ny-1)%_ny)*_nx+i;
@@ -2124,7 +2124,7 @@ void CoatingFV::advanceFlow(Real seconds)
         _flow_v[q]=.5*(qy[q]+qy[jm])/H;
       }
       _h.swap(nextH);_a.swap(nextA);_p.swap(nextP);remaining-=dt;++_flow_steps;accepted=true;
-      if(_reservoir)_flow_try=cfl>0?std::min(2*dt,.9*dt*_flow_cfl/cfl):2*dt;
+      if(_reservoir)_flow_try=cfl>0?std::min(2*dt,.9*dt*_flow_cfl/cfl):2*dt; else _flow_try=(retry>0)?dt:(cfl>0?std::min(1.5*dt,.9*dt*_flow_cfl/cfl):1.5*dt);
       applyReservoir();
     }
     if(!accepted)mooseError("Hydrodynamic positivity/CFL retries exhausted");

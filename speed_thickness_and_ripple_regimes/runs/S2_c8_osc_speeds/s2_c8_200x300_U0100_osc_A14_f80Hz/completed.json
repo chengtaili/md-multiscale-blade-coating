@@ -1,0 +1,12 @@
+{
+  "case": "S2_c8_osc_speeds/s2_c8_200x300_U0100_osc_A14_f80Hz",
+  "executable": "/home/bm/opt/md-multiscale-coating/moose_viscoelastic_osc_app/coating-opt",
+  "sha256": "75dbbbaecf5caefa0d216cd701ade620d3a094a53673c5db82477d300de3096f",
+  "wall_s": 14780.36,
+  "coverage": 0.90177,
+  "insertions": 93,
+  "mass_error": -1.5683010445855e-12,
+  "PS_mass_error": -1.4417356197782e-12,
+  "solvent_error": 6.6879835003419e-13,
+  "flow_rejected_steps": 0
+}

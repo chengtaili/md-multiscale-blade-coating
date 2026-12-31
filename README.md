@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **35 publication-grade multi-panel figures (true `aspect='equal'` physical proportions & diffuse-interface Stokes anti-aliasing)**, **21 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **17 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `225` native `MOOSE` continuum runs up to `4.0 mm²`):
+This repository contains the complete code, quantum-charge molecular & periodic surface topologies, statistical-mechanical post-processing pipelines, **39 publication-grade multi-panel figures (true `aspect='equal'` physical proportions & diffuse-interface Stokes anti-aliasing)**, **25 native-MOOSE dynamic animations (`.gif` + `.mp4`)**, **18 live-executed Jupyter notebooks**, and zero-tuning continuum verification decks unifying **all six canonical solution-shearing single-crystal ink families across 2-fold, 4-fold, and 6-fold crystal symmetries** (`> 1,050` explicit-solvent GPU MD runs & `> 780 ns` cumulative `PME`/`LJPME` trajectories on `NVIDIA GeForce RTX 4090` + `259` native `MOOSE` continuum runs up to `4.0 mm²`):
 
 1. **Phase I — 1D Herringbone Organic Blend (`C8-BTBT : PS : Chlorobenzene`, `m = 2`, `Stages 0–4` & `c8_btbt_oct2026_animations_and_ps_separation/`)**:
    - Explains vertical **`PS`-bottom / `(001)` `C8-BTBT`-top** bilayer self-stratification (`10.30 nm` top `(001)` `C8-BTBT` single crystal over `3.70 nm` bottom vitrified `PS-192k` with `92.6%` bottom `PS` purity; `2D PS under C8 = 3.43–3.47 nm` vs oligomeric `PS-5` surface-skinning inversion) and crossed-polarizer POM birefringence (`0°/90°` dark extinction with `18.3×` `[100]`-core extinction contrast vs `45°/135°` bright ribbons across the 25-point `(T, U)` window, `PS` blend series `0.25–7.0 mg/mL`, and blade gaps `g = 5–50 μm`).
@@ -235,6 +235,44 @@ Directly transferring our Stages `E1–E3` explicit-solvent GPU MD transport ($D
 
 ---
 
+## Coating-Velocity Scaling of Film Thickness, Crystal Morphology, Viscoelastic Meniscus Ripples & Periodic Stage Oscillation (`speed_thickness_and_ripple_regimes/`)
+
+Unifying our MD-parameterized two-layer viscoelastic coating solver (`moose_viscoelastic_osc_app/coating-opt`) with the meniscus-guided coating theory of **Michels, J. J. et al.** (*Nat. Mater.* **2021**, *20*, 68–75, `DOI: 10.1038/s41563-020-0760-2`), this **34-run native-MOOSE production suite** sweeps coating speed $U$ across **two orders of magnitude (`60` to `5,000 μm/s`)** on Exact `2:3` (`200 × 300 μm`, `200 × 300` FV cells, $\Delta x = 1.00\ \mu\mathrm{m}$, `1,024` continuous grain channels) for both **`C8-BTBT : PS-192k / Chlorobenzene` (`40 °C`, `10 : 3 mg/mL`)** and **`TIPS-Pentacene : PS-192k / Toluene` (`45 °C`, `10 : 3 mg/mL`)**, explicitly bridging `240 / 260 μm/s` and the standard `300 / 320 μm/s` baselines alongside 6 direct 4th-order free-surface `blade_reservoir` Landau–Levich pullout runs ($g = 50\ \mu\mathrm{m}$, $\Delta x = 0.40\ \mu\mathrm{m}$, theory & derivations in [`speed_thickness_and_ripple_regimes/THEORY_MICHELS2021_SPEED_THICKNESS_AND_RIPPLES.md`](speed_thickness_and_ripple_regimes/THEORY_MICHELS2021_SPEED_THICKNESS_AND_RIPPLES.md)):
+
+| Speed Regime (`200 × 300 μm`, Exact `2:3`, `10 : 3 mg/mL`) | `C8-BTBT : PS / CB` (`40 °C`, $U^* = 1,034\ \mu\mathrm{m/s}$) | `TIPS-Pentacene : PS / Toluene` (`45 °C`, $U^* = 1,220\ \mu\mathrm{m/s}$) | Physical & Morphological Finding (Michels *Nat. Mater.* 2021 + Viscoelastic Ripples) |
+| --- | --- | --- | --- |
+| Slow Evaporative (`U = 60, 100 μm/s`) | `h = 57.6, 35.2 nm` (`N = 37, 32` grains; `PSD = 0.275, 0.348 nm²`) | `h = 64.1, 39.0 nm` (`N = 32, 49` grains; `PSD = 1.861, 0.749 nm²`) | $h_{\mathrm{dry}} \propto U^{-1}$ thick aligned ribbons (Scenario I–II), severe unthinned ($\Theta_{\mathrm{CY}} \ge 0.994$) stick–slip ripples (`λ = 10.9–14.5 μm`) |
+| Intermediate & Optimal Baselines (`180, 240/260, 300/320 μm/s`) | `h = 20.4, 16.0, 13.4 nm` (`cov = 90.8–91.1%`; `PSD = 0.357, 0.380, 0.153 nm²`) | `h = 22.4, 16.2, 13.7 nm` (`cov = 85.7–90.4%`; `PSD = 0.400, 0.436, 0.385 nm²`) | `240/260 μm/s` sits `+19%` thicker & higher-ripple on the same $U^{-1}$ curve as the optimal `300/320 μm/s` baselines (`λ = 8.7–9.7 μm`) |
+| Transition Minimum ($U \approx 600\text{–}1,000\ \mu\mathrm{m/s}$) | `h_min = 8.11 nm` @ `1,000 μm/s` (`N = 232` grains; `PSD = 0.00094 nm²`) | `h_min = 7.76 nm` @ `1,000 μm/s` (`N = 173` grains; `PSD = 0.00100 nm²`) | Intrinsic shear-thinning ($\Theta_{\mathrm{CY}} = 0.70\text{–}0.80$) self-attenuates ripples (`RMS = 0.01 nm`), while front lag initiates stretched Scenario III nucleation |
+| Fast Landau–Levich (`2,000, 3,500, 5,000 μm/s`) | `h = 9.25 → 12.0 → 14.7 nm` (`N = 434–441` grains; `cov = 72.6–73.0%`) | `h = 8.26 → 10.4 → 12.6 nm` (`N = 377–393` grains; `cov = 74.7–75.4%`) | $h_{\mathrm{dry}} \propto \mathrm{Ca}^{2/3} \propto U^{2/3}$ rebound; homogeneous wet-film drying triggers `6–11×` nucleation surge into isotropic polycrystalline Voronoi domains (Scenario IV) |
+| Direct Free-Surface `blade_reservoir` (`U = 8, 15, 25 mm/s`) | `h_wet = 0.110, 0.160, 0.221 μm` (`93.6–99.6%` of $0.67 g \mathrm{Ca}^{2/3}$) | `h_wet = 0.095, 0.137, 0.187 μm` (`95.4–103.6%` of $0.67 g \mathrm{Ca}^{2/3}$) | First-principles 4th-order PETSc/MUMPS free-surface pullout ($g = 50\ \mu\mathrm{m}$, $\Delta x = 0.40\ \mu\mathrm{m}$) verifies $h_{\mathrm{wet}}/g = 0.67\,\mathrm{Ca}^{2/3}$ across both solvents |
+| `80 Hz` Periodic Stage Oscillation (`U = 100–600 μm/s`) | `14 μm, 80 Hz`: **`99.37–99.98%`** PSD drop (`100–300 μm/s`), `RMS = 0.016–0.046 nm` | `16 μm, 80 Hz`: **`99.51–99.87%`** PSD drop (`100–320 μm/s`), `RMS = 0.014–0.038 nm` | Breaks the steady speed dilemma: eliminates viscoelastic ripples inside the slow/intermediate Evaporative window while preserving aligned single-crystal ribbons (`N = 39–85`) |
+
+### Dynamic Speed-Regime & Slow Thick-Film Stage-Oscillation Animations (`anim_s1`–`anim_s4`, Decoded `.gif` & `.mp4`)
+
+1. **`C8-BTBT : PS / CB` Four-Regime Coating-Velocity Evolution (`U = 100` Evaporative `35.2 nm` Ribbons $\to$ `300` Optimal `13.4 nm` $\to$ `1,000` Transition Minimum `8.1 nm` $\to$ `3,500 μm/s` Landau–Levich `12.0 nm` Isotropic Grains, Exact `2:3`, [`MP4`](speed_thickness_and_ripple_regimes/animations/anim_s1_c8_speed_regimes_evap_to_landau_levich_2to3.mp4))**:
+   ![C8 Speed Regimes Animation](speed_thickness_and_ripple_regimes/animations/anim_s1_c8_speed_regimes_evap_to_landau_levich_2to3.gif)
+2. **`TIPS-Pentacene : PS / Toluene` Four-Regime Coating-Velocity Evolution (`U = 100` Evaporative `39.0 nm` Brickwork Ribbons $\to$ `320` Optimal `13.7 nm` $\to$ `1,000` Near-Minimum `7.8 nm` $\to$ `3,500 μm/s` Landau–Levich `10.4 nm` Isotropic Grains, Exact `2:3`, [`MP4`](speed_thickness_and_ripple_regimes/animations/anim_s2_tips_speed_regimes_evap_to_landau_levich_2to3.mp4))**:
+   ![TIPS Speed Regimes Animation](speed_thickness_and_ripple_regimes/animations/anim_s2_tips_speed_regimes_evap_to_landau_levich_2to3.gif)
+3. **`C8-BTBT : PS / CB` Slow Thick-Film Evaporative Regime (`U = 100 μm/s`, `35.2 nm` Bilayer) Steady Periodic Ripples vs `14 μm / 80 Hz` Stage Oscillation (`99.37%` PSD Drop, Exact `2:3`, [`MP4`](speed_thickness_and_ripple_regimes/animations/anim_s3_c8_slow_U100_thick_ripples_vs_stage_osc_2to3.mp4))**:
+   ![C8 Slow U100 Thick Ripples vs Stage Oscillation](speed_thickness_and_ripple_regimes/animations/anim_s3_c8_slow_U100_thick_ripples_vs_stage_osc_2to3.gif)
+4. **`TIPS-Pentacene : PS / Toluene` Slow Thick-Film Evaporative Regime (`U = 100 μm/s`, `39.0 nm` Bilayer) Steady Periodic Ripples vs `16 μm / 80 Hz` Stage Oscillation (`99.66%` PSD Drop, Exact `2:3`, [`MP4`](speed_thickness_and_ripple_regimes/animations/anim_s4_tips_slow_U100_thick_ripples_vs_stage_osc_2to3.mp4))**:
+   ![TIPS Slow U100 Thick Ripples vs Stage Oscillation](speed_thickness_and_ripple_regimes/animations/anim_s4_tips_slow_U100_thick_ripples_vs_stage_osc_2to3.gif)
+
+### Speed–Thickness–Ripple Figure 1 — Michels V-Shaped Film-Thickness Law (`U⁻¹ → U* → Ca²ᐟ³`), Bilayer Partitioning, Free-Surface Blade-Reservoir Pullout & Nucleation Surge
+![Speed Figure 1 Michels V-Curve and Landau-Levich Hydrodynamics](speed_thickness_and_ripple_regimes/figures/speed_fig1_michels_v_curve_thickness_and_landau_levich_hydrodynamics.png)
+
+### Speed–Thickness–Ripple Figure 2 — Exact `2:3` (`200 × 300 μm`) Pure-Malus POM Gallery Across Evaporative Ribbons, `U*` Transition Domains & Landau–Levich Polycrystals (`C8-BTBT` & `TIPS-Pentacene`)
+![Speed Figure 2 C8 and TIPS Morphology Transition Across Speeds](speed_thickness_and_ripple_regimes/figures/speed_fig2_c8_and_tips_morphology_transition_across_speeds_2to3.png)
+
+### Speed–Thickness–Ripple Figure 3 — Exact `2:3` (`200 × 300 μm`) Coating-Speed Evolution of Viscoelastic Meniscus Periodic Ripples (`U = 60` to `1,000 μm/s`)
+![Speed Figure 3 Coating Speed Effect on Viscoelastic Ripples](speed_thickness_and_ripple_regimes/figures/speed_fig3_coating_speed_effect_on_viscoelastic_ripples_2to3.png)
+
+### Speed–Thickness–Ripple Figure 4 — Ripple PSD Speed Scaling, Intrinsic vs `80 Hz` Shear-Thinning, Grain-vs-Ripple Pareto Frontier & Slow Thick-Film (`U = 100 μm/s`) Ripple Elimination
+![Speed Figure 4 Speed Ripple Phase Diagram and Stage Oscillation Window](speed_thickness_and_ripple_regimes/figures/speed_fig4_speed_ripple_phase_diagram_and_stage_oscillation_window.png)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -268,6 +306,15 @@ Directly transferring our Stages `E1–E3` explicit-solvent GPU MD transport ($D
 │   ├── animations/                       # 4 decoded .gif + .mp4 true-aspect brickwork ripple-elimination animations
 │   ├── figures/                          # tips_osc_fig1..4 (.svg, .pdf, 600-dpi .png & LZW .tiff)
 │   └── MD_TIPS_Pentacene_PS_Viscoelastic_Ripples_and_Stage_Oscillation.ipynb
+├── speed_thickness_and_ripple_regimes/                   # 34-run C8 & TIPS U = 60-5,000 um/s Michels V-curve thickness, LL pullout & ripple/stage-oscillation suite
+│   ├── THEORY_MICHELS2021_SPEED_THICKNESS_AND_RIPPLES.md
+│   ├── QA_NOTES.md
+│   ├── run_speed_thickness_ripple_suite.py
+│   ├── render_speed_thickness_ripple_animations.py
+│   ├── plot_speed_thickness_ripple_figures.py
+│   ├── animations/                       # 4 decoded .gif + .mp4 speed-regime & U=100 stage-oscillation animations
+│   ├── figures/                          # speed_fig1..4 (.svg, .pdf, 600-dpi .png & LZW .tiff)
+│   └── MD_Coating_Speed_Film_Thickness_Michels2021_and_Viscoelastic_Ripples.ipynb
 ├── wide_mm2_and_tips_expansion/                          # 26-run 1-4 mm2, 2:3 fine-grid multi-seed/window & TIPS/5-family suite
 │   ├── MODEL_AND_EXPANSION_THEORY.md
 │   ├── QA_NOTES.md
@@ -319,6 +366,7 @@ python c8_btbt_oct2026_animations_and_ps_separation/run_oct2026_suite.py && pyth
 python wide_mm2_and_tips_expansion/run_wide_and_expansion_suite.py && python wide_mm2_and_tips_expansion/render_wide_and_expansion_animations.py && python wide_mm2_and_tips_expansion/plot_wide_and_expansion_figures.py
 python viscoelastic_ripples_and_stage_oscillation/run_viscoelastic_oscillation_suite.py && python viscoelastic_ripples_and_stage_oscillation/render_viscoelastic_oscillation_animations.py && python viscoelastic_ripples_and_stage_oscillation/plot_viscoelastic_oscillation_figures.py
 python tips_viscoelastic_ripples_and_stage_oscillation/run_tips_viscoelastic_oscillation_suite.py && python tips_viscoelastic_ripples_and_stage_oscillation/render_tips_viscoelastic_oscillation_animations.py && python tips_viscoelastic_ripples_and_stage_oscillation/plot_tips_viscoelastic_oscillation_figures.py
+python speed_thickness_and_ripple_regimes/run_speed_thickness_ripple_suite.py && python speed_thickness_and_ripple_regimes/render_speed_thickness_ripple_animations.py && python speed_thickness_and_ripple_regimes/plot_speed_thickness_ripple_figures.py
 
 # === Phase II: MAPbI3 in DMF / DMSO / GBL (m = 4, Stages P0-P4) ===
 python perovskite_unification/p0_topologies/build_perovskite_topologies.py
